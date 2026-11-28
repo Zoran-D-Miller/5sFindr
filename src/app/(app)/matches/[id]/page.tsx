@@ -24,6 +24,9 @@ import { PlayedWith } from "@/components/social/PlayedWith";
 import { RegularAlerts, type RegularAlertRow } from "@/components/social/RegularAlerts";
 import { ShareImage } from "@/components/share/ShareImage";
 import { cleanLabels, labelList, type GroupTag, type SkillTag } from "@/lib/labels";
+import { DropCountdown } from "@/components/drop/DropCountdown";
+import { SessionCard, type SessionEligibility, type SessionVenue } from "@/components/drop/SessionCard";
+import { isHeld } from "@/lib/drop";
 import type { MatchStatus, JoinMode, VenueType, RosterEntry } from "@/lib/types";
 
 interface MatchRow {
@@ -46,6 +49,8 @@ interface MatchRow {
   skill_tag: SkillTag | null;
   group_tag: GroupTag | null;
   over_30: boolean;
+  drop_at: string | null;
+  kind: "game" | "session";
   location: { name: string; neighborhood: string | null; type: VenueType; latitude: number | null } | null;
 }
 
@@ -76,7 +81,7 @@ function payReference(kickoffIso: string, name: string) {
 // profiles (organizer_id + motm_winner_id), which makes that embed ambiguous
 // and errors out (→ null → 404). The organizer name is fetched separately.
 const MATCH_COLS =
-  "id, organizer_id, title, venue_type, kickoff_at, ends_at, duration_min, max_players, price_per_player_zar, join_mode, status, teams_assigned, motm_awarded, motm_winner_id, share_slug, series_id, skill_tag, group_tag, over_30, location:locations(name, neighborhood, type, latitude)";
+  "id, organizer_id, title, venue_type, kickoff_at, ends_at, duration_min, max_players, price_per_player_zar, join_mode, status, teams_assigned, motm_awarded, motm_winner_id, share_slug, series_id, skill_tag, group_tag, over_30, drop_at, kind, location:locations(name, neighborhood, type, latitude)";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://5sfindr.com";
 
@@ -222,6 +227,21 @@ export default async function MatchLobbyPage({
   ]);
   const regularIds = new Set((myRegulars ?? []).map((r) => r.regular_id));
 
+  // ── S6 part 2: The Drop + Sessions ──
+  const held = live && isHeld(match.drop_at, now);
+  const isSession = match.kind === "session";
+  const [{ data: sessionVenue }, { data: eligibilityRaw }, { data: myReminder }] = await Promise.all([
+    // RLS: the Captain always; the list from 24h before kickoff (0032).
+    isSession && uid
+      ? supabase.from("session_details").select("venue_name, address, directions").eq("match_id", matchId).maybeSingle<SessionVenue>()
+      : Promise.resolve({ data: null }),
+    isSession && uid && !isOrganizer ? supabase.rpc("my_session_eligibility") : Promise.resolve({ data: null }),
+    held && uid && !isOrganizer
+      ? supabase.from("drop_reminders").select("match_id").eq("match_id", matchId).eq("user_id", uid).maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
+  const canEmailMe = !!user?.email && !isGuest;
+
   return (
     <div className="space-y-6 pb-10">
       <MatchRealtime matchId={match.id} />
@@ -255,6 +275,27 @@ export default async function MatchLobbyPage({
           ))}
         </div>
       </div>
+
+      {isSession && (
+        <SessionCard
+          area={match.location?.neighborhood ?? null}
+          kickoffIso={match.kickoff_at}
+          venue={(sessionVenue as SessionVenue | null) ?? null}
+          isOrganizer={isOrganizer}
+          eligibility={(eligibilityRaw as SessionEligibility | null) ?? null}
+        />
+      )}
+      {held && (
+        <DropCountdown
+          matchId={match.id}
+          dropAtIso={match.drop_at!}
+          shareSlug={match.share_slug}
+          isOrganizer={isOrganizer}
+          canEmail={canEmailMe}
+          reminded={!!myReminder}
+          signedIn={!!uid}
+        />
+      )}
 
       {/* MotM winner banner */}
       {FEATURES.motm && completed && winner && (
@@ -420,6 +461,7 @@ export default async function MatchLobbyPage({
                 shareSlug={match.share_slug}
                 siteUrl={SITE_URL}
                 labels={labelChips}
+                dropAtIso={held ? match.drop_at : null}
               />
               <PingBallers
                 matchId={match.id}
@@ -450,7 +492,7 @@ export default async function MatchLobbyPage({
           )}
         </div>
       ) : (
-        !completed && (
+        !completed && !held && (
           <PlayerActions
             matchId={match.id}
             matchStatus={match.status}

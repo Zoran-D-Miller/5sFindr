@@ -16,6 +16,7 @@ export function WhatsAppInvite(props: {
   shareSlug: string;
   siteUrl: string;
   labels?: string[];
+  dropAtIso?: string | null;
 }) {
   const [copied, setCopied] = useState(false);
   const { text, whatsappUrl } = buildGroupList(props);

@@ -1088,4 +1088,252 @@ begin
 end $$;
 
 
+-- ─────────────────────────────────────────────────────────────────────────
+--  SCENARIO 13 — S6 part 2: The Drop (hold, release, announce, emails),
+--  Area Captains (earned), Sessions (earned window, secret venue reveal).
+-- ─────────────────────────────────────────────────────────────────────────
+grant update on public.matches to authenticated;   -- Supabase default; rolled back
+
+do $$
+declare
+  v_org  uuid := gen_random_uuid();   -- organiser / future Captain (Southern Suburbs)
+  v_rem  uuid := gen_random_uuid();   -- "email me when it drops"
+  v_ali  uuid := gen_random_uuid();   -- Drop alerts on, lives in Claremont (southern)
+  v_nor  uuid := gen_random_uuid();   -- Drop alerts on, lives in Milnerton (northern)
+  v_vet  uuid := gen_random_uuid();   -- 3 games played (earned)
+  v_new  uuid := gen_random_uuid();   -- never played
+  v_bro  uuid := gen_random_uuid();   -- brought a new player who played
+  v_kid  uuid := gen_random_uuid();   -- the new player Bro brought
+  v_loc  uuid; v_loc_n uuid;
+  v_m    uuid; v_m2 uuid; v_s uuid; v_series uuid := gen_random_uuid();
+  v_k    timestamptz;
+  v_slot timestamptz;
+  v_n    int;
+  v_code text;
+  r      record;
+  i      int;
+  j      int;
+  v_g    uuid;
+begin
+  -- ── area_for mirrors src/lib/areas.ts ──
+  if public.area_for('Claremont') <> 'southern' or public.area_for('Sea Point') <> 'city_bowl'
+     or public.area_for('Table View') <> 'northern' or public.area_for('Stellenbosch') <> 'other'
+     or public.area_for(null) <> 'other' or public.area_for('City Bowl + Atlantic Seaboard') <> 'city_bowl'
+    then raise exception 'S13 FAIL: area_for mapping'; end if;
+
+  insert into auth.users (instance_id, id, aud, role, email, raw_user_meta_data) values
+    ('00000000-0000-0000-0000-000000000000', v_org, 'authenticated', 'authenticated', 's13_org@test.co', '{"name":"Cap Thirteen"}'),
+    ('00000000-0000-0000-0000-000000000000', v_rem, 'authenticated', 'authenticated', 's13_rem@test.co', '{"name":"Rem"}'),
+    ('00000000-0000-0000-0000-000000000000', v_ali, 'authenticated', 'authenticated', 's13_ali@test.co', '{"name":"Ali"}'),
+    ('00000000-0000-0000-0000-000000000000', v_nor, 'authenticated', 'authenticated', 's13_nor@test.co', '{"name":"Nor"}'),
+    ('00000000-0000-0000-0000-000000000000', v_vet, 'authenticated', 'authenticated', 's13_vet@test.co', '{"name":"Vet"}'),
+    ('00000000-0000-0000-0000-000000000000', v_new, 'authenticated', 'authenticated', 's13_new@test.co', '{"name":"New"}'),
+    ('00000000-0000-0000-0000-000000000000', v_bro, 'authenticated', 'authenticated', 's13_bro@test.co', '{"name":"Bro"}');
+  select referral_code into v_code from public.profiles where id = v_bro;
+  insert into auth.users (instance_id, id, aud, role, email, raw_user_meta_data) values
+    ('00000000-0000-0000-0000-000000000000', v_kid, 'authenticated', 'authenticated', 's13_kid@test.co',
+     json_build_object('name', 'Kid', 'referral_code', v_code));
+  update public.profiles set neighborhood = 'Claremont' where id = v_ali;
+  update public.profiles set neighborhood = 'Milnerton' where id = v_nor;
+  update public.profiles set games_played = 3 where id = v_vet;
+  insert into public.user_settings (user_id, drop_alerts) values (v_ali, true), (v_nor, true);
+
+  insert into public.locations (name, type, neighborhood, latitude, longitude, is_seeded, created_by_id)
+    values ('S13 Field', 'open_area', 'Rondebosch', null, null, false, v_org) returning id into v_loc;
+  insert into public.locations (name, type, neighborhood, latitude, longitude, is_seeded, created_by_id)
+    values ('S13 North', 'open_area', 'Bellville', null, null, false, v_org) returning id into v_loc_n;
+
+  -- ── Drop slot: the latest Wed 19:00 (Cape Town) ≥2h before kickoff ──
+  update public.app_config set drop_dow = 3, drop_time = '19:00';
+  v_k := public.drop_slot_before(now() + interval '20 days');
+  if extract(dow from v_k at time zone 'Africa/Johannesburg') <> 3
+     or to_char(v_k at time zone 'Africa/Johannesburg', 'HH24:MI') <> '19:00'
+     or v_k >= now() + interval '20 days' - interval '2 hours'
+     or v_k < now() + interval '20 days' - interval '9 days 2 hours'
+    then raise exception 'S13 FAIL: drop slot %', v_k; end if;
+  if public.drop_slot_before(now() + interval '3 hours') is not null
+     and public.drop_slot_before(now() + interval '3 hours') <= now()
+    then raise exception 'S13 FAIL: past slot returned'; end if;
+  if (public.drop_schedule() ->> 'next')::timestamptz <= now() then raise exception 'S13 FAIL: drop_schedule next'; end if;
+
+  -- ── Posting a held game (client insert snaps drop_at to the slot) ──
+  perform set_config('request.jwt.claims', json_build_object('sub', v_org)::text, true);
+  set local role authenticated;
+  insert into public.matches (organizer_id, location_id, venue_type, kickoff_at, duration_min, ends_at, max_players,
+                              join_mode, status, share_slug, drop_at, drop_announced_at)
+    values (v_org, v_loc, 'open_area', now() + interval '20 days', 60, now() + interval '20 days 1 hour', 10,
+            'instant', 'open', 's13a-' || substr(md5(random()::text), 1, 8), now() + interval '20 days', now())
+    returning id, drop_at into v_m, v_slot;
+  -- Clients can't post a Session directly.
+  begin
+    insert into public.matches (organizer_id, location_id, venue_type, kickoff_at, duration_min, ends_at, max_players,
+                                join_mode, status, share_slug, kind)
+      values (v_org, v_loc, 'open_area', now() + interval '20 days', 60, now() + interval '20 days 1 hour', 10,
+              'instant', 'open', 's13x-' || substr(md5(random()::text), 1, 8), 'session');
+    raise exception 'S13 FAIL: client posted a session';
+  exception when others then if sqlerrm not like '%SESSIONS_VIA_RPC%' then raise; end if; end;
+  reset role;
+  if v_slot is distinct from v_k then raise exception 'S13 FAIL: drop_at not snapped (% vs %)', v_slot, v_k; end if;
+  if (select drop_announced_at from public.matches where id = v_m) is not null then raise exception 'S13 FAIL: client set announced'; end if;
+
+  -- Organiser can't move the drop later; nobody can join before it.
+  set local role authenticated;
+  update public.matches set drop_at = drop_at + interval '1 day', kind = 'session' where id = v_m;
+  reset role;
+  if (select drop_at from public.matches where id = v_m) <> v_slot or (select kind from public.matches where id = v_m) <> 'game'
+    then raise exception 'S13 FAIL: drop moved / kind changed by client'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_new)::text, true);
+  begin perform public.join_match(v_m); raise exception 'S13 FAIL: joined before the drop';
+  exception when others then if sqlerrm not like '%NOT_DROPPED%' then raise; end if; end;
+
+  -- "Email me when it drops": own rows, only for held games.
+  perform set_config('request.jwt.claims', json_build_object('sub', v_rem)::text, true);
+  set local role authenticated;
+  insert into public.drop_reminders (user_id, match_id) values (v_rem, v_m);
+  begin insert into public.drop_reminders (user_id, match_id) values (v_ali, v_m); raise exception 'S13 FAIL: reminder for someone else';
+  exception when insufficient_privilege then null; end;
+  reset role;
+
+  -- A northern game drops at the same time (Ali isn't told about it).
+  insert into public.matches (organizer_id, location_id, venue_type, kickoff_at, duration_min, ends_at, max_players,
+                              join_mode, status, share_slug, drop_at)
+    values (v_org, v_loc_n, 'open_area', now() + interval '20 days', 60, now() + interval '20 days 1 hour', 10,
+            'instant', 'open', 's13b-' || substr(md5(random()::text), 1, 8), now() + interval '20 days')
+    returning id into v_m2;
+
+  -- ── Release early (organiser) → announced on the next run ──
+  perform set_config('request.jwt.claims', json_build_object('sub', v_org)::text, true);
+  set local role authenticated;
+  update public.matches set drop_at = null where id = v_m;
+  reset role;
+  if (select drop_at from public.matches where id = v_m) > now() then raise exception 'S13 FAIL: release early'; end if;
+  update public.matches set drop_at = now() - interval '1 minute' where id = v_m2;   -- its Drop has come
+
+  perform set_config('request.jwt.claims', '', true);
+  v_n := public.run_drops();
+  -- m (southern): Rem (reminder) + Ali (area alerts). m2 (northern): Nor. Organiser never.
+  if v_n <> 3 then raise exception 'S13 FAIL: run_drops queued % (want 3)', v_n; end if;
+  if exists (select 1 from public.drop_alerts_queue where user_id = v_org) then raise exception 'S13 FAIL: organiser queued'; end if;
+  if exists (select 1 from public.drop_alerts_queue where user_id = v_ali and match_id = v_m2) then raise exception 'S13 FAIL: wrong area queued'; end if;
+  if public.run_drops() <> 0 then raise exception 'S13 FAIL: announced twice'; end if;
+
+  perform set_config('request.jwt.claims', json_build_object('sub', v_new)::text, true);
+  if public.join_match(v_m) <> 'accepted' then raise exception 'S13 FAIL: join after drop'; end if;
+  perform set_config('request.jwt.claims', '', true);
+
+  if public.drop_alert_emails_due() <> 3 then raise exception 'S13 FAIL: due = %', public.drop_alert_emails_due(); end if;
+  select count(*) into v_n from public.claim_drop_alert_emails(10) c
+   where c.email in ('s13_rem@test.co', 's13_ali@test.co', 's13_nor@test.co') and jsonb_array_length(c.games) = 1;
+  if v_n <> 3 then raise exception 'S13 FAIL: claimed % drop emails', v_n; end if;
+  if (select count(*) from public.claim_drop_alert_emails(10)) <> 0 then raise exception 'S13 FAIL: drop email claimed twice'; end if;
+
+  -- ── Area Captain: 3 completed weekly games with 4+ ticked → Captain ──
+  perform set_config('request.jwt.claims', json_build_object('sub', v_org)::text, true);
+  if cardinality(public.my_captain_areas()) <> 0 then raise exception 'S13 FAIL: captain too early'; end if;
+  begin perform public.create_session('southern', now() + interval '10 days', 60, 10, 0, 'Real Field', null, null, null);
+        raise exception 'S13 FAIL: non-captain posted a session';
+  exception when others then if sqlerrm not like '%NOT_CAPTAIN%' then raise; end if; end;
+  for i in 1..3 loop
+    insert into public.matches (organizer_id, location_id, venue_type, kickoff_at, duration_min, ends_at, max_players,
+                                join_mode, status, share_slug, series_id)
+      values (v_org, v_loc, 'open_area', now() - make_interval(days => 7 * i), 60, now() - make_interval(days => 7 * i) + interval '1 hour',
+              10, 'instant', 'completed', 's13s' || i || '-' || substr(md5(random()::text), 1, 6), v_series)
+      returning id into v_g;
+    update public.match_players set status = 'attended' where match_id = v_g;   -- organiser's seat
+    for j in 1..3 loop
+      insert into public.match_players (match_id, user_id, status)
+        values (v_g, (array[v_vet, v_rem, v_ali])[j], 'attended');
+    end loop;
+  end loop;
+  if public.my_captain_areas() <> array['southern'] then raise exception 'S13 FAIL: captain areas %', public.my_captain_areas(); end if;
+
+  -- ── Sessions ──
+  begin perform public.create_session('northern', now() + interval '10 days', 60, 10, 0, 'Field', null, null, null);
+        raise exception 'S13 FAIL: captain of another area';
+  exception when others then if sqlerrm not like '%NOT_CAPTAIN%' then raise; end if; end;
+  begin perform public.create_session('southern', now() + interval '1 day', 60, 10, 0, 'Field', null, null, null);
+        raise exception 'S13 FAIL: session too soon';
+  exception when others then if sqlerrm not like '%TOO_SOON%' then raise; end if; end;
+  v_s := public.create_session('southern', date_trunc('month', now() + interval '40 days') + interval '10 days 19 hours',
+                               60, 10, 0, 'Kenilworth Racecourse field', '1 Example Rd', 'Gate on the left', 'Session #1');
+  if (select kind from public.matches where id = v_s) <> 'session'
+     or (select l.name from public.matches m join public.locations l on l.id = m.location_id where m.id = v_s) <> 'Secret location'
+     or (select l.neighborhood from public.matches m join public.locations l on l.id = m.location_id where m.id = v_s) <> 'Southern Suburbs'
+    then raise exception 'S13 FAIL: session placeholder venue'; end if;
+  begin perform public.create_session('southern', date_trunc('month', now() + interval '40 days') + interval '12 days 19 hours',
+                                      60, 10, 0, 'Again', null, null, null);
+        raise exception 'S13 FAIL: two sessions in a month';
+  exception when others then if sqlerrm not like '%ONE_A_MONTH%' then raise; end if; end;
+
+  -- Earned window: New can't claim; Vet (3 games) and Bro (brought Kid, who played) can.
+  update public.profiles set games_played = 1 where id = v_kid;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_new)::text, true);
+  if (public.my_session_eligibility() ->> 'eligible')::boolean then raise exception 'S13 FAIL: New eligible'; end if;
+  begin perform public.join_match(v_s); raise exception 'S13 FAIL: unearned claim';
+  exception when others then if sqlerrm not like '%NOT_EARNED%' then raise; end if; end;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_vet)::text, true);
+  if public.join_match(v_s) <> 'accepted' then raise exception 'S13 FAIL: Vet claim'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_bro)::text, true);
+  if not (public.my_session_eligibility() ->> 'eligible')::boolean then raise exception 'S13 FAIL: Bro not eligible'; end if;
+  if public.join_match(v_s) <> 'accepted' then raise exception 'S13 FAIL: Bro claim'; end if;
+
+  -- Venue: Captain sees it; the list doesn't until 24h before; outsiders never.
+  perform set_config('request.jwt.claims', json_build_object('sub', v_org)::text, true);
+  set local role authenticated;
+  select count(*) into v_n from public.session_details where match_id = v_s;
+  reset role;
+  if v_n <> 1 then raise exception 'S13 FAIL: captain cannot see venue'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_vet)::text, true);
+  set local role authenticated;
+  select count(*) into v_n from public.session_details where match_id = v_s;
+  reset role;
+  if v_n <> 0 then raise exception 'S13 FAIL: venue shown before reveal'; end if;
+
+  -- Inside 48h: open to everyone. Inside 24h: the list sees the venue.
+  update public.matches set kickoff_at = now() + interval '20 hours', ends_at = now() + interval '21 hours' where id = v_s;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_new)::text, true);
+  if public.join_match(v_s) <> 'accepted' then raise exception 'S13 FAIL: open claim inside 48h'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_vet)::text, true);
+  set local role authenticated;
+  select venue_name into v_code from public.session_details where match_id = v_s;
+  reset role;
+  if v_code is distinct from 'Kenilworth Racecourse field' then raise exception 'S13 FAIL: list cannot see revealed venue'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_nor)::text, true);
+  set local role authenticated;
+  select count(*) into v_n from public.session_details where match_id = v_s;
+  reset role;
+  if v_n <> 0 then raise exception 'S13 FAIL: outsider sees venue'; end if;
+  perform set_config('request.jwt.claims', '', true);
+
+  -- ── Lockdown ──
+  set local role anon;
+  begin perform public.create_session('southern', now() + interval '10 days', 60, 10, 0, 'x', null, null, null);
+        raise exception 'S13 FAIL: anon create_session';
+  exception when insufficient_privilege then null; end;
+  begin perform public.run_drops(); raise exception 'S13 FAIL: anon run_drops';
+  exception when insufficient_privilege then null; end;
+  begin select count(*) into v_n from public.session_details; raise exception 'S13 FAIL: anon read venues';
+  exception when insufficient_privilege then null; end;
+  perform public.drop_schedule();   -- public
+  perform public.area_for('x');      -- public
+  reset role;
+  set local role authenticated;
+  begin perform public.claim_drop_alert_emails(5); raise exception 'S13 FAIL: user claimed drop emails';
+  exception when insufficient_privilege then null; end;
+  begin perform public.drop_alert_emails_due(); raise exception 'S13 FAIL: user counted drop emails';
+  exception when insufficient_privilege then null; end;
+  begin perform public.run_drops(); raise exception 'S13 FAIL: user ran drops';
+  exception when insufficient_privilege then null; end;
+  begin perform public.captain_areas(v_org); raise exception 'S13 FAIL: user called captain_areas';
+  exception when insufficient_privilege then null; end;
+  begin perform public.claim_checkin_emails(5); raise exception 'S13 FAIL: user claimed checkin emails';
+  exception when insufficient_privilege then null; end;
+  begin select count(*) into v_n from public.drop_alerts_queue; raise exception 'S13 FAIL: user read drop queue';
+  exception when insufficient_privilege then null; end;
+  reset role;
+
+  raise notice 'SCENARIO 13 PASSED — Drop (snap, hold, release, announce by reminder/area, one email each), Captains earned, Sessions (earned window, monthly, secret venue reveal)';
+end $$;
+
+
 rollback;  -- leave the database untouched

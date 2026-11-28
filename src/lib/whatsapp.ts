@@ -26,13 +26,16 @@ export function buildGroupList(params: {
   shareSlug: string;
   siteUrl: string;
   labels?: string[]; // S6: "Beginner · Mixed · 30+"
+  dropAtIso?: string | null; // S6 The Drop: held until then
 }): { text: string; whatsappUrl: string; link: string } {
   const link = `${params.siteUrl}/m/${params.shareSlug}`;
   const price = params.pricePerPlayer > 0 ? `R${params.pricePerPlayer} each` : "Free";
   const head = [params.title?.trim(), when(params.kickoffIso), params.venue, price].filter(Boolean).join(" · ");
   const list = params.names.slice(0, params.maxPlayers).map((n, i) => `${i + 1}. ${n}`);
   const left = Math.max(0, params.maxPlayers - params.names.length);
-  const tail = left > 0 ? `${left} spot${left === 1 ? "" : "s"} left → ${link}` : `Full. Waiting list → ${link}`;
+  const tail = params.dropAtIso
+    ? `Opens at the Drop, ${when(params.dropAtIso)} → ${link}`
+    : left > 0 ? `${left} spot${left === 1 ? "" : "s"} left → ${link}` : `Full. Waiting list → ${link}`;
   const tags = params.labels?.length ? [params.labels.join(" · ")] : [];
   const text = [`⚽ ${head}`, ...tags, ...list, tail].join("\n");
   return { text, link, whatsappUrl: `https://wa.me/?text=${encodeURIComponent(text)}` };

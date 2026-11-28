@@ -4,6 +4,7 @@ import { canPostGames } from "@/lib/entitlements";
 import { MatchCreateForm } from "@/components/match/MatchCreateForm";
 import type { JoinMode, LastGameDefaults, VenueOption } from "@/lib/types";
 import { cleanLabels, type GameLabels } from "@/lib/labels";
+import type { DropSchedule } from "@/lib/drop";
 
 export default async function NewMatchPage() {
   const supabase = createClient();
@@ -16,7 +17,7 @@ export default async function NewMatchPage() {
   // by the middleware).
   if (!(await canPostGames(uid))) redirect("/wallet");
 
-  const [{ data: seeded }, { data: mineVenues }, { data: last }] = await Promise.all([
+  const [{ data: seeded }, { data: mineVenues }, { data: last }, { data: dropSchedule }] = await Promise.all([
     supabase.from("locations").select("id, name, type, neighborhood").eq("is_seeded", true)
       .order("name", { ascending: true }).returns<VenueOption[]>(),
     // Saved venues: the fields this organiser has added before.
@@ -28,6 +29,7 @@ export default async function NewMatchPage() {
       .order("created_at", { ascending: false }).limit(1)
       .maybeSingle<{ id: string; location_id: string; kickoff_at: string; duration_min: number; max_players: number;
         price_per_player_zar: number; join_mode: JoinMode; title: string | null } & GameLabels>(),
+    supabase.rpc("drop_schedule"),
   ]);
 
   // One entry per saved field name (older duplicates hidden).
@@ -57,7 +59,7 @@ export default async function NewMatchPage() {
   return (
     <>
       <h1 className="mb-6 text-2xl font-black tracking-tight">Post a game</h1>
-      <MatchCreateForm venues={seeded ?? []} savedVenues={saved} defaults={defaults} />
+      <MatchCreateForm venues={seeded ?? []} savedVenues={saved} defaults={defaults} dropSchedule={(dropSchedule as DropSchedule | null) ?? null} />
     </>
   );
 }

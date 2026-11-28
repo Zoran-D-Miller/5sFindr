@@ -7,6 +7,7 @@ import { PositionPicker } from "@/components/profile/PositionPicker";
 import { NEIGHBOURHOODS } from "@/lib/waitlist";
 import { LabelPicker } from "@/components/match/LabelPicker";
 import { cleanLabels, type GameLabels } from "@/lib/labels";
+import { dropRule, type DropSchedule } from "@/lib/drop";
 import type { CreateMatchInput, JoinMode, LastGameDefaults, Position, VenueOption } from "@/lib/types";
 
 const inputCls =
@@ -98,10 +99,12 @@ export function MatchCreateForm({
   venues,
   savedVenues = [],
   defaults = null,
+  dropSchedule = null,
 }: {
   venues: VenueOption[];
   savedVenues?: VenueOption[];
   defaults?: LastGameDefaults | null;
+  dropSchedule?: DropSchedule | null;
 }) {
   const known = [...savedVenues, ...venues];
   const startVenue =
@@ -121,6 +124,7 @@ export function MatchCreateForm({
   const [paymentDetails, setPaymentDetails] = useState(defaults?.paymentDetails ?? "");
   const [repeatWeeks, setRepeatWeeks] = useState(1);
   const [labels, setLabels] = useState<GameLabels>(cleanLabels(defaults?.labels));
+  const [drop, setDrop] = useState(false);
 
   const [moreOpen, setMoreOpen] = useState(false);
   const [joinMode, setJoinMode] = useState<JoinMode>(defaults?.joinMode ?? "instant");
@@ -157,6 +161,7 @@ export function MatchCreateForm({
       repeatWeeks,
       paymentDetails: price > 0 ? paymentDetails : undefined,
       labels,
+      drop: !!dropSchedule && drop,
     };
 
     startTransition(async () => {
@@ -274,6 +279,21 @@ export function MatchCreateForm({
           ]}
         />
       </Section>
+
+      {dropSchedule && (
+        <Section label="The Drop">
+          <label className="mt-2 flex items-start gap-3 rounded-2xl border border-ink-700 bg-ink-800 p-3 text-sm">
+            <input type="checkbox" checked={drop} onChange={(e) => setDrop(e.target.checked)} className="mt-0.5 h-4 w-4 accent-pitch" />
+            <span>
+              Hold {repeatWeeks > 1 ? "each game" : "it"} for the weekly Drop ({dropRule(dropSchedule)})
+              <span className="block text-xs text-white/45">
+                The link shows a countdown and opens at the Drop before kickoff. People who asked get an email then.
+                If that Drop has already passed, the game opens straight away. Optional.
+              </span>
+            </span>
+          </label>
+        </Section>
+      )}
 
       <Section label="Labels">
         <LabelPicker value={labels} onChange={setLabels} />

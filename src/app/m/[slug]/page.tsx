@@ -10,6 +10,9 @@ import { StillComing } from "@/components/match/StillComing";
 import { ConfirmFromEmail } from "@/components/match/ConfirmFromEmail";
 import { FirstGameToggle } from "@/components/match/FirstGameToggle";
 import { labelList } from "@/lib/labels";
+import { DropCountdown } from "@/components/drop/DropCountdown";
+import { SessionCard, type SessionEligibility, type SessionVenue } from "@/components/drop/SessionCard";
+import { dropWhen, isHeld } from "@/lib/drop";
 import type { ParticipantStatus } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
@@ -19,6 +22,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const description = [
     m.location?.name,
     ...labelList(m),
+    m.kind === "session" ? "Session: secret location, revealed 24h before" : null,
+    isHeld(m.drop_at) ? `Opens at the Drop, ${dropWhen(m.drop_at!)}` : null,
     m.price_per_player_zar > 0 ? `R${m.price_per_player_zar} each` : "Free",
     spotsLabel(m),
     "Tap “I’m in”, no app needed.",
@@ -76,6 +81,19 @@ export default async function MatchInvitePage({
   const faces = match.players.slice(0, 8);
   const labels = labelList(match);
   // S6: "First game in Cape Town?" for players who've never played a 5sFindr game.
+  // S6 part 2: The Drop + Sessions.
+  const live = match.status === "open" || match.status === "full";
+  const held = live && isHeld(match.drop_at);
+  const isSession = match.kind === "session";
+  const [{ data: sessionVenue }, { data: eligibilityRaw }, { data: myReminder }] = await Promise.all([
+    isSession && uid
+      ? supabase.from("session_details").select("venue_name, address, directions").eq("match_id", match.id).maybeSingle<SessionVenue>()
+      : Promise.resolve({ data: null }),
+    isSession && uid && !isOrganizer ? supabase.rpc("my_session_eligibility") : Promise.resolve({ data: null }),
+    held && uid && !isOrganizer
+      ? supabase.from("drop_reminders").select("match_id").eq("match_id", match.id).eq("user_id", uid).maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
   const canTagFirstGame = !isOrganizer && (myStatus === "requested" || myStatus === "accepted") &&
     msToKickoff > 0 && (match.status === "open" || match.status === "full") && myGamesPlayed === 0;
 
@@ -146,6 +164,26 @@ export default async function MatchInvitePage({
       </div>
 
       <div className="mt-6 space-y-4">
+        {isSession && (
+          <SessionCard
+            area={match.location?.neighborhood ?? null}
+            kickoffIso={match.kickoff_at}
+            venue={(sessionVenue as SessionVenue | null) ?? null}
+            isOrganizer={isOrganizer}
+            eligibility={(eligibilityRaw as SessionEligibility | null) ?? null}
+          />
+        )}
+        {held && (
+          <DropCountdown
+            matchId={match.id}
+            dropAtIso={match.drop_at!}
+            shareSlug={params.slug}
+            isOrganizer={isOrganizer}
+            canEmail={!!user?.email && !user.is_anonymous}
+            reminded={!!myReminder}
+            signedIn={!!uid}
+          />
+        )}
         {searchParams.c && <ConfirmFromEmail token={searchParams.c} />}
         {!searchParams.c && askNow && (
           <StillComing matchId={match.id} kickoffIso={match.kickoff_at} confirmed={false} />
@@ -159,7 +197,7 @@ export default async function MatchInvitePage({
           <Link href={`/matches/${match.id}`} className="btn-primary block w-full text-center">
             Manage your game
           </Link>
-        ) : (
+        ) : held ? null : (
           <PlayerActions
             matchId={match.id}
             matchStatus={match.status}
