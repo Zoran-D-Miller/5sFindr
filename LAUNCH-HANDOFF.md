@@ -390,14 +390,21 @@ then open; video audio = real SFX + Zoran's own voice (see content notes, not co
   `join_match` re-created with the Drop + Session checks; `user_settings.drop_alerts`, `drop_reminders` (own rows),
   `drop_alerts_queue` (no grants), `run_drops`, `drop_alert_emails_due`, `claim_drop_alert_emails` (service only);
   `claim_checkin_emails` re-created with `is_session`; `private.checkins_tick` re-created (runs `run_drops`)). Tested
-  locally: new scenario 13, all scenarios 1–13 pass. **Not applied to prod yet.**
+  locally: new scenario 13, all scenarios 1–13 pass. **0032 applied to prod 2026-11-29** (version 20261129132821)
+  with Zoran's OK; the SQL is the repo file with shortened comments. Checked: `match_feed` has `drop_at` + `kind`, Drop
+  = Wed 19:00 (next 2026-12-02 19:00), the guard trigger exists and is SECURITY INVOKER, RLS on `session_details` /
+  `drop_reminders` / `drop_alerts_queue`, `create_session` signed-in only (not anon), `run_drops` /
+  `claim_drop_alert_emails` / `claim_checkin_emails` not callable by users (service role can claim), `checkins_tick`
+  runs `run_drops`, cron `no-show-checkins` still every 10 min. Security advisor: only the intended new items
+  (`drop_alerts_queue` RLS with no policy, `drop_schedule` callable signed out, the signed-in RPCs). The old app code
+  still works with it until the PR is merged.
 - Checked: `tsc`, `next build`, the `/m/` page of a held Session rendered locally against a mock DB (Session card,
   countdown, calendar file, no "I'm in" while held). Not checked against real data.
 - Note: Resend's free tier is 100 emails/day. A busy Drop could hit that; each cron run sends ≤100 across all kinds
   and the rest wait for the next run.
 
 **Zoran, for S6 part 2:**
-1. OK applying migration 0032 to prod (`ujhbbwptsaefpzangvwa`). Then merge the PR (deploys on merge).
+1. ~~OK applying migration 0032 to prod~~ Done 2026-11-29. Merge the S6 part 2 PR (#24) (deploys on merge).
 
 ## Next session → S7 (launch kit) in PRODUCT-BRIEF.md
 "Claim your profile" email (magic link, pre-filled from the waitlist) in batches through Resend, with an unsubscribe
