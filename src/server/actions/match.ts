@@ -115,6 +115,9 @@ export async function createMatch(input: CreateMatchInput): Promise<CreateMatchR
       ...base,
       kickoff_at: start.toISOString(),
       ends_at: new Date(start.getTime() + duration * 60_000).toISOString(),
+      // S6 The Drop: any value asks to hold the game; the DB snaps it to the
+      // weekly Drop before kickoff (or leaves it open if that's already past).
+      drop_at: input.drop ? start.toISOString() : null,
     };
     // Insert with a fresh slug, retrying only on a unique-violation (23505).
     let id: string | null = null;

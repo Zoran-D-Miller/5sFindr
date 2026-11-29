@@ -63,7 +63,7 @@ Next.js 14 PWA (Supabase + Paystack ZAR) for finding and filling 5-a-side games 
 
 ## Automation: what runs nightly (since 2026-11-15)
 - **06:00 daily: scheduled task `5sfindr-waitlist-digest`** (Claude app → sidebar → Scheduled). It runs one read-only
-  SELECT on Supabase `waitlist` and saves a Gmail **draft** in zoran.d.miller@gmail.com, To: 5sfindr@gmail.com. It never
+  SELECT on Supabase `waitlist` and saves a Gmail **draft** in Zoran's personal Gmail, To: 5sfindr@gmail.com. It never
   sends anything and never contacts anyone on the list. The draft holds counts, area unlock progress (50 players per
   launch area), source/utm, referrals (first names only) and one content hook. It excludes the founder's test rows
   (seq 7, 14, 15). It runs only while the Claude app is open, otherwise at the next launch.
@@ -360,11 +360,56 @@ linked to the FB Page.
 1. ~~OK applying migration 0031 to prod~~ Done 2026-11-26. Merge the S6 PR (#23) (deploys on merge).
 2. After deploy: post a test game with labels, check the invite preview and WhatsApp text show them.
 
-## Next session → S6 part 2 (The Drop + Sessions), then S7
-The Drop (new games in an area released at a set time each week, with alerts) and Sessions (a secret-location game
-run by an Area Captain, location revealed 24h before to those who claimed a spot; earned by showing up 3 times or
-bringing a new player who shows up). Needs an Area Captain role. See GROWTH-STRATEGY.md §6a. Then S7 (launch kit) in
-PRODUCT-BRIEF.md. Outreach to organisers (GROWTH-STRATEGY.md §12) runs alongside.
+## Update 2026-11-28: S6 part 2 built (The Drop + Sessions), branch `claude/s6-part2-drop-sessions`
+Decisions (Zoran, 2026-11-28): countdown + alert for the Drop; Captains earned automatically; Sessions earned first,
+then open; video audio = real SFX + Zoran's own voice (see content notes, not code).
+- [x] **The Drop:** one weekly time for the whole city, **Wednesdays 19:00** (Cape Town). Change it in Supabase SQL:
+  `update app_config set drop_dow = 3, drop_time = '19:00';` (0 = Sunday). When posting, "Hold it for the weekly Drop"
+  holds each game until the Drop before it (at least 2h before kickoff; if that Drop has passed it opens straight
+  away). While held, the game page and `/m/` link show a live countdown and nobody can join (`NOT_DROPPED`, enforced
+  in `join_match`). People can "Add the Drop to my calendar" (`/api/drop/<slug>/ics`, no account) or, signed in with an
+  email, "Email me when it drops". The organiser can "Open it now". The WhatsApp list says "Opens at the Drop, …".
+  Feed cards show "Drops Wed 3 Dec, 19:00". At drop time the 10-min cron announces it and emails, one per person
+  per Drop: people who asked on that game, plus people with **Drop alerts** on (profile, default off) whose home area
+  matches the game's. **The waitlist is not emailed** (it never opted in to Drop alerts; waitlist emails are S7).
+- [x] **Area Captains (earned, no manual step):** run a weekly game: 3 completed games in one weekly series, each with
+  4+ players ticked, the last in the past 60 days → Captain of that area. Profile shows "Area Captain · Southern
+  Suburbs" + "Run a Session".
+- [x] **Sessions** (`/sessions/new`, Captains only): one a month per Captain, posted 3–60 days ahead. The venue is
+  stored privately (`session_details`, RLS): the Captain always sees it; the people on the list see it from **24h
+  before kickoff**. Everywhere public (feed, link preview, share text, recap card) it's "Secret location · <area>".
+  Until **48h before kickoff** only players who've earned it can claim a spot (3 games played, or brought a new
+  player via their invite link who has played; `NOT_EARNED`); then any spots left are open to everyone. The 24h/3h
+  "Still coming?" email for a Session adds "The location is now on the game page."
+- Area mapping now lives in SQL too (`public.area_for`, same keywords as `src/lib/areas.ts`: keep both in sync).
+- Privacy page: Drop emails + Session venues added.
+- **Migration 0032_drop_sessions** (`app_config.drop_dow/drop_time`, `drop_slot_before`, `drop_schedule`; `matches.drop_at
+  / drop_announced_at / kind` + `match_feed` re-created; invoker guard trigger `matches_drop_session_guard` (clients
+  can't post Sessions, mark drops announced, or add/move a drop; only release early); `captain_areas`,
+  `my_captain_areas`, `session_eligibility`, `my_session_eligibility`; `session_details` + RLS; `create_session`;
+  `join_match` re-created with the Drop + Session checks; `user_settings.drop_alerts`, `drop_reminders` (own rows),
+  `drop_alerts_queue` (no grants), `run_drops`, `drop_alert_emails_due`, `claim_drop_alert_emails` (service only);
+  `claim_checkin_emails` re-created with `is_session`; `private.checkins_tick` re-created (runs `run_drops`)). Tested
+  locally: new scenario 13, all scenarios 1–13 pass. **0032 applied to prod 2026-11-29** (version 20261129132821)
+  with Zoran's OK; the SQL is the repo file with shortened comments. Checked: `match_feed` has `drop_at` + `kind`, Drop
+  = Wed 19:00 (next 2026-12-02 19:00), the guard trigger exists and is SECURITY INVOKER, RLS on `session_details` /
+  `drop_reminders` / `drop_alerts_queue`, `create_session` signed-in only (not anon), `run_drops` /
+  `claim_drop_alert_emails` / `claim_checkin_emails` not callable by users (service role can claim), `checkins_tick`
+  runs `run_drops`, cron `no-show-checkins` still every 10 min. Security advisor: only the intended new items
+  (`drop_alerts_queue` RLS with no policy, `drop_schedule` callable signed out, the signed-in RPCs). The old app code
+  still works with it until the PR is merged.
+- Checked: `tsc`, `next build`, the `/m/` page of a held Session rendered locally against a mock DB (Session card,
+  countdown, calendar file, no "I'm in" while held). Not checked against real data.
+- Note: Resend's free tier is 100 emails/day. A busy Drop could hit that; each cron run sends ≤100 across all kinds
+  and the rest wait for the next run.
+
+**Zoran, for S6 part 2:**
+1. ~~OK applying migration 0032 to prod~~ Done 2026-11-29. Merge the S6 part 2 PR (#24) (deploys on merge).
+
+## Next session → S7 (launch kit) in PRODUCT-BRIEF.md
+"Claim your profile" email (magic link, pre-filled from the waitlist) in batches through Resend, with an unsubscribe
+link; WhatsApp community link; area unlock announcements. Outreach to organisers (GROWTH-STRATEGY.md §12) runs
+alongside. Content: C5 cinematic edit with Zoran's 6 clips (see `content/cinematic/c5-alone-to-crew/`).
 
 ## Working style
 - The user starts a fresh session every couple of prompts. Keep this file current; don't re-derive context.

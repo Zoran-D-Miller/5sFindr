@@ -15,6 +15,8 @@ export interface InviteData extends GameLabels {
   join_mode: JoinMode;
   status: MatchStatus;
   organizer_id: string;
+  drop_at: string | null;
+  kind: "game" | "session";
   location: { name: string; neighborhood: string | null } | null;
   organizer: { name: string } | null;
   players: { user_id: string; name: string; avatar_url: string | null; status: ParticipantStatus }[];
@@ -29,7 +31,7 @@ export async function loadInvite(slug: string): Promise<InviteData | null> {
   const { data: match } = await db
     .from("matches")
     .select(
-      "id, title, venue_type, kickoff_at, max_players, price_per_player_zar, join_mode, status, organizer_id, skill_tag, group_tag, over_30, location:locations(name, neighborhood), organizer:profiles!organizer_id(name)",
+      "id, title, venue_type, kickoff_at, max_players, price_per_player_zar, join_mode, status, organizer_id, skill_tag, group_tag, over_30, drop_at, kind, location:locations(name, neighborhood), organizer:profiles!organizer_id(name)",
     )
     .eq("share_slug", slug)
     .maybeSingle<Omit<InviteData, "players">>();

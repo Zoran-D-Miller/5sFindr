@@ -135,6 +135,9 @@ export interface MatchFeedItem {
   skill_tag: SkillTag | null;
   group_tag: GroupTag | null;
   over_30: boolean;
+  // S6 part 2 (0032)
+  drop_at: string | null;
+  kind: "game" | "session";
 }
 
 /** A seeded venue option for the create-match dropdown. */
@@ -167,6 +170,8 @@ export interface CreateMatchInput {
   paymentDetails?: string;
   /** S6 labels: skill, women's / mixed, 30+. */
   labels?: Partial<GameLabels>;
+  /** S6 The Drop: hold each game until the weekly Drop before it. */
+  drop?: boolean;
 }
 
 /** The organiser's last game, used to pre-fill the post form. */

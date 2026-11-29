@@ -13,6 +13,7 @@ export interface CheckinRow {
   title: string | null;
   share_slug: string;
   organizer_name: string | null;
+  is_session?: boolean; // S6 Sessions: the secret location is now on the game page
 }
 
 function timeOnly(iso: string) {
@@ -39,9 +40,10 @@ export function checkinEmail(row: CheckinRow, siteUrl: string): Email {
 
   const lastCall = row.stage === "3h";
   const subject = lastCall ? `Last call: still coming at ${timeOnly(row.kickoff_at)}?` : `Still coming? ${kickoff}`;
-  const lead = lastCall
+  const reveal = row.is_session ? " The Session's location is now on the game page." : "";
+  const lead = (lastCall
     ? `Kickoff is in about 3 hours. Tap below so ${organiser} knows you're coming. Spots nobody confirms are freed 90 minutes before kickoff so others can play.`
-    : `You're on the list for this game. Tap below so ${organiser} knows you're coming.`;
+    : `You're on the list for this game. Tap below so ${organiser} knows you're coming.`) + reveal;
 
   const text = [
     `Hi ${first},`,
