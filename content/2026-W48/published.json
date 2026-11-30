@@ -147,6 +147,10 @@
       "tiktok_status": "SEND_TO_USER_INBOX",
       "ai_label": "Zoran turns it on in the app",
       "at": "2026-11-30T17:03:36.359Z"
+    },
+    "2026-W48/07/facebook": {
+      "status": "claimed",
+      "claimed_at": "2026-11-30T17:33:13.102Z"
     }
   },
   "notices": {}
