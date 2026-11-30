@@ -149,8 +149,12 @@
       "at": "2026-11-30T17:03:36.359Z"
     },
     "2026-W48/07/facebook": {
-      "status": "claimed",
-      "claimed_at": "2026-11-30T17:33:13.102Z"
+      "status": "published",
+      "claimed_at": "2026-11-30T17:33:13.102Z",
+      "platform_id": "4707922049436220",
+      "permalink": "https://www.facebook.com/reel/4707922049436220",
+      "ai_label": "caption + on-screen chip",
+      "at": "2026-11-30T17:33:23.511Z"
     }
   },
   "notices": {}
