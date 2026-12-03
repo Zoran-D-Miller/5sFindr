@@ -8,8 +8,13 @@
       "error": "Graph POST 1149460968258385/photos: Missing or invalid image file"
     },
     "2026-W49/02/instagram": {
-      "status": "claimed",
-      "claimed_at": "2026-12-03T10:33:13.241Z"
+      "status": "published",
+      "claimed_at": "2026-12-03T10:33:13.241Z",
+      "container_id": "18141621058784859",
+      "platform_id": "18420831919090761",
+      "permalink": "https://www.instagram.com/p/Dge7SK-FszW/",
+      "ai_label": null,
+      "at": "2026-12-03T10:34:41.746Z"
     }
   },
   "notices": {}
