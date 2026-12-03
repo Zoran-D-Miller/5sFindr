@@ -6,6 +6,10 @@
       "claimed_at": "2026-12-03T10:33:13.241Z",
       "at": "2026-12-03T10:34:01.064Z",
       "error": "Graph POST 1149460968258385/photos: Missing or invalid image file"
+    },
+    "2026-W49/02/instagram": {
+      "status": "claimed",
+      "claimed_at": "2026-12-03T10:33:13.241Z"
     }
   },
   "notices": {}
