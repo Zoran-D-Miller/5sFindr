@@ -1,11 +1,11 @@
 {
   "week": "2026-W49",
   "timezone": "Africa/Johannesburg",
-  "generated_at": "2026-11-23T16:05:12.525Z",
-  "approved": false,
-  "approved_at": null,
-  "approved_by": null,
-  "approval_hash": null,
+  "generated_at": "2026-12-04T13:31:36.115Z",
+  "approved": true,
+  "approved_at": "2026-12-04T13:33:33.656Z",
+  "approved_by": "Zoran (in chat)",
+  "approval_hash": "feb0e08e3b73cba236e7807e39c3f700f9ce10196b41499b8c8a8f274e022d44",
   "items": [
     {
       "id": "2026-W49/02/facebook",
@@ -38,43 +38,51 @@
       "media": [
         {
           "path": "posts/02-never-cancels/slides/01.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/01.jpg",
+          "sha256": "ca1eb42abc8710ec323c0c0313a800bcad5a7a551fd43d9ea890b82fd2bd6181",
+          "file": "posts/02-never-cancels/publish/01.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/02.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/02.jpg",
+          "sha256": "33fc8a227ff20b685d5c3c2065cc1b1552fc2c5306ad10f5095a51388e8416bb",
+          "file": "posts/02-never-cancels/publish/02.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/03.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/03.jpg",
+          "sha256": "fb9a2ccc94811751c6fc70fec28bf36139743f16eb40f824d8bd74425941d04b",
+          "file": "posts/02-never-cancels/publish/03.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/04.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/04.jpg",
+          "sha256": "c9e59aed121f1deef555a1cb67b14cadaae98f28203db3a429abf2e1da4eaec3",
+          "file": "posts/02-never-cancels/publish/04.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/05.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/05.jpg",
+          "sha256": "f1510896d2f21c395e70d9825b27faa9cb13678cff282692feb7a5dc3f191838",
+          "file": "posts/02-never-cancels/publish/05.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/06.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/06.jpg",
+          "sha256": "6983daa11f871b3e05983db2a281c4d804c989c4bfd019c7ec0407dfa2d8261d",
+          "file": "posts/02-never-cancels/publish/06.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/07.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/07.jpg",
+          "sha256": "ee23cef6988a8a6daa7930418fac67ba3e3d64b48e38b0f574be592e7584e83e",
+          "file": "posts/02-never-cancels/publish/07.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/08.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/08.jpg",
+          "sha256": "553eafc4f53553959f35bf16d3bfe8dc0a23abac0f3fce130d1a0af30f673c56",
+          "file": "posts/02-never-cancels/publish/08.jpg"
         }
       ],
       "cover": null,
@@ -113,43 +121,51 @@
       "media": [
         {
           "path": "posts/02-never-cancels/slides/01.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/01.jpg",
+          "sha256": "ca1eb42abc8710ec323c0c0313a800bcad5a7a551fd43d9ea890b82fd2bd6181",
+          "file": "posts/02-never-cancels/publish/01.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/02.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/02.jpg",
+          "sha256": "33fc8a227ff20b685d5c3c2065cc1b1552fc2c5306ad10f5095a51388e8416bb",
+          "file": "posts/02-never-cancels/publish/02.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/03.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/03.jpg",
+          "sha256": "fb9a2ccc94811751c6fc70fec28bf36139743f16eb40f824d8bd74425941d04b",
+          "file": "posts/02-never-cancels/publish/03.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/04.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/04.jpg",
+          "sha256": "c9e59aed121f1deef555a1cb67b14cadaae98f28203db3a429abf2e1da4eaec3",
+          "file": "posts/02-never-cancels/publish/04.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/05.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/05.jpg",
+          "sha256": "f1510896d2f21c395e70d9825b27faa9cb13678cff282692feb7a5dc3f191838",
+          "file": "posts/02-never-cancels/publish/05.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/06.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/06.jpg",
+          "sha256": "6983daa11f871b3e05983db2a281c4d804c989c4bfd019c7ec0407dfa2d8261d",
+          "file": "posts/02-never-cancels/publish/06.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/07.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/07.jpg",
+          "sha256": "ee23cef6988a8a6daa7930418fac67ba3e3d64b48e38b0f574be592e7584e83e",
+          "file": "posts/02-never-cancels/publish/07.jpg"
         },
         {
           "path": "posts/02-never-cancels/slides/08.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/02-never-cancels/publish/08.jpg",
+          "sha256": "553eafc4f53553959f35bf16d3bfe8dc0a23abac0f3fce130d1a0af30f673c56",
+          "file": "posts/02-never-cancels/publish/08.jpg"
         }
       ],
       "cover": null,
@@ -177,14 +193,16 @@
       "media": [
         {
           "path": "posts/01-dropout-ep1-excuses/dropout-ep1-excuses.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/01-dropout-ep1-excuses/dropout-ep1-excuses.mp4",
+          "sha256": "7157593de23f21bafefa6544ba29c727b6cf9bdbe4f3b7bf0f3c25edb062839e",
+          "file": "posts/01-dropout-ep1-excuses/dropout-ep1-excuses.mp4"
         }
       ],
       "cover": {
         "path": "posts/01-dropout-ep1-excuses/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/01-dropout-ep1-excuses/publish/cover.jpg",
+        "sha256": "69471f6170099c5aaa14f86249205d2c6d15be73fbaa7fc2ecd3151f79f23bb2",
+        "file": "posts/01-dropout-ep1-excuses/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -212,14 +230,16 @@
       "media": [
         {
           "path": "posts/01-dropout-ep1-excuses/dropout-ep1-excuses.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/01-dropout-ep1-excuses/dropout-ep1-excuses.mp4",
+          "sha256": "7157593de23f21bafefa6544ba29c727b6cf9bdbe4f3b7bf0f3c25edb062839e",
+          "file": "posts/01-dropout-ep1-excuses/dropout-ep1-excuses.mp4"
         }
       ],
       "cover": {
         "path": "posts/01-dropout-ep1-excuses/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/01-dropout-ep1-excuses/publish/cover.jpg",
+        "sha256": "69471f6170099c5aaa14f86249205d2c6d15be73fbaa7fc2ecd3151f79f23bb2",
+        "file": "posts/01-dropout-ep1-excuses/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -247,14 +267,16 @@
       "media": [
         {
           "path": "posts/01-dropout-ep1-excuses/dropout-ep1-excuses.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/01-dropout-ep1-excuses/dropout-ep1-excuses.mp4",
+          "sha256": "7157593de23f21bafefa6544ba29c727b6cf9bdbe4f3b7bf0f3c25edb062839e",
+          "file": "posts/01-dropout-ep1-excuses/dropout-ep1-excuses.mp4"
         }
       ],
       "cover": {
         "path": "posts/01-dropout-ep1-excuses/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/01-dropout-ep1-excuses/publish/cover.jpg",
+        "sha256": "69471f6170099c5aaa14f86249205d2c6d15be73fbaa7fc2ecd3151f79f23bb2",
+        "file": "posts/01-dropout-ep1-excuses/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -280,14 +302,16 @@
       "media": [
         {
           "path": "posts/03-translated/w49-03-translated.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/03-translated/w49-03-translated.mp4",
+          "sha256": "08a09fd3aa52bd8cb9aba71012d222c4523bd29e23c86467e12978134d998a14",
+          "file": "posts/03-translated/w49-03-translated.mp4"
         }
       ],
       "cover": {
         "path": "posts/03-translated/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/03-translated/publish/cover.jpg",
+        "sha256": "77ec54ae2f358d7144d47db42d769275c83e76ca469a1c4e799063ecbc019f0b",
+        "file": "posts/03-translated/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -316,14 +340,16 @@
       "media": [
         {
           "path": "posts/03-translated/w49-03-translated.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/03-translated/w49-03-translated.mp4",
+          "sha256": "08a09fd3aa52bd8cb9aba71012d222c4523bd29e23c86467e12978134d998a14",
+          "file": "posts/03-translated/w49-03-translated.mp4"
         }
       ],
       "cover": {
         "path": "posts/03-translated/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/03-translated/publish/cover.jpg",
+        "sha256": "77ec54ae2f358d7144d47db42d769275c83e76ca469a1c4e799063ecbc019f0b",
+        "file": "posts/03-translated/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -352,14 +378,16 @@
       "media": [
         {
           "path": "posts/03-translated/w49-03-translated.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/03-translated/w49-03-translated.mp4",
+          "sha256": "08a09fd3aa52bd8cb9aba71012d222c4523bd29e23c86467e12978134d998a14",
+          "file": "posts/03-translated/w49-03-translated.mp4"
         }
       ],
       "cover": {
         "path": "posts/03-translated/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/03-translated/publish/cover.jpg",
+        "sha256": "77ec54ae2f358d7144d47db42d769275c83e76ca469a1c4e799063ecbc019f0b",
+        "file": "posts/03-translated/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -396,38 +424,45 @@
       "media": [
         {
           "path": "posts/05-cape-doctor/slides/01.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/01.jpg",
+          "sha256": "c524e959d885087739759d3c8f317d7548dc7f5386522d80d4b4b6de1c9cd14f",
+          "file": "posts/05-cape-doctor/publish/01.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/02.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/02.jpg",
+          "sha256": "dc9652907cb8c3804944deafbb727ce42e01aae99a2d1ba01a6493689c1e6bb4",
+          "file": "posts/05-cape-doctor/publish/02.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/03.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/03.jpg",
+          "sha256": "a8c29c6a8c5c875e0714928b78149b32acf15a6cbd8537e5d4aa4d82548a7b18",
+          "file": "posts/05-cape-doctor/publish/03.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/04.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/04.jpg",
+          "sha256": "770983add08fcdbcc557dda060c08bc0a6d1716ee33d5307e165643483d2c851",
+          "file": "posts/05-cape-doctor/publish/04.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/05.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/05.jpg",
+          "sha256": "864dc37dc2234e1c75b68a6b27a5762ce025abbd525744eedee54ef06bfc0a76",
+          "file": "posts/05-cape-doctor/publish/05.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/06.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/06.jpg",
+          "sha256": "05b81f5cfc106480774db502a173a8ed2dc0192a46f755a182a210d515dec00d",
+          "file": "posts/05-cape-doctor/publish/06.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/07.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/07.jpg",
+          "sha256": "8b08d0a573133b351cbe5e724a444d4bfaba1821e97b77c148ef84fc34d2e841",
+          "file": "posts/05-cape-doctor/publish/07.jpg"
         }
       ],
       "cover": null,
@@ -466,38 +501,45 @@
       "media": [
         {
           "path": "posts/05-cape-doctor/slides/01.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/01.jpg",
+          "sha256": "c524e959d885087739759d3c8f317d7548dc7f5386522d80d4b4b6de1c9cd14f",
+          "file": "posts/05-cape-doctor/publish/01.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/02.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/02.jpg",
+          "sha256": "dc9652907cb8c3804944deafbb727ce42e01aae99a2d1ba01a6493689c1e6bb4",
+          "file": "posts/05-cape-doctor/publish/02.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/03.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/03.jpg",
+          "sha256": "a8c29c6a8c5c875e0714928b78149b32acf15a6cbd8537e5d4aa4d82548a7b18",
+          "file": "posts/05-cape-doctor/publish/03.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/04.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/04.jpg",
+          "sha256": "770983add08fcdbcc557dda060c08bc0a6d1716ee33d5307e165643483d2c851",
+          "file": "posts/05-cape-doctor/publish/04.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/05.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/05.jpg",
+          "sha256": "864dc37dc2234e1c75b68a6b27a5762ce025abbd525744eedee54ef06bfc0a76",
+          "file": "posts/05-cape-doctor/publish/05.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/06.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/06.jpg",
+          "sha256": "05b81f5cfc106480774db502a173a8ed2dc0192a46f755a182a210d515dec00d",
+          "file": "posts/05-cape-doctor/publish/06.jpg"
         },
         {
           "path": "posts/05-cape-doctor/slides/07.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/05-cape-doctor/publish/07.jpg",
+          "sha256": "8b08d0a573133b351cbe5e724a444d4bfaba1821e97b77c148ef84fc34d2e841",
+          "file": "posts/05-cape-doctor/publish/07.jpg"
         }
       ],
       "cover": null,
@@ -525,14 +567,16 @@
       "media": [
         {
           "path": "posts/04-join-a-game/w49-04-join-a-game.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/04-join-a-game/w49-04-join-a-game.mp4",
+          "sha256": "f904186e477daa221ea343bf151867efc462d97d81baf0e424e2c44eca531bdc",
+          "file": "posts/04-join-a-game/w49-04-join-a-game.mp4"
         }
       ],
       "cover": {
         "path": "posts/04-join-a-game/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/04-join-a-game/publish/cover.jpg",
+        "sha256": "246ae88ff7336cccd23c1c0a85bded816e65671204470f00b8e42c97a0914bdd",
+        "file": "posts/04-join-a-game/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -561,14 +605,16 @@
       "media": [
         {
           "path": "posts/04-join-a-game/w49-04-join-a-game.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/04-join-a-game/w49-04-join-a-game.mp4",
+          "sha256": "f904186e477daa221ea343bf151867efc462d97d81baf0e424e2c44eca531bdc",
+          "file": "posts/04-join-a-game/w49-04-join-a-game.mp4"
         }
       ],
       "cover": {
         "path": "posts/04-join-a-game/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/04-join-a-game/publish/cover.jpg",
+        "sha256": "246ae88ff7336cccd23c1c0a85bded816e65671204470f00b8e42c97a0914bdd",
+        "file": "posts/04-join-a-game/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -597,17 +643,128 @@
       "media": [
         {
           "path": "posts/04-join-a-game/w49-04-join-a-game.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/04-join-a-game/w49-04-join-a-game.mp4",
+          "sha256": "f904186e477daa221ea343bf151867efc462d97d81baf0e424e2c44eca531bdc",
+          "file": "posts/04-join-a-game/w49-04-join-a-game.mp4"
         }
       ],
       "cover": {
         "path": "posts/04-join-a-game/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/04-join-a-game/publish/cover.jpg",
+        "sha256": "246ae88ff7336cccd23c1c0a85bded816e65671204470f00b8e42c97a0914bdd",
+        "file": "posts/04-join-a-game/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W49/11/tiktok",
+      "post": "11-c5-alone-to-crew",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2026-12-06T12:30:00+02:00",
+      "run_at": "2026-12-06T12:00:00+02:00",
+      "caption": "New city. No squad. Not for long.\n\nOne 5sFindr (said Fives Finder) link gets you a spot in a 5-a-side game near you in Cape Town. Your area opens at 50 players. AI-generated scenes, AI voice, real app.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #newincapetown #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#newincapetown",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical film in a thin four-pane grid with a small green dot at its centre. A phone glows green face-down on a table: \"New city. No squad.\" A 5sFindr invite page, Claim your spot is tapped: \"One link. One spot.\" Hands lace a boot with a green lace; a taxi passes Lion's Head at dusk; a man in a green bib stands at a pitch gate, seen from behind: \"One spot. Yours.\" The grid opens into one frame: a ball hits the net, \"Game on.\" Two fists bump: \"Came alone. Left with a crew.\" End card: 5sFindr, Claim your spot, Your area opens at 50 players.",
+      "media": [
+        {
+          "path": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "sha256": "3f7ce289eeebb475bbc2f7d710995959d9fb606608b0f659c7a231c24717a4e7",
+          "file": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/11-c5-alone-to-crew/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/publish/cover.jpg",
+        "sha256": "5dacf7c2af5ca38720e2f618d1d6dd1638fb137c8e4381d5e61f0d9bce65c038",
+        "file": "posts/11-c5-alone-to-crew/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI-generated video",
+      "excluded": false
+    },
+    {
+      "id": "2026-W49/11/facebook",
+      "post": "11-c5-alone-to-crew",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2026-12-06T12:30:00+02:00",
+      "run_at": "2026-12-06T12:30:00+02:00",
+      "caption": "New city. No squad. Not for long.\n\nOne link gets you a spot in a 5-a-side game near you. 5sFindr (said Fives Finder), Cape Town.\nYour area opens at 50 players. Claim your spot: link in bio.\n\nAI-generated scenes · AI voice · real app screens\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #newincapetown #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#newincapetown",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical film in a thin four-pane grid with a small green dot at its centre. A phone glows green face-down on a table: \"New city. No squad.\" A 5sFindr invite page, Claim your spot is tapped: \"One link. One spot.\" Hands lace a boot with a green lace; a taxi passes Lion's Head at dusk; a man in a green bib stands at a pitch gate, seen from behind: \"One spot. Yours.\" The grid opens into one frame: a ball hits the net, \"Game on.\" Two fists bump: \"Came alone. Left with a crew.\" End card: 5sFindr, Claim your spot, Your area opens at 50 players.",
+      "media": [
+        {
+          "path": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "sha256": "3f7ce289eeebb475bbc2f7d710995959d9fb606608b0f659c7a231c24717a4e7",
+          "file": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/11-c5-alone-to-crew/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/publish/cover.jpg",
+        "sha256": "5dacf7c2af5ca38720e2f618d1d6dd1638fb137c8e4381d5e61f0d9bce65c038",
+        "file": "posts/11-c5-alone-to-crew/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI-generated video",
+      "excluded": false
+    },
+    {
+      "id": "2026-W49/11/instagram",
+      "post": "11-c5-alone-to-crew",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2026-12-06T12:30:00+02:00",
+      "run_at": "2026-12-06T12:30:00+02:00",
+      "caption": "New city. No squad. Not for long.\n\nOne link gets you a spot in a 5-a-side game near you. 5sFindr (said Fives Finder), Cape Town.\nYour area opens at 50 players. Claim your spot: link in bio.\n\nAI-generated scenes · AI voice · real app screens\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #newincapetown #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#newincapetown",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical film in a thin four-pane grid with a small green dot at its centre. A phone glows green face-down on a table: \"New city. No squad.\" A 5sFindr invite page, Claim your spot is tapped: \"One link. One spot.\" Hands lace a boot with a green lace; a taxi passes Lion's Head at dusk; a man in a green bib stands at a pitch gate, seen from behind: \"One spot. Yours.\" The grid opens into one frame: a ball hits the net, \"Game on.\" Two fists bump: \"Came alone. Left with a crew.\" End card: 5sFindr, Claim your spot, Your area opens at 50 players.",
+      "media": [
+        {
+          "path": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "sha256": "3f7ce289eeebb475bbc2f7d710995959d9fb606608b0f659c7a231c24717a4e7",
+          "file": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/11-c5-alone-to-crew/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/publish/cover.jpg",
+        "sha256": "5dacf7c2af5ca38720e2f618d1d6dd1638fb137c8e4381d5e61f0d9bce65c038",
+        "file": "posts/11-c5-alone-to-crew/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI-generated video",
       "excluded": false
     },
     {
@@ -630,14 +787,16 @@
       "media": [
         {
           "path": "posts/06-no-app-no-account/w49-06-no-app-no-account.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/06-no-app-no-account/w49-06-no-app-no-account.mp4",
+          "sha256": "ab7d53cadac7ef54474434ef63df2ba2b8856e5091019c4bd1b83f6db11d36b6",
+          "file": "posts/06-no-app-no-account/w49-06-no-app-no-account.mp4"
         }
       ],
       "cover": {
         "path": "posts/06-no-app-no-account/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/06-no-app-no-account/publish/cover.jpg",
+        "sha256": "0b6a556e39b7c296b3c044a6f99d10381053f1db936226389bded27769e94e3a",
+        "file": "posts/06-no-app-no-account/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -666,14 +825,16 @@
       "media": [
         {
           "path": "posts/06-no-app-no-account/w49-06-no-app-no-account.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/06-no-app-no-account/w49-06-no-app-no-account.mp4",
+          "sha256": "ab7d53cadac7ef54474434ef63df2ba2b8856e5091019c4bd1b83f6db11d36b6",
+          "file": "posts/06-no-app-no-account/w49-06-no-app-no-account.mp4"
         }
       ],
       "cover": {
         "path": "posts/06-no-app-no-account/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/06-no-app-no-account/publish/cover.jpg",
+        "sha256": "0b6a556e39b7c296b3c044a6f99d10381053f1db936226389bded27769e94e3a",
+        "file": "posts/06-no-app-no-account/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -702,14 +863,16 @@
       "media": [
         {
           "path": "posts/06-no-app-no-account/w49-06-no-app-no-account.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/06-no-app-no-account/w49-06-no-app-no-account.mp4",
+          "sha256": "ab7d53cadac7ef54474434ef63df2ba2b8856e5091019c4bd1b83f6db11d36b6",
+          "file": "posts/06-no-app-no-account/w49-06-no-app-no-account.mp4"
         }
       ],
       "cover": {
         "path": "posts/06-no-app-no-account/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/06-no-app-no-account/publish/cover.jpg",
+        "sha256": "0b6a556e39b7c296b3c044a6f99d10381053f1db936226389bded27769e94e3a",
+        "file": "posts/06-no-app-no-account/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -735,14 +898,16 @@
       "media": [
         {
           "path": "posts/07-twelve-said-yes/w49-07-twelve-said-yes.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/07-twelve-said-yes/w49-07-twelve-said-yes.mp4",
+          "sha256": "8f62a273342e6f71e40716ca4cc9995e8bfc41518e477a5178888bba54f4db96",
+          "file": "posts/07-twelve-said-yes/w49-07-twelve-said-yes.mp4"
         }
       ],
       "cover": {
         "path": "posts/07-twelve-said-yes/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/07-twelve-said-yes/publish/cover.jpg",
+        "sha256": "aa2a5136afa4424a8bed22a0020948a3ec2b0046aa83f929942c609a09d03da1",
+        "file": "posts/07-twelve-said-yes/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -770,14 +935,16 @@
       "media": [
         {
           "path": "posts/07-twelve-said-yes/w49-07-twelve-said-yes.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/07-twelve-said-yes/w49-07-twelve-said-yes.mp4",
+          "sha256": "8f62a273342e6f71e40716ca4cc9995e8bfc41518e477a5178888bba54f4db96",
+          "file": "posts/07-twelve-said-yes/w49-07-twelve-said-yes.mp4"
         }
       ],
       "cover": {
         "path": "posts/07-twelve-said-yes/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/07-twelve-said-yes/publish/cover.jpg",
+        "sha256": "aa2a5136afa4424a8bed22a0020948a3ec2b0046aa83f929942c609a09d03da1",
+        "file": "posts/07-twelve-said-yes/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -805,14 +972,16 @@
       "media": [
         {
           "path": "posts/07-twelve-said-yes/w49-07-twelve-said-yes.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/07-twelve-said-yes/w49-07-twelve-said-yes.mp4",
+          "sha256": "8f62a273342e6f71e40716ca4cc9995e8bfc41518e477a5178888bba54f4db96",
+          "file": "posts/07-twelve-said-yes/w49-07-twelve-said-yes.mp4"
         }
       ],
       "cover": {
         "path": "posts/07-twelve-said-yes/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/07-twelve-said-yes/publish/cover.jpg",
+        "sha256": "aa2a5136afa4424a8bed22a0020948a3ec2b0046aa83f929942c609a09d03da1",
+        "file": "posts/07-twelve-said-yes/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -848,33 +1017,39 @@
       "media": [
         {
           "path": "posts/08-first-message/slides/01.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/01.jpg",
+          "sha256": "f7f1495d9d8ab9abb51790ad75c5fabbac65361f1e72c7540e62fdff964dbb6e",
+          "file": "posts/08-first-message/publish/01.jpg"
         },
         {
           "path": "posts/08-first-message/slides/02.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/02.jpg",
+          "sha256": "1c8302ba9e87c3256b8c74ece16c4f7d9f71d39aa974bd591d8b2c924c439182",
+          "file": "posts/08-first-message/publish/02.jpg"
         },
         {
           "path": "posts/08-first-message/slides/03.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/03.jpg",
+          "sha256": "edfa2e605011041d08dc6584d9337db2572916ff4a84083ff0b04fc2e2161695",
+          "file": "posts/08-first-message/publish/03.jpg"
         },
         {
           "path": "posts/08-first-message/slides/04.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/04.jpg",
+          "sha256": "ec3b673b3b8279e5a5837961681a0beafd993296c3494abb269737527aba1d1d",
+          "file": "posts/08-first-message/publish/04.jpg"
         },
         {
           "path": "posts/08-first-message/slides/05.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/05.jpg",
+          "sha256": "b4c50c52cdc4752e96b4d200b55478e5ab017f8d3281611129cc37d21b764773",
+          "file": "posts/08-first-message/publish/05.jpg"
         },
         {
           "path": "posts/08-first-message/slides/06.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/06.jpg",
+          "sha256": "9113c6eafb68156ebe90faaefc08e18c3096947a43c7cd32f786ab89275529de",
+          "file": "posts/08-first-message/publish/06.jpg"
         }
       ],
       "cover": null,
@@ -912,33 +1087,39 @@
       "media": [
         {
           "path": "posts/08-first-message/slides/01.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/01.jpg",
+          "sha256": "f7f1495d9d8ab9abb51790ad75c5fabbac65361f1e72c7540e62fdff964dbb6e",
+          "file": "posts/08-first-message/publish/01.jpg"
         },
         {
           "path": "posts/08-first-message/slides/02.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/02.jpg",
+          "sha256": "1c8302ba9e87c3256b8c74ece16c4f7d9f71d39aa974bd591d8b2c924c439182",
+          "file": "posts/08-first-message/publish/02.jpg"
         },
         {
           "path": "posts/08-first-message/slides/03.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/03.jpg",
+          "sha256": "edfa2e605011041d08dc6584d9337db2572916ff4a84083ff0b04fc2e2161695",
+          "file": "posts/08-first-message/publish/03.jpg"
         },
         {
           "path": "posts/08-first-message/slides/04.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/04.jpg",
+          "sha256": "ec3b673b3b8279e5a5837961681a0beafd993296c3494abb269737527aba1d1d",
+          "file": "posts/08-first-message/publish/04.jpg"
         },
         {
           "path": "posts/08-first-message/slides/05.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/05.jpg",
+          "sha256": "b4c50c52cdc4752e96b4d200b55478e5ab017f8d3281611129cc37d21b764773",
+          "file": "posts/08-first-message/publish/05.jpg"
         },
         {
           "path": "posts/08-first-message/slides/06.png",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/08-first-message/publish/06.jpg",
+          "sha256": "9113c6eafb68156ebe90faaefc08e18c3096947a43c7cd32f786ab89275529de",
+          "file": "posts/08-first-message/publish/06.jpg"
         }
       ],
       "cover": null,
@@ -977,7 +1158,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W49/09/facebook",
@@ -1012,7 +1193,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W49/09/instagram",
@@ -1047,7 +1228,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W49/10/tiktok",
@@ -1069,14 +1250,16 @@
       "media": [
         {
           "path": "posts/10-post-in-30-seconds/w49-10-post-in-30-seconds.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/10-post-in-30-seconds/w49-10-post-in-30-seconds.mp4",
+          "sha256": "65bcd6d117e0b02f9b7d7436a72fbb66bf9e45a7f45a0660384e54f67a9bc66a",
+          "file": "posts/10-post-in-30-seconds/w49-10-post-in-30-seconds.mp4"
         }
       ],
       "cover": {
         "path": "posts/10-post-in-30-seconds/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/10-post-in-30-seconds/publish/cover.jpg",
+        "sha256": "267bd0fdd7202753ff3cd268a29799b35008a43128057b988bcce3fbb9039121",
+        "file": "posts/10-post-in-30-seconds/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -1104,14 +1287,16 @@
       "media": [
         {
           "path": "posts/10-post-in-30-seconds/w49-10-post-in-30-seconds.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/10-post-in-30-seconds/w49-10-post-in-30-seconds.mp4",
+          "sha256": "65bcd6d117e0b02f9b7d7436a72fbb66bf9e45a7f45a0660384e54f67a9bc66a",
+          "file": "posts/10-post-in-30-seconds/w49-10-post-in-30-seconds.mp4"
         }
       ],
       "cover": {
         "path": "posts/10-post-in-30-seconds/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/10-post-in-30-seconds/publish/cover.jpg",
+        "sha256": "267bd0fdd7202753ff3cd268a29799b35008a43128057b988bcce3fbb9039121",
+        "file": "posts/10-post-in-30-seconds/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
@@ -1139,14 +1324,16 @@
       "media": [
         {
           "path": "posts/10-post-in-30-seconds/w49-10-post-in-30-seconds.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/10-post-in-30-seconds/w49-10-post-in-30-seconds.mp4",
+          "sha256": "65bcd6d117e0b02f9b7d7436a72fbb66bf9e45a7f45a0660384e54f67a9bc66a",
+          "file": "posts/10-post-in-30-seconds/w49-10-post-in-30-seconds.mp4"
         }
       ],
       "cover": {
         "path": "posts/10-post-in-30-seconds/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/10-post-in-30-seconds/publish/cover.jpg",
+        "sha256": "267bd0fdd7202753ff3cd268a29799b35008a43128057b988bcce3fbb9039121",
+        "file": "posts/10-post-in-30-seconds/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
