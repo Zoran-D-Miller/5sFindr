@@ -1,11 +1,11 @@
 {
   "week": "2026-W49",
   "timezone": "Africa/Johannesburg",
-  "generated_at": "2026-11-23T16:05:12.525Z",
+  "generated_at": "2026-12-04T13:31:36.115Z",
   "approved": true,
-  "approved_at": "2026-11-23T17:35:39.753Z",
+  "approved_at": "2026-12-04T13:33:33.656Z",
   "approved_by": "Zoran (in chat)",
-  "approval_hash": "7a66c04cb8e60ea2d51d79c053487d4c88511fd2e021beb19c7d0951bc6a0956",
+  "approval_hash": "feb0e08e3b73cba236e7807e39c3f700f9ce10196b41499b8c8a8f274e022d44",
   "items": [
     {
       "id": "2026-W49/02/facebook",
@@ -656,6 +656,115 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W49/11/tiktok",
+      "post": "11-c5-alone-to-crew",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2026-12-06T12:30:00+02:00",
+      "run_at": "2026-12-06T12:00:00+02:00",
+      "caption": "New city. No squad. Not for long.\n\nOne 5sFindr (said Fives Finder) link gets you a spot in a 5-a-side game near you in Cape Town. Your area opens at 50 players. AI-generated scenes, AI voice, real app.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #newincapetown #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#newincapetown",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical film in a thin four-pane grid with a small green dot at its centre. A phone glows green face-down on a table: \"New city. No squad.\" A 5sFindr invite page, Claim your spot is tapped: \"One link. One spot.\" Hands lace a boot with a green lace; a taxi passes Lion's Head at dusk; a man in a green bib stands at a pitch gate, seen from behind: \"One spot. Yours.\" The grid opens into one frame: a ball hits the net, \"Game on.\" Two fists bump: \"Came alone. Left with a crew.\" End card: 5sFindr, Claim your spot, Your area opens at 50 players.",
+      "media": [
+        {
+          "path": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "sha256": "3f7ce289eeebb475bbc2f7d710995959d9fb606608b0f659c7a231c24717a4e7",
+          "file": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/11-c5-alone-to-crew/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/publish/cover.jpg",
+        "sha256": "5dacf7c2af5ca38720e2f618d1d6dd1638fb137c8e4381d5e61f0d9bce65c038",
+        "file": "posts/11-c5-alone-to-crew/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI-generated video",
+      "excluded": false
+    },
+    {
+      "id": "2026-W49/11/facebook",
+      "post": "11-c5-alone-to-crew",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2026-12-06T12:30:00+02:00",
+      "run_at": "2026-12-06T12:30:00+02:00",
+      "caption": "New city. No squad. Not for long.\n\nOne link gets you a spot in a 5-a-side game near you. 5sFindr (said Fives Finder), Cape Town.\nYour area opens at 50 players. Claim your spot: link in bio.\n\nAI-generated scenes · AI voice · real app screens\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #newincapetown #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#newincapetown",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical film in a thin four-pane grid with a small green dot at its centre. A phone glows green face-down on a table: \"New city. No squad.\" A 5sFindr invite page, Claim your spot is tapped: \"One link. One spot.\" Hands lace a boot with a green lace; a taxi passes Lion's Head at dusk; a man in a green bib stands at a pitch gate, seen from behind: \"One spot. Yours.\" The grid opens into one frame: a ball hits the net, \"Game on.\" Two fists bump: \"Came alone. Left with a crew.\" End card: 5sFindr, Claim your spot, Your area opens at 50 players.",
+      "media": [
+        {
+          "path": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "sha256": "3f7ce289eeebb475bbc2f7d710995959d9fb606608b0f659c7a231c24717a4e7",
+          "file": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/11-c5-alone-to-crew/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/publish/cover.jpg",
+        "sha256": "5dacf7c2af5ca38720e2f618d1d6dd1638fb137c8e4381d5e61f0d9bce65c038",
+        "file": "posts/11-c5-alone-to-crew/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI-generated video",
+      "excluded": false
+    },
+    {
+      "id": "2026-W49/11/instagram",
+      "post": "11-c5-alone-to-crew",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2026-12-06T12:30:00+02:00",
+      "run_at": "2026-12-06T12:30:00+02:00",
+      "caption": "New city. No squad. Not for long.\n\nOne link gets you a spot in a 5-a-side game near you. 5sFindr (said Fives Finder), Cape Town.\nYour area opens at 50 players. Claim your spot: link in bio.\n\nAI-generated scenes · AI voice · real app screens\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #newincapetown #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#newincapetown",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical film in a thin four-pane grid with a small green dot at its centre. A phone glows green face-down on a table: \"New city. No squad.\" A 5sFindr invite page, Claim your spot is tapped: \"One link. One spot.\" Hands lace a boot with a green lace; a taxi passes Lion's Head at dusk; a man in a green bib stands at a pitch gate, seen from behind: \"One spot. Yours.\" The grid opens into one frame: a ball hits the net, \"Game on.\" Two fists bump: \"Came alone. Left with a crew.\" End card: 5sFindr, Claim your spot, Your area opens at 50 players.",
+      "media": [
+        {
+          "path": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/c5-alone-to-crew.mp4",
+          "sha256": "3f7ce289eeebb475bbc2f7d710995959d9fb606608b0f659c7a231c24717a4e7",
+          "file": "posts/11-c5-alone-to-crew/c5-alone-to-crew.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/11-c5-alone-to-crew/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W49/11-c5-alone-to-crew/publish/cover.jpg",
+        "sha256": "5dacf7c2af5ca38720e2f618d1d6dd1638fb137c8e4381d5e61f0d9bce65c038",
+        "file": "posts/11-c5-alone-to-crew/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI-generated video",
       "excluded": false
     },
     {
