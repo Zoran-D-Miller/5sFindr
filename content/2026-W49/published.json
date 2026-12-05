@@ -95,8 +95,12 @@
       "at": "2026-12-05T17:03:41.619Z"
     },
     "2026-W49/04/facebook": {
-      "status": "claimed",
-      "claimed_at": "2026-12-05T17:33:12.042Z"
+      "status": "published",
+      "claimed_at": "2026-12-05T17:33:12.042Z",
+      "platform_id": "1210097864688896",
+      "permalink": "https://www.facebook.com/reel/1210097864688896",
+      "ai_label": "caption + on-screen chip",
+      "at": "2026-12-05T17:33:29.427Z"
     }
   },
   "notices": {}
