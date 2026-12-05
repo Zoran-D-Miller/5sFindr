@@ -69,8 +69,12 @@
       "at": "2026-12-04T17:34:14.850Z"
     },
     "2026-W49/05/facebook": {
-      "status": "claimed",
-      "claimed_at": "2026-12-05T10:33:12.477Z"
+      "status": "published",
+      "claimed_at": "2026-12-05T10:33:12.477Z",
+      "platform_id": "1149460968258385_122128967991366919",
+      "permalink": "https://www.facebook.com/1149460968258385_122128967991366919",
+      "ai_label": null,
+      "at": "2026-12-05T10:33:34.725Z"
     }
   },
   "notices": {}
