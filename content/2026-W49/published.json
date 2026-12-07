@@ -181,8 +181,13 @@
       "at": "2026-12-07T17:33:28.317Z"
     },
     "2026-W49/07/instagram": {
-      "status": "claimed",
-      "claimed_at": "2026-12-07T17:33:14.401Z"
+      "status": "published",
+      "claimed_at": "2026-12-07T17:33:14.401Z",
+      "container_id": "18142170157784859",
+      "platform_id": "18164225569505842",
+      "permalink": "https://www.instagram.com/reel/Dgp-bM9RBbg/",
+      "ai_label": "is_ai_generated",
+      "at": "2026-12-07T17:34:20.963Z"
     }
   },
   "notices": {}
