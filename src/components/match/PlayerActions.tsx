@@ -19,7 +19,12 @@ export function PlayerActions({
   myStatus,
   isAuthed = true,
   availableTokens,
+  guestOn = true,
+  googleOn = false,
 }: {
+  /** Supabase anonymous sign-in is on (see lib/authSettings). Off → GuestJoin falls back to an email link. */
+  guestOn?: boolean;
+  googleOn?: boolean;
   matchId: string;
   matchStatus: MatchStatus;
   joinMode: JoinMode;
@@ -114,7 +119,7 @@ export function PlayerActions({
 
   // No account → guest join (name + WhatsApp). A guest whose details went
   // missing gets the same form.
-  if (!isAuthed || needDetails) return <GuestJoin matchId={matchId} startOpen={needDetails} />;
+  if (!isAuthed || needDetails) return <GuestJoin matchId={matchId} startOpen={needDetails} guestOn={guestOn} googleOn={googleOn} />;
 
   if (tokens && availableTokens < 1) {
     return (

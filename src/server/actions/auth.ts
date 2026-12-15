@@ -103,7 +103,8 @@ export async function sendMagicLink(
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: {
-        shouldCreateUser: !PRELAUNCH || formData.get("intent") === "organise",
+        // "join" = the email fallback on a game page when guest sign-in is off (see GuestJoin).
+        shouldCreateUser: !PRELAUNCH || ["organise", "join"].includes(String(formData.get("intent"))),
         emailRedirectTo: `${SITE_URL}/auth/callback?next=${encodeURIComponent(next)}`,
       },
     });
