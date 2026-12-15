@@ -1,0 +1,27 @@
+# Keep 5sFindr awake while nobody is working on it.
+# Once a day: call https://5sfindr.com/api/health, which makes a real request to Supabase. A free Supabase project
+# pauses after 7 days without activity; this keeps it running. A failed check fails the run, so GitHub emails the
+# repo owner. Needs no secrets. (GitHub turns scheduled workflows off after 60 days with no commits; the content
+# publisher's commits to content-queue don't count, so re-enable it under Actions if that happens.)
+name: Keepalive
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # 06:17 SAST
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Health check (retries 3x)
+        run: |
+          for i in 1 2 3; do
+            body=$(curl -fsS --max-time 30 https://5sfindr.com/api/health) && { echo "$body"; exit 0; }
+            sleep 60
+          done
+          echo "::error::5sfindr.com/api/health failed 3 times"
+          exit 1

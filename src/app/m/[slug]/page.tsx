@@ -14,6 +14,7 @@ import { DropCountdown } from "@/components/drop/DropCountdown";
 import { SessionCard, type SessionEligibility, type SessionVenue } from "@/components/drop/SessionCard";
 import { dropWhen, isHeld } from "@/lib/drop";
 import type { ParticipantStatus } from "@/lib/types";
+import { getAuthSettings } from "@/lib/authSettings";
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const m = await loadInvite(params.slug);
@@ -41,6 +42,7 @@ export default async function MatchInvitePage({
   params: { slug: string };
   searchParams: { c?: string };
 }) {
+  const auth = await getAuthSettings();
   const match = await loadInvite(params.slug);
   if (!match) notFound();
 
@@ -206,6 +208,8 @@ export default async function MatchInvitePage({
             myStatus={myStatus}
             isAuthed={!!uid}
             availableTokens={0}
+            guestOn={auth.anonymous}
+            googleOn={auth.google}
           />
         )}
 

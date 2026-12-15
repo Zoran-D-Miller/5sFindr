@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { PasswordlessOptions } from "@/components/auth/PasswordlessOptions";
+import { getAuthSettings } from "@/lib/authSettings";
 
 export const metadata = {
   title: "Run a 5-a-side? Post it free · 5sFindr",
@@ -14,6 +15,7 @@ export default async function OrganisePage() {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (user && !user.is_anonymous) redirect("/matches/new");
+  const auth = await getAuthSettings();
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-12">
@@ -28,7 +30,7 @@ export default async function OrganisePage() {
         <li>· The list fills itself. Tick who’s paid and who showed up.</li>
       </ul>
 
-      <PasswordlessOptions next="/matches/new" allowGoogle intent="organise" passwordHint={false} />
+      <PasswordlessOptions next="/matches/new" allowGoogle={auth.google} intent="organise" passwordHint={false} />
 
       <p className="mt-6 text-center text-sm text-white/50">
         Already have an account?{" "}

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { guestJoin } from "@/server/actions/guest";
 import { track } from "@/lib/analytics";
+import { PasswordlessOptions } from "@/components/auth/PasswordlessOptions";
 
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -14,8 +15,22 @@ type Turnstile = {
 };
 
 // "I'm in" → first name + WhatsApp + POPIA tick → on the roster. No account.
-export function GuestJoin({ matchId, startOpen = false }: { matchId: string; startOpen?: boolean }) {
+// Fail-safe: if guest sign-in is switched off in Supabase (guestOn false), or it fails on the day, players can
+// still join with an email link: tap it, land back on this game signed in, tap "I'm in".
+export function GuestJoin({
+  matchId,
+  startOpen = false,
+  guestOn = true,
+  googleOn = false,
+}: {
+  matchId: string;
+  startOpen?: boolean;
+  guestOn?: boolean;
+  googleOn?: boolean;
+}) {
   const router = useRouter();
+  // startOpen = already signed in but missing name/WhatsApp: always the details form, never the email link.
+  const [useEmail, setUseEmail] = useState(!guestOn && !startOpen);
   const [open, setOpen] = useState(startOpen);
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
@@ -55,6 +70,7 @@ export function GuestJoin({ matchId, startOpen = false }: { matchId: string; sta
         router.refresh();
       } else {
         setError(res.error);
+        if (!startOpen && res.error.startsWith("Couldn’t add you")) setUseEmail(true);
         setCaptcha("");
         const ts = (window as unknown as { turnstile?: Turnstile }).turnstile;
         if (widget.current) ts?.reset(widget.current);
@@ -72,7 +88,20 @@ export function GuestJoin({ matchId, startOpen = false }: { matchId: string; sta
         >
           I’m in
         </button>
-        <p className="text-center text-xs text-white/40">Free. No account needed: just your name and WhatsApp.</p>
+        <p className="text-center text-xs text-white/40">
+          {guestOn ? "Free. No account needed: just your name and WhatsApp." : "Free. No app needed."}
+        </p>
+      </div>
+    );
+  }
+
+  if (useEmail) {
+    const here = typeof window !== "undefined" ? window.location.pathname : `/matches/${matchId}`;
+    return (
+      <div className="space-y-1 rounded-2xl border border-pitch/30 bg-pitch/5 p-4">
+        <p className="text-sm font-bold">Claim your spot</p>
+        <p className="text-xs text-white/60">We’ll email you a link. Tap it, then tap “I’m in”. Free, no app.</p>
+        <PasswordlessOptions next={here} allowGoogle={googleOn} intent="join" passwordHint={false} />
       </div>
     );
   }
