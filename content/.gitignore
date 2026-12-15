@@ -43,3 +43,6 @@ cinematic/**/clips/*
 **/sfx/*.wav
 **/sfx/version.json
 **/bed-*.wav
+
+# per-week posting bundles (big PNG/MP4 copies for manual upload)
+**/TO-POST/
