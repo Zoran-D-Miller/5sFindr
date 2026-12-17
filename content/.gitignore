@@ -43,3 +43,6 @@ cinematic/**/clips/*
 **/sfx/*.wav
 **/sfx/version.json
 **/bed-*.wav
+
+# Raw source footage (cut clips live in footage/ and week folders)
+Aerial footage *.mp4

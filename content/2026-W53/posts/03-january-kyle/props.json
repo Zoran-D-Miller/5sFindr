@@ -1,0 +1,126 @@
+{
+  "type": "short",
+  "id": "26w53-03-january-kyle",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*NEW YEAR, NEW KYLE...*",
+    "vo": "vo/03-hook.wav",
+    "voText": "The Regulars. New Year, New Kyle.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "in"
+      },
+      "caption": "New year, new me. I'm in every week.",
+      "vo": "vo/03-b1.wav",
+      "voText": "New year, new me. I'm in every week.",
+      "speaker": "Kyle",
+      "minSec": 2.6666666666666665,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "out"
+      },
+      "caption": "Mm. The game repeats every Thursday.",
+      "vo": "vo/03-b2.wav",
+      "voText": "Mm. The game repeats every Thursday.",
+      "speaker": "Rashaad",
+      "minSec": 2,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "in"
+      },
+      "caption": "Every week?",
+      "vo": "vo/03-b3.wav",
+      "voText": "Every week?",
+      "speaker": "Kyle",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "out"
+      },
+      "caption": "Same time. Same link.",
+      "vo": "vo/03-b4.wav",
+      "voText": "Same time. Same link.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "in"
+      },
+      "caption": "Can I start in February?",
+      "vo": "vo/03-b5.wav",
+      "voText": "Can I start in February?",
+      "speaker": "Kyle",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/03-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · MON 18:30"
+}

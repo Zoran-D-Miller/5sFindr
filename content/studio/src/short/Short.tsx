@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   CalculateMetadataFunction,
+  Img,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -107,7 +108,7 @@ export const Short: React.FC<ShortRenderProps> = (props) => {
       {props.beats.map((b, i) => (
         <Sequence key={i} {...beatSeqs[i]} name={`beat ${i + 1}: ${b.visual.kind}`}>
           <BeatVisual v={b.visual} dur={beatSeqs[i].durationInFrames} />
-          {b.caption && <Captions text={b.caption} dur={beatSeqs[i].durationInFrames} />}
+          {b.caption && <Captions text={b.caption} dur={beatSeqs[i].durationInFrames} yellow={props.subs === "yellow"} />}
           {b.vo && props._vo?.[i + 1] && <Audio src={staticFile(b.vo)} />}
         </Sequence>
       ))}
@@ -312,6 +313,23 @@ const BeatVisual: React.FC<{ v: Visual; dur: number }> = ({ v, dur }) => {
           )}
         </AbsoluteFill>
       );
+    case "still": {
+      // PS2-style character still: slow push-in (or pull-out), a small "talking" bob, and a game-style name tag.
+      const z = v.zoom === "out" ? interpolate(frame, [0, 150], [1.14, 1.04], { extrapolateRight: "clamp" }) : interpolate(frame, [0, 150], [1.04, 1.14], { extrapolateRight: "clamp" });
+      const bob = v.speaker ? Math.sin(frame / 3.2) * 3 : 0;
+      return (
+        <AbsoluteFill style={{ background: "#000" }}>
+          <Img src={staticFile(v.src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `50% ${v.focusY ?? 35}%`, transform: `scale(${z}) translateY(${bob}px)` }} />
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 22%, transparent 60%, rgba(0,0,0,0.75) 100%)" }} />
+          <Grain amount={0.08} />
+          {v.speaker && (
+            <div style={{ position: "absolute", top: SAFE_9x16.top + 10, left: SAFE_9x16.left, background: "rgba(10,14,40,0.88)", border: "4px solid #C9D2FF", borderRadius: 10, padding: "10px 26px", fontFamily: F.body, fontWeight: 900, fontSize: 46, color: "#FFE34D", letterSpacing: "0.04em", textTransform: "uppercase" }}>
+              {v.speaker}
+            </div>
+          )}
+        </AbsoluteFill>
+      );
+    }
     case "map":
       return (
         <AbsoluteFill>

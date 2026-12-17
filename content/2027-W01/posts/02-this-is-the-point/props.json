@@ -1,0 +1,93 @@
+{
+  "type": "short",
+  "id": "27w01-02-this-is-the-point",
+  "hook": {
+    "text": "THIS IS\nTHE\n*POINT.*",
+    "vo": "vo/02-hook.wav",
+    "voText": "This is the ~point:pitch~.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "static-hit",
+        "at": 1.4,
+        "vol": 0.4
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "clip",
+        "src": "footage/topdown-shadows.mp4",
+        "label": "REAL GAME · CAPE TOWN"
+      },
+      "caption": "Not the app. Not the group chat.",
+      "vo": "vo/02-b1.wav",
+      "voText": "Not the app. Not the group chat.",
+      "minSec": 2.3333333333333335,
+      "sfx": [
+        {
+          "src": "servo",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "clip",
+        "src": "footage/wide-game-a.mp4"
+      },
+      "caption": "Ten people, one ball, a Saturday morning.",
+      "vo": "vo/02-b2.wav",
+      "voText": "Ten people, one ball, a Saturday morning.",
+      "minSec": 2.3333333333333335,
+      "sfx": [
+        {
+          "src": "glitch-burst",
+          "vol": 0.3
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "clip",
+        "src": "footage/rise-reveal.mp4"
+      },
+      "caption": "We just make getting there easier.",
+      "vo": "vo/02-b3.wav",
+      "voText": "We just make getting there easier.",
+      "minSec": 2,
+      "sfx": [
+        {
+          "src": "glitch-burst",
+          "vol": 0.3
+        }
+      ]
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/02-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · SAT 09:00"
+}

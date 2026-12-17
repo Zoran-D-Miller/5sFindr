@@ -41,6 +41,8 @@ export type Visual =
   | { kind: "stat"; big: string; label: string; small?: string }
   | { kind: "list"; title: string; items: string[] }
   | { kind: "clip"; src: string; startFrom?: number; label?: string } // stock or AI clip in the week folder
+  // A character still (The Regulars): slow push-in, "talking" bob, name tag. `zoom` "out" pulls back instead.
+  | { kind: "still"; src: string; speaker?: string; zoom?: "in" | "out"; focusY?: number }
   | { kind: "map"; areas: { name: string; now: number; goal: number }[]; title?: string };
 
 // A sound-design cue: a name from the week's sfx library ("crt-on", "dialup", "im-alert" … see VOICE.md) or a path
@@ -55,6 +57,7 @@ export type Beat = {
   voText?: string; // what the AI voice says (scripts/voice.mjs turns it into the vo file); ~word~ forces a glitch
   minSec?: number; // beat length when there is no voice line yet
   sfx?: Sfx[];
+  speaker?: string; // a name in ShortProps.cast: the line is said in that character's voice (skits)
 };
 
 export type ShortProps = {
@@ -68,6 +71,8 @@ export type ShortProps = {
   gapSec?: number; // pause after each voice line before the next beat (default 0.35; voice.mjs sets the week's value)
   aiVoice?: boolean; // voice lines are AI: shows the "AI voice" chip; queue.mjs sets the AI label
   voice?: string; // which voice made them, e.g. "Chatterbox (bm_george timbre)" (set by scripts/voice.mjs)
+  cast?: Record<string, string>; // skits: character name → Kokoro voice id, e.g. { "Rashaad": "bm_daniel" }
+  subs?: "yellow"; // skit-style subtitles
 };
 
 // ---------- Cinematic edit (AI clips + real UI composites) ----------

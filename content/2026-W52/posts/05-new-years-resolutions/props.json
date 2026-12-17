@@ -1,0 +1,140 @@
+{
+  "type": "short",
+  "id": "26w52-05-new-years-resolutions",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*NEW YEAR'S RESOLUTIONS...*",
+    "vo": "vo/05-hook.wav",
+    "voText": "The Regulars. New Year's Resolutions.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "in"
+      },
+      "caption": "This year I'll never drop out.",
+      "vo": "vo/05-b1.wav",
+      "voText": "This year I'll never drop out.",
+      "speaker": "Kyle",
+      "minSec": 2,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "out"
+      },
+      "caption": "Mm. It's the thirtieth.",
+      "vo": "vo/05-b2.wav",
+      "voText": "Mm. It's the thirtieth.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "in"
+      },
+      "caption": "Next year, then.",
+      "vo": "vo/05-b3.wav",
+      "voText": "Next year, then.",
+      "speaker": "Kyle",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/jason.jpg",
+        "speaker": "Jason",
+        "zoom": "out"
+      },
+      "caption": "I'll pay everyone back.",
+      "vo": "vo/05-b4.wav",
+      "voText": "I'll pay everyone back.",
+      "speaker": "Jason",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/sizwe.jpg",
+        "speaker": "Sizwe",
+        "zoom": "in"
+      },
+      "caption": "I'll be early.",
+      "vo": "vo/05-b5.wav",
+      "voText": "I'll be early.",
+      "speaker": "Sizwe",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "out"
+      },
+      "caption": "I'll just send the link.",
+      "vo": "vo/05-b6.wav",
+      "voText": "I'll just send the link.",
+      "speaker": "Rashaad",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/05-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · WED 18:30"
+}

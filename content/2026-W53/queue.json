@@ -1,0 +1,535 @@
+{
+  "week": "2026-W53",
+  "timezone": "Africa/Johannesburg",
+  "generated_at": "2026-12-17T13:15:55.374Z",
+  "approved": false,
+  "approved_at": null,
+  "approved_by": null,
+  "approval_hash": null,
+  "items": [
+    {
+      "id": "2026-W53/01/tiktok",
+      "post": "01-last-game-of-the-year",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2026-12-31T10:00:00+02:00",
+      "run_at": "2026-12-31T09:30:00+02:00",
+      "caption": "The Regulars: The Last Game Of The Year...\n\nBest game you played this year? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The Last Game Of The Year... Rashaad: “Last game of the year. Ten in.” Kyle: “I'm actually here.” Sizwe: “I'm early.” Jason: “Here's your sixty.” A phone screen (Rashaad): “Everyone paid.” Rashaad: “Mm. Something's wrong.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/01-last-game-of-the-year/26w53-01-last-game-of-the-year.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/01-last-game-of-the-year/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/01/facebook",
+      "post": "01-last-game-of-the-year",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2026-12-31T10:00:00+02:00",
+      "run_at": "2026-12-31T10:00:00+02:00",
+      "caption": "The Regulars: The Last Game Of The Year...\n\nBest game you played this year? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The Last Game Of The Year... Rashaad: “Last game of the year. Ten in.” Kyle: “I'm actually here.” Sizwe: “I'm early.” Jason: “Here's your sixty.” A phone screen (Rashaad): “Everyone paid.” Rashaad: “Mm. Something's wrong.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/01-last-game-of-the-year/26w53-01-last-game-of-the-year.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/01-last-game-of-the-year/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/01/instagram",
+      "post": "01-last-game-of-the-year",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2026-12-31T10:00:00+02:00",
+      "run_at": "2026-12-31T10:00:00+02:00",
+      "caption": "The Regulars: The Last Game Of The Year...\n\nBest game you played this year? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The Last Game Of The Year... Rashaad: “Last game of the year. Ten in.” Kyle: “I'm actually here.” Sizwe: “I'm early.” Jason: “Here's your sixty.” A phone screen (Rashaad): “Everyone paid.” Rashaad: “Mm. Something's wrong.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/01-last-game-of-the-year/26w53-01-last-game-of-the-year.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/01-last-game-of-the-year/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/02/tiktok",
+      "post": "02-new-year-same-field",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-02T09:00:00+02:00",
+      "run_at": "2027-01-02T08:30:00+02:00",
+      "caption": "New year. Same field.\n\nWho's back on the field this week? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: New year. Same field. Same ten. Same arguments about offside. Different year. Less admin. If you run the game, start the year with one link. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/02-new-year-same-field/26w53-02-new-year-same-field.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/02-new-year-same-field/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/02/facebook",
+      "post": "02-new-year-same-field",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-02T09:00:00+02:00",
+      "run_at": "2027-01-02T09:00:00+02:00",
+      "caption": "New year. Same field.\n\nWho's back on the field this week? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: New year. Same field. Same ten. Same arguments about offside. Different year. Less admin. If you run the game, start the year with one link. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/02-new-year-same-field/26w53-02-new-year-same-field.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/02-new-year-same-field/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/02/instagram",
+      "post": "02-new-year-same-field",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-02T09:00:00+02:00",
+      "run_at": "2027-01-02T09:00:00+02:00",
+      "caption": "New year. Same field.\n\nWho's back on the field this week? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: New year. Same field. Same ten. Same arguments about offside. Different year. Less admin. If you run the game, start the year with one link. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/02-new-year-same-field/26w53-02-new-year-same-field.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/02-new-year-same-field/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/03/tiktok",
+      "post": "03-january-kyle",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-04T18:30:00+02:00",
+      "run_at": "2027-01-04T18:00:00+02:00",
+      "caption": "The Regulars: New Year, New Kyle...\n\nHow long do January fitness plans last in your group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, New Year, New Kyle... Kyle: “New year, new me. I'm in every week.” Rashaad: “Mm. The game repeats every Thursday.” Kyle: “Every week?” Rashaad: “Same time. Same link.” Kyle: “Can I start in February?” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/03-january-kyle/26w53-03-january-kyle.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/03-january-kyle/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/03/facebook",
+      "post": "03-january-kyle",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-04T18:30:00+02:00",
+      "run_at": "2027-01-04T18:30:00+02:00",
+      "caption": "The Regulars: New Year, New Kyle...\n\nHow long do January fitness plans last in your group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, New Year, New Kyle... Kyle: “New year, new me. I'm in every week.” Rashaad: “Mm. The game repeats every Thursday.” Kyle: “Every week?” Rashaad: “Same time. Same link.” Kyle: “Can I start in February?” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/03-january-kyle/26w53-03-january-kyle.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/03-january-kyle/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/03/instagram",
+      "post": "03-january-kyle",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-04T18:30:00+02:00",
+      "run_at": "2027-01-04T18:30:00+02:00",
+      "caption": "The Regulars: New Year, New Kyle...\n\nHow long do January fitness plans last in your group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, New Year, New Kyle... Kyle: “New year, new me. I'm in every week.” Rashaad: “Mm. The game repeats every Thursday.” Kyle: “Every week?” Rashaad: “Same time. Same link.” Kyle: “Can I start in February?” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/03-january-kyle/26w53-03-january-kyle.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/03-january-kyle/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/04/tiktok",
+      "post": "04-how-many-messages",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-05T18:30:00+02:00",
+      "run_at": "2027-01-05T18:00:00+02:00",
+      "caption": "How many messages did this take?\n\nOrganisers: how many messages to fill a game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: How many messages did this take? Ten players on a field looks easy. Getting them there never is. One link. They tap I'm in. You see who's coming. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/04-how-many-messages/26w53-04-how-many-messages.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/04-how-many-messages/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/04/facebook",
+      "post": "04-how-many-messages",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-05T18:30:00+02:00",
+      "run_at": "2027-01-05T18:30:00+02:00",
+      "caption": "How many messages did this take?\n\nOrganisers: how many messages to fill a game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: How many messages did this take? Ten players on a field looks easy. Getting them there never is. One link. They tap I'm in. You see who's coming. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/04-how-many-messages/26w53-04-how-many-messages.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/04-how-many-messages/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/04/instagram",
+      "post": "04-how-many-messages",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-05T18:30:00+02:00",
+      "run_at": "2027-01-05T18:30:00+02:00",
+      "caption": "How many messages did this take?\n\nOrganisers: how many messages to fill a game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: How many messages did this take? Ten players on a field looks easy. Getting them there never is. One link. They tap I'm in. You see who's coming. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/04-how-many-messages/26w53-04-how-many-messages.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/04-how-many-messages/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/05/tiktok",
+      "post": "05-the-new-guy",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-06T18:30:00+02:00",
+      "run_at": "2027-01-06T18:00:00+02:00",
+      "caption": "The Regulars: The New Guy...\n\nNew in Cape Town? Where did you find your first game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The New Guy... Sizwe: “Who's the new guy?” Rashaad: “Pieter. Moved here last week. Tapped the link.” Sizwe: “He's better than Kyle.” Kyle: “I can hear you.” Rashaad: “Mm. Pieter stays.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/05-the-new-guy/26w53-05-the-new-guy.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/05-the-new-guy/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/05/facebook",
+      "post": "05-the-new-guy",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-06T18:30:00+02:00",
+      "run_at": "2027-01-06T18:30:00+02:00",
+      "caption": "The Regulars: The New Guy...\n\nNew in Cape Town? Where did you find your first game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The New Guy... Sizwe: “Who's the new guy?” Rashaad: “Pieter. Moved here last week. Tapped the link.” Sizwe: “He's better than Kyle.” Kyle: “I can hear you.” Rashaad: “Mm. Pieter stays.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/05-the-new-guy/26w53-05-the-new-guy.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/05-the-new-guy/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2026-W53/05/instagram",
+      "post": "05-the-new-guy",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-06T18:30:00+02:00",
+      "run_at": "2027-01-06T18:30:00+02:00",
+      "caption": "The Regulars: The New Guy...\n\nNew in Cape Town? Where did you find your first game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The New Guy... Sizwe: “Who's the new guy?” Rashaad: “Pieter. Moved here last week. Tapped the link.” Sizwe: “He's better than Kyle.” Kyle: “I can hear you.” Rashaad: “Mm. Pieter stays.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/05-the-new-guy/26w53-05-the-new-guy.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/05-the-new-guy/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    }
+  ]
+}
