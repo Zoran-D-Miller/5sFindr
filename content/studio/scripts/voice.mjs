@@ -143,6 +143,7 @@ if (cfg.bed === "machine") {
 const robot = cfg.robot ? { amount: 0.65, glitch: 0.7, ...cfg.robot } : null;
 
 const jobs = [];
+const castJobs = [];
 const touched = [];
 for (const d of fs.readdirSync(postsDir).sort()) {
   if (only && !d.startsWith(only)) continue;
@@ -169,14 +170,17 @@ for (const d of fs.readdirSync(postsDir).sort()) {
     }
     const text = speakable(s.voText);
     const marks = [...s.voText.matchAll(/~([^~]+)~/g)].flatMap((m) => m[1].split(/\s+/));
+    // Skits (The Regulars): a line with a `speaker` in props.cast is said by that character's own Kokoro voice,
+    // clean (no robot), so the cast sounds like people. Hook and end card stay with the machine narrator.
+    const castVoice = s.speaker && props.cast?.[s.speaker];
     const key = crypto
       .createHash("sha256")
-      .update(JSON.stringify([text, cfg.engine, cfg.voice, cfg.speed, cfg.lang, cfg.polish, cfg.engine === "chatterbox" ? cfg.stretch : 1, cfg.lufs ?? -13, robot, marks, role]))
+      .update(JSON.stringify(castVoice ? ["cast", text, castVoice, cfg.lufs ?? -13] : [text, cfg.engine, cfg.voice, cfg.speed, cfg.lang, cfg.polish, cfg.engine === "chatterbox" ? cfg.stretch : 1, cfg.lufs ?? -13, robot, marks, role]))
       .digest("hex")
       .slice(0, 16);
     const out = path.join(weekDir, s.vo);
     if (!force && manifest[s.vo] === key && fs.existsSync(out)) continue;
-    jobs.push({ text, role, marks, out: path.join(tmpDir, path.basename(s.vo)), final: out, key, vo: s.vo });
+    (castVoice ? castJobs : jobs).push({ text, role, marks, out: path.join(tmpDir, path.basename(s.vo)), final: out, key, vo: s.vo, voice: castVoice });
   }
   if (missing) console.log(`! ${d}: ${missing} voice line(s) have no voText and no post.md row, left silent`);
   props.aiVoice = true;
@@ -185,6 +189,24 @@ for (const d of fs.readdirSync(postsDir).sort()) {
   if (bedFile && props.bed === undefined) props.bed = bedFile;
   fs.writeFileSync(propsFile, JSON.stringify(props, null, 2) + "\n");
   touched.push(d);
+}
+
+if (castJobs.length) {
+  console.log(`Cast voices (Kokoro, clean): ${castJobs.length} line(s) …`);
+  fs.mkdirSync(tmpDir, { recursive: true });
+  runKokoro(castJobs.map(({ text, out, voice }) => ({ text, out, voice, speed: 1.08, lang: langFor(voice) })));
+  if (cfg.polish) py("audio_tools.py", ["polish"], castJobs.map((j) => ({ in: j.out, out: j.out, stretch: 1 })));
+  for (const j of castJobs) {
+    const sec = normalize(j.out, j.final, { cwd: studio, lufs: cfg.lufs ?? -13 });
+    fs.rmSync(j.out, { force: true });
+    if (sec === null) {
+      console.log(`✗ ${j.vo} (ffmpeg failed)`);
+      continue;
+    }
+    manifest[j.vo] = j.key;
+    console.log(`✓ ${j.vo} [${j.voice}] (${sec.toFixed(2)} s)`);
+  }
+  fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + "\n");
 }
 
 if (jobs.length) {

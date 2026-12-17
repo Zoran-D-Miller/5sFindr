@@ -1,0 +1,175 @@
+{
+  "type": "short",
+  "id": "26w51-03-five-minutes-away",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*SIZWE IS 5 MINUTES AWAY...*",
+    "vo": "vo/03-hook.wav",
+    "voText": "The Regulars. Sizwe is five minutes away.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Where are you?",
+      "vo": "vo/03-b1.wav",
+      "voText": "Where are you?",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/sizwe.jpg",
+        "speaker": "Sizwe",
+        "zoom": "out"
+      },
+      "caption": "Five minutes away, my guy.",
+      "vo": "vo/03-b2.wav",
+      "voText": "Five minutes away, my guy.",
+      "speaker": "Sizwe",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Mm. You're in a towel.",
+      "vo": "vo/03-b3.wav",
+      "voText": "Mm. You're in a towel.",
+      "speaker": "Rashaad",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/sizwe.jpg",
+        "speaker": "Sizwe",
+        "zoom": "out"
+      },
+      "caption": "It's a fast towel.",
+      "vo": "vo/03-b4.wav",
+      "voText": "It's a fast towel.",
+      "speaker": "Sizwe",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Kick-off was ten minutes ago.",
+      "vo": "vo/03-b5.wav",
+      "voText": "Kick-off was ten minutes ago.",
+      "speaker": "Rashaad",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "phone",
+        "label": "WHO'S IN",
+        "screen": "fill",
+        "title": "Monday 5s",
+        "kickoff": "Mon · 18:30 · Green Point Urban Park",
+        "max": 10,
+        "startTaken": 8,
+        "names": [
+          "Rashaad",
+          "Kyle",
+          "Jason",
+          "Aisha",
+          "Thabo",
+          "Ana",
+          "Yusuf",
+          "Kai",
+          "Sam",
+          "Nandi"
+        ],
+        "endLabel": "GAME ON"
+      },
+      "caption": "Good thing the list shows who's actually coming.",
+      "vo": "vo/03-b6.wav",
+      "voText": "Good thing the list shows who's actually coming.",
+      "speaker": "Rashaad",
+      "minSec": 2.6666666666666665,
+      "sfx": [
+        {
+          "src": "im-alert",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/sizwe.jpg",
+        "speaker": "Sizwe",
+        "zoom": "in"
+      },
+      "caption": "Four minutes away.",
+      "vo": "vo/03-b7.wav",
+      "voText": "Four minutes away.",
+      "speaker": "Sizwe",
+      "minSec": 1.4,
+      "sfx": []
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/03-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · MON 18:30"
+}

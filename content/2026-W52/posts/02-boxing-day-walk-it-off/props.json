@@ -1,0 +1,93 @@
+{
+  "type": "short",
+  "id": "26w52-02-boxing-day-walk-it-off",
+  "hook": {
+    "text": "BOXING\nDAY.\n*WALK IT OFF.*",
+    "vo": "vo/02-hook.wav",
+    "voText": "Boxing Day. ~Walk:stutter~ it off.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "static-hit",
+        "at": 1.4,
+        "vol": 0.4
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "clip",
+        "src": "footage/topdown-run.mp4",
+        "label": "REAL GAME · CAPE TOWN"
+      },
+      "caption": "Yesterday was gammon and trifle.",
+      "vo": "vo/02-b1.wav",
+      "voText": "Yesterday was gammon and trifle.",
+      "minSec": 2,
+      "sfx": [
+        {
+          "src": "servo",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "clip",
+        "src": "footage/wide-game-a.mp4"
+      },
+      "caption": "Today is ten people and one ball.",
+      "vo": "vo/02-b2.wav",
+      "voText": "Today is ten people and one ball.",
+      "minSec": 2.3333333333333335,
+      "sfx": [
+        {
+          "src": "glitch-burst",
+          "vol": 0.3
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "clip",
+        "src": "footage/topdown-press.mp4"
+      },
+      "caption": "Find a game. Or start one.",
+      "vo": "vo/02-b3.wav",
+      "voText": "Find a game. Or start one.",
+      "minSec": 2,
+      "sfx": [
+        {
+          "src": "glitch-burst",
+          "vol": 0.3
+        }
+      ]
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/02-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · SAT 09:00"
+}

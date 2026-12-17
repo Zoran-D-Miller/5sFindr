@@ -1,0 +1,535 @@
+{
+  "week": "2027-W01",
+  "timezone": "Africa/Johannesburg",
+  "generated_at": "2026-12-17T13:15:55.999Z",
+  "approved": false,
+  "approved_at": null,
+  "approved_by": null,
+  "approval_hash": null,
+  "items": [
+    {
+      "id": "2027-W01/01/tiktok",
+      "post": "01-one-thumbs-up",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-07T18:30:00+02:00",
+      "run_at": "2027-01-07T18:00:00+02:00",
+      "caption": "The Regulars: Thirty Eight Members...\n\nWhat does a thumbs up mean in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, Thirty Eight Members... Rashaad: “Thirty eight people in the group. One thumbs up.” Kyle: “The thumbs up was me.” Rashaad: “Mm. So you're in?” Kyle: “No. I was just liking it.” A phone screen (Rashaad): “Link. Tap I'm in. That's it.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/01-one-thumbs-up/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/01/facebook",
+      "post": "01-one-thumbs-up",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-07T18:30:00+02:00",
+      "run_at": "2027-01-07T18:30:00+02:00",
+      "caption": "The Regulars: Thirty Eight Members...\n\nWhat does a thumbs up mean in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, Thirty Eight Members... Rashaad: “Thirty eight people in the group. One thumbs up.” Kyle: “The thumbs up was me.” Rashaad: “Mm. So you're in?” Kyle: “No. I was just liking it.” A phone screen (Rashaad): “Link. Tap I'm in. That's it.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/01-one-thumbs-up/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/01/instagram",
+      "post": "01-one-thumbs-up",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-07T18:30:00+02:00",
+      "run_at": "2027-01-07T18:30:00+02:00",
+      "caption": "The Regulars: Thirty Eight Members...\n\nWhat does a thumbs up mean in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, Thirty Eight Members... Rashaad: “Thirty eight people in the group. One thumbs up.” Kyle: “The thumbs up was me.” Rashaad: “Mm. So you're in?” Kyle: “No. I was just liking it.” A phone screen (Rashaad): “Link. Tap I'm in. That's it.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/01-one-thumbs-up/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/02/tiktok",
+      "post": "02-this-is-the-point",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-09T09:00:00+02:00",
+      "run_at": "2027-01-09T08:30:00+02:00",
+      "caption": "This is the point.\n\nWhat time is your Saturday game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: This is the point. Not the app. Not the group chat. Ten people, one ball, a Saturday morning. We just make getting there easier. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/02-this-is-the-point/27w01-02-this-is-the-point.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/02-this-is-the-point/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/02/facebook",
+      "post": "02-this-is-the-point",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-09T09:00:00+02:00",
+      "run_at": "2027-01-09T09:00:00+02:00",
+      "caption": "This is the point.\n\nWhat time is your Saturday game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: This is the point. Not the app. Not the group chat. Ten people, one ball, a Saturday morning. We just make getting there easier. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/02-this-is-the-point/27w01-02-this-is-the-point.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/02-this-is-the-point/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/02/instagram",
+      "post": "02-this-is-the-point",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-09T09:00:00+02:00",
+      "run_at": "2027-01-09T09:00:00+02:00",
+      "caption": "This is the point.\n\nWhat time is your Saturday game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: This is the point. Not the app. Not the group chat. Ten people, one ball, a Saturday morning. We just make getting there easier. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/02-this-is-the-point/27w01-02-this-is-the-point.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/02-this-is-the-point/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/03/tiktok",
+      "post": "03-the-ringer",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-11T18:30:00+02:00",
+      "run_at": "2027-01-11T18:00:00+02:00",
+      "caption": "The Regulars: Kyle Brought A Ringer...\n\nWho's the oldest player in your fives game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, Kyle Brought A Ringer... Kyle: “Relax. I'm bringing a ringer.” Rashaad: “Mm. Who?” Kyle: “My uncle.” Rashaad: “Your uncle is fifty eight.” Kyle: “He played semi-pro.” Rashaad: “In nineteen ninety four.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/03-the-ringer/27w01-03-the-ringer.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/03-the-ringer/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/03/facebook",
+      "post": "03-the-ringer",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-11T18:30:00+02:00",
+      "run_at": "2027-01-11T18:30:00+02:00",
+      "caption": "The Regulars: Kyle Brought A Ringer...\n\nWho's the oldest player in your fives game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, Kyle Brought A Ringer... Kyle: “Relax. I'm bringing a ringer.” Rashaad: “Mm. Who?” Kyle: “My uncle.” Rashaad: “Your uncle is fifty eight.” Kyle: “He played semi-pro.” Rashaad: “In nineteen ninety four.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/03-the-ringer/27w01-03-the-ringer.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/03-the-ringer/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/03/instagram",
+      "post": "03-the-ringer",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-11T18:30:00+02:00",
+      "run_at": "2027-01-11T18:30:00+02:00",
+      "caption": "The Regulars: Kyle Brought A Ringer...\n\nWho's the oldest player in your fives game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, Kyle Brought A Ringer... Kyle: “Relax. I'm bringing a ringer.” Rashaad: “Mm. Who?” Kyle: “My uncle.” Rashaad: “Your uncle is fifty eight.” Kyle: “He played semi-pro.” Rashaad: “In nineteen ninety four.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/03-the-ringer/27w01-03-the-ringer.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/03-the-ringer/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/04/tiktok",
+      "post": "04-tuesday-ten",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-12T18:30:00+02:00",
+      "run_at": "2027-01-12T18:00:00+02:00",
+      "caption": "Same game. Every week.\n\nHow long has your weekly game been running? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: Same game. Every week. Weekly games die from admin, not football. Post it once. It repeats. Players tap I'm in. You tick who paid. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/04-tuesday-ten/27w01-04-tuesday-ten.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/04-tuesday-ten/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/04/facebook",
+      "post": "04-tuesday-ten",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-12T18:30:00+02:00",
+      "run_at": "2027-01-12T18:30:00+02:00",
+      "caption": "Same game. Every week.\n\nHow long has your weekly game been running? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: Same game. Every week. Weekly games die from admin, not football. Post it once. It repeats. Players tap I'm in. You tick who paid. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/04-tuesday-ten/27w01-04-tuesday-ten.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/04-tuesday-ten/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/04/instagram",
+      "post": "04-tuesday-ten",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-12T18:30:00+02:00",
+      "run_at": "2027-01-12T18:30:00+02:00",
+      "caption": "Same game. Every week.\n\nHow long has your weekly game been running? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: Same game. Every week. Weekly games die from admin, not football. Post it once. It repeats. Players tap I'm in. You tick who paid. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/04-tuesday-ten/27w01-04-tuesday-ten.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/04-tuesday-ten/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/05/tiktok",
+      "post": "05-organiser-burnout",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-13T18:30:00+02:00",
+      "run_at": "2027-01-13T18:00:00+02:00",
+      "caption": "The Regulars: The Organiser...\n\nOrganisers: what's the worst part of running the game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The Organiser... Rashaad: “I count heads. I chase money. I find subs.” Sizwe: “When do you actually play?” Rashaad: “Mm. Good question.” A phone screen (Rashaad): “Now the link does the counting.” Rashaad: “And I play.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/05-organiser-burnout/27w01-05-organiser-burnout.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/05-organiser-burnout/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/05/facebook",
+      "post": "05-organiser-burnout",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-13T18:30:00+02:00",
+      "run_at": "2027-01-13T18:30:00+02:00",
+      "caption": "The Regulars: The Organiser...\n\nOrganisers: what's the worst part of running the game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The Organiser... Rashaad: “I count heads. I chase money. I find subs.” Sizwe: “When do you actually play?” Rashaad: “Mm. Good question.” A phone screen (Rashaad): “Now the link does the counting.” Rashaad: “And I play.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/05-organiser-burnout/27w01-05-organiser-burnout.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/05-organiser-burnout/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/05/instagram",
+      "post": "05-organiser-burnout",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-13T18:30:00+02:00",
+      "run_at": "2027-01-13T18:30:00+02:00",
+      "caption": "The Regulars: The Organiser...\n\nOrganisers: what's the worst part of running the game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The Organiser... Rashaad: “I count heads. I chase money. I find subs.” Sizwe: “When do you actually play?” Rashaad: “Mm. Good question.” A phone screen (Rashaad): “Now the link does the counting.” Rashaad: “And I play.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/05-organiser-burnout/27w01-05-organiser-burnout.mp4",
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "cover": {
+        "path": "posts/05-organiser-burnout/cover.png",
+        "url": null,
+        "sha256": null
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    }
+  ]
+}

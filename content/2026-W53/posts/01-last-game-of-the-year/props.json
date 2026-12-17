@@ -1,0 +1,149 @@
+{
+  "type": "short",
+  "id": "26w53-01-last-game-of-the-year",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*THE LAST GAME OF THE YEAR...*",
+    "vo": "vo/01-hook.wav",
+    "voText": "The Regulars. The Last Game Of The Year.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Last game of the year. Ten in.",
+      "vo": "vo/01-b1.wav",
+      "voText": "Last game of the year. Ten in.",
+      "speaker": "Rashaad",
+      "minSec": 2.3333333333333335,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "out"
+      },
+      "caption": "I'm actually here.",
+      "vo": "vo/01-b2.wav",
+      "voText": "I'm actually here.",
+      "speaker": "Kyle",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/sizwe.jpg",
+        "speaker": "Sizwe",
+        "zoom": "in"
+      },
+      "caption": "I'm early.",
+      "vo": "vo/01-b3.wav",
+      "voText": "I'm early.",
+      "speaker": "Sizwe",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/jason.jpg",
+        "speaker": "Jason",
+        "zoom": "out"
+      },
+      "caption": "Here's your sixty.",
+      "vo": "vo/01-b4.wav",
+      "voText": "Here's your sixty.",
+      "speaker": "Jason",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "list",
+        "title": "WHO'S PAID · R60",
+        "items": [
+          "Rashaad ✓",
+          "Kyle ✓",
+          "Sizwe ✓",
+          "Jason ✓"
+        ]
+      },
+      "caption": "Everyone paid.",
+      "vo": "vo/01-b5.wav",
+      "voText": "Everyone paid.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": [
+        {
+          "src": "data-chirp",
+          "at": 0.2
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "out"
+      },
+      "caption": "Mm. Something's wrong.",
+      "vo": "vo/01-b6.wav",
+      "voText": "Mm. Something's wrong.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/01-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · THU 10:00"
+}

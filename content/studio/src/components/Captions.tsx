@@ -6,13 +6,17 @@ import { C, F, SAFE_9x16 } from "../brand";
 // `per` words, shown one chunk at a time, with the active word in pitch green.
 // Timing is spread across the beat (longer words get more time). A voice line that
 // runs long stretches its beat (see calculateShortMetadata in Short.tsx).
-export const Captions: React.FC<{ text: string; dur: number; per?: number; bottom?: number; size?: number }> = ({
+// `yellow`: skit-style subtitles (The Regulars): all words yellow, active word white.
+export const Captions: React.FC<{ text: string; dur: number; per?: number; bottom?: number; size?: number; yellow?: boolean }> = ({
   text,
   dur,
   per = 4,
   bottom,
   size = 62,
+  yellow = false,
 }) => {
+  const base = yellow ? "#FFE34D" : C.white;
+  const hi = yellow ? C.white : C.pitch;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const words = text.split(/\s+/).filter(Boolean);
@@ -52,7 +56,7 @@ export const Captions: React.FC<{ text: string; dur: number; per?: number; botto
           fontSize: size,
           lineHeight: 1.12,
           letterSpacing: "-0.01em",
-          color: C.white,
+          color: base,
           textShadow: "0 4px 18px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,1)",
           transform: `scale(${0.9 + 0.1 * Math.min(1, pop)})`,
         }}
@@ -60,7 +64,7 @@ export const Captions: React.FC<{ text: string; dur: number; per?: number; botto
         {chunkWords.map((w, i) => {
           const idx = chunk * per + i;
           return (
-            <span key={idx} style={{ color: idx === active ? C.pitch : C.white, opacity: idx <= active ? 1 : 0.55 }}>
+            <span key={idx} style={{ color: idx === active ? hi : base, opacity: idx <= active ? 1 : 0.55 }}>
               {w}
               {i < chunkWords.length - 1 ? " " : ""}
             </span>

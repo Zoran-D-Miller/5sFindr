@@ -1,0 +1,140 @@
+{
+  "type": "short",
+  "id": "27w01-03-the-ringer",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*KYLE BROUGHT A RINGER...*",
+    "vo": "vo/03-hook.wav",
+    "voText": "The Regulars. Kyle Brought A Ringer.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "in"
+      },
+      "caption": "Relax. I'm bringing a ringer.",
+      "vo": "vo/03-b1.wav",
+      "voText": "Relax. I'm bringing a ringer.",
+      "speaker": "Kyle",
+      "minSec": 1.6666666666666667,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "out"
+      },
+      "caption": "Mm. Who?",
+      "vo": "vo/03-b2.wav",
+      "voText": "Mm. Who?",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "in"
+      },
+      "caption": "My uncle.",
+      "vo": "vo/03-b3.wav",
+      "voText": "My uncle.",
+      "speaker": "Kyle",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "out"
+      },
+      "caption": "Your uncle is fifty eight.",
+      "vo": "vo/03-b4.wav",
+      "voText": "Your uncle is fifty eight.",
+      "speaker": "Rashaad",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "in"
+      },
+      "caption": "He played semi-pro.",
+      "vo": "vo/03-b5.wav",
+      "voText": "He played semi-pro.",
+      "speaker": "Kyle",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "out"
+      },
+      "caption": "In nineteen ninety four.",
+      "vo": "vo/03-b6.wav",
+      "voText": "In nineteen ninety four.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/03-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · MON 18:30"
+}

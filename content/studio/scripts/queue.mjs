@@ -80,7 +80,10 @@ function sastIso(day, hhmm, minusMin = 0) {
   const m = day.match(/(\d{1,2})\s+([A-Za-z]{3})/);
   if (!m || !(m[2] in MONTHS)) throw new Error(`Can't read day "${day}"`);
   const [h, mi] = hhmm.split(":").map(Number);
-  const local = new Date(Date.UTC(year, MONTHS[m[2]], Number(m[1]), h, mi) - minusMin * 60000); // wall clock as UTC
+  // A week can cross New Year (2026-W53 runs Thu 31 Dec – Wed 6 Jan), so January days in a late week are next year's.
+  const wk = Number(week.slice(6));
+  const y = MONTHS[m[2]] === 0 && wk >= 50 ? year + 1 : MONTHS[m[2]] === 11 && wk <= 2 ? year - 1 : year;
+  const local = new Date(Date.UTC(y, MONTHS[m[2]], Number(m[1]), h, mi) - minusMin * 60000); // wall clock as UTC
   return local.toISOString().slice(0, 16) + ":00+02:00";
 }
 
