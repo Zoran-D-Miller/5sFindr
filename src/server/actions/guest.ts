@@ -49,8 +49,9 @@ export async function guestJoin(
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  // Members already have their details on file; only guests save them here.
-  if (session.user.is_anonymous) {
+  // Guests save their details here. So does a member who joined through the email fallback and has no
+  // name/WhatsApp on file yet (join_match raises NEED_DETAILS for them and the same form is shown).
+  {
     const saved = await db.rpc("save_guest_details", {
       p_name: name,
       p_phone: phone,

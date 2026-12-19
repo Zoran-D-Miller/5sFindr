@@ -24,7 +24,7 @@ export function PasswordlessOptions({
   next?: string;
   allowGoogle: boolean;
   /** "organise" = the /organise signup path (new accounts allowed under PRELAUNCH). */
-  intent?: "organise";
+  intent?: "organise" | "join";
   passwordHint?: boolean;
 }) {
   const [state, action] = useFormState(sendMagicLink, {});
@@ -47,7 +47,9 @@ export function PasswordlessOptions({
       )}
       {state.sent ? (
         <p className="rounded-2xl border border-pitch/30 bg-pitch/10 p-3 text-center text-sm text-pitch">
-          {intent ? "Check your inbox and tap the link to start posting." : "If that email has a profile, a sign-in link is on its way. Check your inbox."}
+          {intent === "join"
+            ? "Check your inbox (and spam). Tap the link, then tap “I’m in”."
+            : intent ? "Check your inbox and tap the link to start posting." :"If that email has a profile, a sign-in link is on its way. Check your inbox."}
         </p>
       ) : (
         <form action={action} className="flex gap-2">

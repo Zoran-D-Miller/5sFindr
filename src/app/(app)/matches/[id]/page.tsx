@@ -28,6 +28,7 @@ import { DropCountdown } from "@/components/drop/DropCountdown";
 import { SessionCard, type SessionEligibility, type SessionVenue } from "@/components/drop/SessionCard";
 import { isHeld } from "@/lib/drop";
 import type { MatchStatus, JoinMode, VenueType, RosterEntry } from "@/lib/types";
+import { getAuthSettings } from "@/lib/authSettings";
 
 interface MatchRow {
   id: string;
@@ -98,6 +99,7 @@ export default async function MatchLobbyPage({
   params: { id: string };
   searchParams: { posted?: string };
 }) {
+  const auth = await getAuthSettings();
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
   // Public browsing: match details are viewable anonymously. uid === null →
@@ -501,6 +503,8 @@ export default async function MatchLobbyPage({
             myStatus={mine?.status ?? null}
             isAuthed={!!uid}
             availableTokens={availableTokens ?? 0}
+            guestOn={auth.anonymous}
+            googleOn={auth.google}
           />
         )
       )}
