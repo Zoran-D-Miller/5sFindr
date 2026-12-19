@@ -98,7 +98,7 @@ leaderboard, Man-of-the-Match, shirt colours, Player⇄Organizer switcher, GPS +
 metadata, pinch-zoom, 5sfindr.com on Vercel, Umami visits, seed bots removed.
 
 **S1 — Leftover clean-up**
-- [x] Commit `PRODUCT-BRIEF.md`, `LAUNCH-HANDOFF.md`, `GROWTH-STRATEGY.md`. (Still open: what happens to `Waitlist/` (old page) and `z-seed profiles images/`, both untracked in the main checkout)
+- [x] Commit `PRODUCT-BRIEF.md`, `LAUNCH-HANDOFF.md`, `GROWTH-STRATEGY.md`. (2026-12-06: old page, seed photos and brag renders moved to git-ignored `_archive/`)
 - [x] Reconcile PRs #1–3 (migrations 0019–0021 are in prod but not in `main`)
 - [ ] **Deferred (2026-11-23):** separate **demo** Supabase project holding the seed data, for filming videos. Not on the critical path; mocked screens cover content until then
 - [x] Umami funnel events: waitlist submit, browse, "I'm in", post game, share

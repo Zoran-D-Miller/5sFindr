@@ -43,3 +43,6 @@ yarn-error.log*
 # local tooling / preview config (shared slash commands are tracked)
 .claude/*
 !.claude/commands/
+
+# local-only archive (old waitlist page, seed photos, brag renders): never commit
+/_archive/
