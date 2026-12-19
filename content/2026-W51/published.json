@@ -28,8 +28,13 @@
       "at": "2026-12-17T17:04:57.678Z"
     },
     "2026-W51/02/tiktok": {
-      "status": "claimed",
-      "claimed_at": "2026-12-19T07:03:19.752Z"
+      "status": "draft_sent",
+      "claimed_at": "2026-12-19T07:03:19.752Z",
+      "publish_id": "v_inbox_file~v2.7720907176394557492",
+      "platform_id": "v_inbox_file~v2.7720907176394557492",
+      "tiktok_status": "SEND_TO_USER_INBOX",
+      "ai_label": "Zoran turns it on in the app",
+      "at": "2026-12-19T07:03:46.993Z"
     }
   },
   "notices": {}
