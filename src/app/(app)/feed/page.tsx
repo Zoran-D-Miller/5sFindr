@@ -3,7 +3,12 @@ import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { canPostGames } from "@/lib/entitlements";
 import { TrackEvent } from "@/components/analytics/TrackEvent";
+import { PRELAUNCH } from "@/lib/flags";
+import { areaFor, UNLOCK } from "@/lib/areas";
+import { getAreaProgress } from "@/server/areaProgress";
+import { AreaBoard } from "@/components/unlock/AreaBoard";
 import { FeedShell } from "@/components/feed/FeedShell";
+import { RegularAlerts, type RegularAlertRow } from "@/components/social/RegularAlerts";
 import type { MatchFeedItem, ViewMode } from "@/lib/types";
 
 interface PingRow {
@@ -52,8 +57,20 @@ export default async function FeedPage({ searchParams }: { searchParams: { poste
   // error must be visible in logs, not silently rendered as a ghost town.
   if (playerRes.error) console.error("[feed] player query error:", playerRes.error.message);
   if (organizerRes.error) console.error("[feed] organizer query error:", organizerRes.error.message);
-  const playerMatches = playerRes.data;
+  let playerMatches = playerRes.data;
+
+  // Soft launch: the area feeds stay closed until an area unlocks. Games are
+  // shared by link (/m/<slug>), so here you only see the ones you're on.
+  if (PRELAUNCH) {
+    const { data: mine } = uid
+      ? await supabase.from("match_players").select("match_id").eq("user_id", uid)
+          .in("status", ["requested", "accepted", "attended"]).returns<{ match_id: string }[]>()
+      : { data: [] as { match_id: string }[] };
+    const ids = new Set((mine ?? []).map((r) => r.match_id));
+    playerMatches = (playerMatches ?? []).filter((m) => ids.has(m.id));
+  }
   const organizerMatches = organizerRes.data;
+  const areas = PRELAUNCH ? await getAreaProgress() : null;
 
   const initialView: ViewMode =
     cookies().get("view")?.value === "organizer" ? "organizer" : "player";
@@ -66,9 +83,9 @@ export default async function FeedPage({ searchParams }: { searchParams: { poste
     .in("status", ["open", "full"])
     .gte("kickoff_at", now)
     .returns<{ neighborhood: string | null }[]>();
-  const neighborhoods = [
-    ...new Set((hoodRows ?? []).map((r) => r.neighborhood?.trim()).filter((n): n is string => !!n)),
-  ].sort();
+  const neighborhoods = PRELAUNCH
+    ? []
+    : [...new Set((hoodRows ?? []).map((r) => r.neighborhood?.trim()).filter((n): n is string => !!n))].sort();
 
   // Region pings (Layer 1): active alerts for upcoming open matches in my hood.
   // Anonymous visitors have no neighborhood, so no pings.
@@ -92,6 +109,12 @@ export default async function FeedPage({ searchParams }: { searchParams: { poste
       .filter((p) => (seen.has(p.match_id) ? false : (seen.add(p.match_id), true)))
       .slice(0, 2);
   }
+
+  // S6: games your regulars joined that you're not on (marks them seen).
+  const { data: alertRows, error: alertErr } = uid
+    ? await supabase.rpc("my_regular_alerts")
+    : { data: [], error: null };
+  if (alertErr) console.error("[feed] regular alerts:", alertErr.message);
 
   return (
     <>
@@ -118,6 +141,25 @@ export default async function FeedPage({ searchParams }: { searchParams: { poste
             </Link>
           ))}
         </div>
+      )}
+
+      <RegularAlerts alerts={(alertRows ?? []) as RegularAlertRow[]} />
+
+      {PRELAUNCH && (
+        <section className="mb-6 space-y-3">
+          <p className="text-sm text-white/60">
+            Soft launch: games are shared by link for now. Each area’s feed opens once it has {UNLOCK.players} players
+            and {UNLOCK.weeklyGames} weekly games. Here you’ll see the games you run or are on.
+          </p>
+          {areas && <AreaBoard areas={areas} highlight={areaFor(me?.neighborhood)} />}
+          {member && (
+            <p className="text-meta text-white/45">
+              Bring your mates with your invite link on{" "}
+              <Link href="/profile/edit" className="font-semibold text-pitch underline">your profile</Link>. Each one
+              who joins counts toward their area.
+            </p>
+          )}
+        </section>
       )}
 
       <FeedShell

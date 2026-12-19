@@ -63,7 +63,7 @@ Next.js 14 PWA (Supabase + Paystack ZAR) for finding and filling 5-a-side games 
 
 ## Automation: what runs nightly (since 2026-11-15)
 - **06:00 daily: scheduled task `5sfindr-waitlist-digest`** (Claude app → sidebar → Scheduled). It runs one read-only
-  SELECT on Supabase `waitlist` and saves a Gmail **draft** in zoran.d.miller@gmail.com, To: 5sfindr@gmail.com. It never
+  SELECT on Supabase `waitlist` and saves a Gmail **draft** in Zoran's personal Gmail, To: 5sfindr@gmail.com. It never
   sends anything and never contacts anyone on the list. The draft holds counts, area unlock progress (50 players per
   launch area), source/utm, referrals (first names only) and one content hook. It excludes the founder's test rows
   (seq 7, 14, 15). It runs only while the Claude app is open, otherwise at the next launch.
@@ -191,12 +191,239 @@ linked to the FB Page.
 - Not built (follow-ups): the organiser can't see guests' WhatsApp numbers in the app yet (`phone_number` stays
   private per 0025). The S3 "WhatsApp group list" share message is where that belongs.
 
-## Next session → S3 (organiser soft launch) in PRODUCT-BRIEF.md
-Merge PR #17 (0027 is already in prod) and do the setup above first. Then S3: organiser signup path, open `/m/<slug>` to signed-out visitors under the
-gate, fast "post a game", the WhatsApp list share message, paid-court "who's paid", admin counts.
-Content runs alongside: each week, `/content-week` → Zoran reviews `REVIEW.md` → records → schedules.
+## Update 2026-11-24: S3 built (organiser soft launch), branch `claude/s3-organiser-launch`
+- [x] **Gate:** `/organise` ("Run a game? Post it here, free") is open under PRELAUNCH: Continue with Google or an email
+  link creates the account (only this path can create accounts while the gate is on) and lands on "Post a game".
+  `/m/<slug>` is open to everyone and is now the join page: the game, faces of who's in, spots left, and "I'm in"
+  (guest join from S2). The landing page links to `/organise`. **The feed stays closed:** with PRELAUNCH on, `/feed`
+  only shows games you run or are on, with a line explaining areas unlock at 50 players + 3 weekly games.
+- [x] **Post in under 30s** (`MatchCreateForm`): venue picker has "Your fields" (fields you added before; same-name
+  fields are reused, not duplicated) + popular venues; everything is filled in from your last game (same weekday and
+  time, next week); "Repeat: just this one / weekly × 4 / weekly × 8" (games share `matches.series_id`); name, length
+  and join rules sit under "More options"; "Anyone with the link" (instant) is the default. After posting you land on
+  the game with the share box.
+- [x] **WhatsApp share** (`buildGroupList`): `⚽ Thu 26 Nov, 19:00 · venue · R60 each` / `1. Zoran` / `2. Sam` /
+  `8 spots left → link`. Old "first month free" copy is gone from all share text.
+- [x] **Paid courts:** organiser adds "How players pay you" (SnapScan link / EFT details) when posting or on the game;
+  only the organiser and people on that game's list can read it (`match_payment_info` + RLS). Players see
+  "R60 each · Court booked by X, pay them directly", the reference (`5S-THU-SAM`) and "I've paid". The organiser gets
+  "Who's paid (n/m)" with "says paid" players first and a tick per player. No money moves through 5sFindr.
+- [x] **Link preview:** `/m/<slug>` has its own title/description and a 1200×630 image (faces, time, venue, price,
+  "3 spots left" / "Full" / "Played").
+- [x] **Admin:** `/admin` (only for emails in the `ADMIN_EMAILS` Vercel env var, else 404): waitlist / kept profiles /
+  guests / organisers, unlock progress per launch area (waitlist players vs 50, games ±7 days vs 3), and a table by
+  area and role. Counts only. Area mapping is `src/lib/areas.ts` (same as the 06:00 digest).
+- **Migration 0028_organiser_launch** (`series_id`, `match_payment_info`, `paid_claimed_at` / `paid_confirmed_at`,
+  `claim_paid`, `confirm_paid`): tested locally (scenario 9, all 10 scenarios pass). **Applied to prod 2026-11-24**
+  with Zoran's OK and checked (columns, RLS, grants). Note: like the rest of a live game's roster, the paid
+  timestamps are readable through the API by anyone with the link (not shown anywhere public); payment details are not.
+- Checked in a local preview against prod data (read-only): `/m/<slug>` and `/organise` open signed-out, `/feed`
+  still redirects to the waitlist, the preview image renders.
+
+**Zoran, for S3:**
+1. ~~OK applying 0028 to prod~~ Done 2026-11-24. Merge the S3 PR (#20).
+2. Vercel → Settings → Environment Variables: `ADMIN_EMAILS` = your email (Production), then redeploy.
+3. The S2 setup list above (anonymous sign-ins, manual linking, Google, redirect URL, Turnstile) is still needed for
+   "I'm in" and Google to work. Until then, organisers can use the email link on `/organise`.
+
+## Update 2026-11-24: S4 built (no-show tools), branch `claude/s4-no-show-tools-9b84f6`
+- [x] **Email:** `src/server/email.ts` sends through Resend's HTTP API (batch, no SDK) from `hello@5sfindr.com`
+  (`EMAIL_FROM` overrides). No `RESEND_API_KEY` → nothing is sent, so previews/dev can't email anyone. Free tier:
+  100 emails/day, 3,000/month. Supabase's magic-link/auth emails move to Resend by **SMTP settings only** (no code).
+- [x] **"Still coming?"** for accepted players (never the organiser's own Captain seat): a **24h** ask (only if they
+  joined more than 24h before kickoff) and a **3h last call** (only if still unconfirmed). One confirmation is enough;
+  joining or being accepted less than 3h before kickoff counts as confirmed. Players with an email get it by email
+  (button → `/m/<slug>?c=<token>`, which confirms in the browser, so link scanners don't; works signed out). Everyone,
+  guests with only WhatsApp included, sees a "Still coming? · Yes, I'm coming" card on the game page and `/m/` page
+  for the 24h before kickoff.
+- [x] **Auto-release:** still unconfirmed **90 min before kickoff** (and at least 45 min after the 3h last call went
+  out, in case a cron run was late) → the spot is freed: status `cancelled_early` + `released_at`, a committed token
+  is refunded (token-safe like `cancel_participation`; tokens are off anyway), a full game reopens. It is **not** a
+  missed game. The organiser sees "Coming ✓ / Not confirmed" next to each player in the 24h window and "Freed (didn't
+  confirm): Sam. Share the game again…"; the player sees why and can tap "I'm in" again if there's room.
+- [x] **Show-up rate on profiles:** "Shows up 90%" (+ "Showed up 9 of 10 games") on your profile, the player drawer and
+  join requests. It's `games_played / (played + missed)` (= `reliability_score`), fed by the organiser's ticks
+  (`set_attendance`) and settled games; late drop-outs (<12h) count as missed, freed spots don't. No games → "New player".
+- **Scheduling: pg_cron, not Vercel Cron.** Vercel's free plan only runs crons once a day, too coarse for 24h/3h/90-min
+  windows; pg_cron is already in use (0008 settlement, 0026 publisher backup) and so are pg_net + Vault (0026). Job
+  `no-show-checkins` runs every 10 min: `public.run_checkins()` does the asks and releases in SQL (works even if Vercel
+  is down), then, only if an email is due, pings `https://5sfindr.com/api/cron/checkins` with the Vault secret
+  `checkins_cron_secret`. That route (bearer `CHECKINS_CRON_SECRET`) claims up to 50 due emails and sends them in one
+  Resend batch. Claimed = marked sent first, so nothing goes twice; a failed send isn't retried (the in-app card still
+  asks). Kill switch: `select cron.unschedule('no-show-checkins');`
+- **Migration 0029_no_show_tools** (`match_players.confirmed_at` / `released_at`; `match_checkins` holds the email
+  tokens, no grants, because rosters are readable by anyone with the link; trigger resets the check-in whenever a seat
+  becomes accepted; `confirm_spot`, `confirm_spot_by_token` (anon OK), `run_checkins`, `release_unconfirmed_spot`,
+  `claim_checkin_emails` (service role only), `private.checkins_tick`). Backfill on apply: organisers' seats and seats
+  on games in the next 24h count as confirmed, so nobody is freed by surprise. Tested locally: new scenario 10, all
+  scenarios 1–10 pass. **Applied to prod 2026-11-24** with Zoran's OK and checked: columns, trigger, RLS on
+  `match_checkins` (no grants), function grants (sweep/claim not callable by anon/authenticated), cron job
+  `no-show-checkins` active every 10 min. The security advisor shows only the intended new items (`match_checkins` RLS
+  with no policy, like `app_config`; `confirm_spot_by_token` callable signed out). No real email has been sent.
+
+**Zoran, for S4 (one-time setup, all free):**
+1. ~~OK applying migration 0029 to prod~~ Done 2026-11-24 (the cron job runs; with no Vault secret it only asks
+   in-app and frees spots, no emails). Merge the S4 PR (#21).
+2. Resend: sign up at resend.com (free plan) → Domains → Add `5sfindr.com` (region: any; EU/Ireland is closest).
+3. Vercel → the 5sfindr.com domain → DNS records: add exactly the records Resend shows (an MX + TXT on the `send`
+   subdomain for SPF, a TXT `resend._domainkey` for DKIM; optionally a TXT `_dmarc` = `v=DMARC1; p=none;`). Back in
+   Resend, click Verify (usually a few minutes).
+4. Resend → API Keys → create one with "Sending access" for 5sfindr.com. In Vercel → Settings → Environment Variables
+   (Production): `RESEND_API_KEY` = that key. Optional: `EMAIL_FROM` (default `5sFindr <hello@5sfindr.com>`).
+5. Make a long random secret (e.g. `openssl rand -hex 32`). Put it in Vercel as `CHECKINS_CRON_SECRET` (Production),
+   and in Supabase → SQL editor: `select vault.create_secret('<the secret>', 'checkins_cron_secret');`
+   Then redeploy in Vercel. (No secret = asks and releases still run, the app card still asks, but no emails go out.)
+6. Supabase → Authentication → Emails → SMTP Settings → enable custom SMTP: host `smtp.resend.com`, port `465`,
+   username `resend`, password = a Resend API key, sender `hello@5sfindr.com`, sender name `5sFindr`. Then raise the
+   email rate limit under Authentication → Rate Limits (Resend free = 100/day across both uses).
+7. Smoke test after deploy (sends a real email, so only when you're ready): join a test game with an account whose
+   email you own, then in the SQL editor move that game to ~20h out and run `select public.run_checkins();` and
+   `select private.checkins_tick();`.
+
+## Update 2026-11-25: S5 built (unlock mechanics + landing), branch `claude/gifted-wozniak-3af1a7`
+- [x] **Area progress board** (`src/server/areaProgress.ts` + `components/unlock/AreaBoard.tsx`): per launch area,
+  players vs 50 and weekly games vs 3. Threshold stays in one place: `UNLOCK` in `src/lib/areas.ts`. Players = waitlist
+  players who ticked the area + everyone on a game there (organisers too) not already counted (matched on WhatsApp
+  number). Weekly games = games ±7 days, a weekly series counted once. Cached 5 min; a new signup refreshes it. Shown
+  on the landing page, the soft-launch feed (your area highlighted) and your profile. `/admin` now uses the same
+  numbers. Needs `SUPABASE_SERVICE_ROLE_KEY` (already in Vercel); without it the board is just hidden.
+- [x] **Founding Member numbers, one per person:** waitlist signups now draw from the same sequence as profiles
+  (existing waitlist rows numbered in signup order). An account / kept guest with the same **verified email** as a
+  waitlist row takes that number (not the WhatsApp number: guests' numbers are unverified). Shown as
+  "Founding Member #047" (≤1000; "Founding Baller" ≤100, as before) on the claim screen, your profile and the player
+  drawer. The keep-profile card mentions it.
+- [x] **Referrals that move your area:** profiles get an invite card (`/?ref=<their code>`, WhatsApp share, "3 mates
+  have joined with your link"). The waitlist now accepts profile codes as well as waitlist codes
+  (`waitlist.referred_by_profile`). A mate who claims a spot counts as a player in the areas they pick. The claim
+  screen shows your home area's progress and asks you to invite mates.
+- [x] **Landing page** ("Open door, inner circle"): condensed display type (Barlow Condensed, self-hosted by Next),
+  monochrome + pitch green, coordinates as graphics. Product first: a 7-step tap-through "claim a spot" demo
+  (labelled Example; only things the app does today), one main button ("Claim your spot"), a plain line under every
+  teaser, the area board, then the form ("Claim my spot"). Umami event `demo` = reached the last demo step.
+- **Migration 0030_unlock_founding** (`waitlist.founding_number` + backfill, `waitlist.referred_by_profile`,
+  `private.founding_number_for`, `handle_new_user` / `handle_guest_upgraded` re-created with that one change,
+  `join_waitlist` re-created with a `founding_number` result column (same args, service role only), `my_invites()`).
+  Tested locally: new scenario 11, all scenarios 1–11 pass. **Applied to prod 2026-11-25** with Zoran's OK and
+  checked: the 4 waitlist rows are numbered #094–#097 (profiles hold 1–93), both triggers use the waitlist lookup,
+  `join_waitlist` is service-role only and returns `founding_number`, `my_invites` is callable signed in (not anon),
+  `private.founding_number_for` is not callable by users. The security advisor's only new item is `my_invites`
+  (signed-in, intended).
+- Checked in a local preview (no Supabase env): landing page + demo (all 7 steps), board and invite card with sample
+  data. Not checked against prod data.
+
+**Zoran, for S5:**
+1. ~~OK applying migration 0030 to prod~~ Done 2026-11-25. Merge the S5 PR (#22).
+2. After deploy: open 5sfindr.com, check the board shows (all areas near 0/50 for now) and your profile shows your
+   Founding Member number + invite link.
+
+## Update 2026-11-25: S6 part 1 built (social stickiness boxes 1–3), branch `claude/s6-social-stickiness-8083fc`
+- [x] **Game labels:** level (Beginner / Casual / Competitive), who it's for (Women's / Mixed) and 30+. Set when posting
+  (pre-filled from your last game) or on the game ("Labels: … Edit", optionally for the later games in a weekly series).
+  Shown on the game, the `/m/` invite + its link preview, feed cards and the WhatsApp group list. Labels only: nobody
+  is checked at the door. `src/lib/labels.ts`.
+- [x] **"First game in Cape Town":** a player on a game, before kickoff, who has never played a 5sFindr game sees
+  "First game in Cape Town? Tag me" (game page + `/m/`). The tag shows next to their name on the list; the organiser
+  sees "👋 First game in Cape Town: Sam. Say hi when they arrive." Playing a game clears it from later games.
+- [x] **Played with + regulars:** after a game, everyone ticked as playing sees "You played with" with "+ Regular" per
+  person; the profile has the full "Played with" list (games together). You can only add someone you were both ticked
+  in an ended game with; your list is private (RLS, own rows only).
+- [x] **Regular alerts:** when a regular joins (or is accepted into) a game you're not on, it shows as "Your regulars
+  are playing" on `/feed` (guests: on their game page), with spots left → `/m/<slug>`. Email too, if the account has
+  an email and "Email me when a regular joins…" (profile, default on) is on: sent ≥10 min after the first regular
+  joined (so several are grouped), only if still unseen in the app, game ≥1h away with a spot, at most one per person
+  per 12h. Sent by the existing 10-min cron: `private.checkins_tick` now also pings `/api/cron/checkins` when these are
+  due, and the route sends both kinds in one Resend batch (≤50 + ≤50). Same Vault secret / env as S4, nothing new.
+  The organiser's own Captain seat doesn't alert (posting isn't joining).
+- [x] **Shareable cards** (`next/og`): `/api/card/game/<id>` = organiser's recap, 1080×1350 (players, new faces =
+  first time in one of this organiser's games, first-game-in-Cape-Town count, labels, faces, "Run by Zoran on
+  5sFindr"), completed games only, shown + "Share the recap" on the closed game. `/api/card/player/<slug>` = IG story
+  card, 1080×1920 (name, Founding #, games, show-up %, played with). "Share your player card" on the profile. Share
+  button uses the phone's share sheet with the PNG (straight to a story/WhatsApp), else a link to save it. Umami
+  `share` with `via` = `recap_card` / `player_card`.
+- Privacy page: added "When you play through the app" (games joined, the tag, regulars + alert emails).
+- **Migration 0031_social_stickiness** (`matches.skill_tag/group_tag/over_30` + `match_feed` re-created with them;
+  `match_players.first_game_ct`, `set_first_game_ct`, trigger `clear_first_game_ct`; `regulars` (select own only, no
+  direct writes), `played_together`, `set_regular`, `my_played_with`; `user_settings` (own rows); `regular_alerts`
+  (no grants), trigger `queue_regular_alerts`, views `private.live_regular_alerts` / `private.due_regular_alert_emails`,
+  `my_regular_alerts`, `regular_alert_emails_due`, `claim_regular_alert_emails` (service role only),
+  `private.checkins_tick` re-created; `game_recap` + `player_card` (anon OK, public data only)). Tested locally: new
+  scenario 12, all scenarios 1–12 pass. **0031 applied to prod 2026-11-26** (version 20261126104712) with Zoran's OK
+  and checked: grants match the file (anon only on `game_recap` / `player_card`; `claim_regular_alert_emails` and the
+  helpers service-only), RLS on `regulars` / `regular_alerts` / `user_settings`, both triggers exist, `checkins_tick`
+  checks `regular_alert_emails_due`, `match_feed` has the 3 label columns, `no-show-checkins` still every 10 min.
+  Security advisor: only the intended new items (anon `game_recap` / `player_card`, the signed-in RPCs,
+  `regular_alerts` RLS with no policy).
+- Checked: `tsc`, `next build`, both card images rendered locally against a mock of the two RPCs. Game page, profile
+  and feed changes not checked against real data yet (check after deploy).
+
+**Zoran, for S6 part 1:**
+1. ~~OK applying migration 0031 to prod~~ Done 2026-11-26. Merge the S6 PR (#23) (deploys on merge).
+2. After deploy: post a test game with labels, check the invite preview and WhatsApp text show them.
+
+## Update 2026-11-28: S6 part 2 built (The Drop + Sessions), branch `claude/s6-part2-drop-sessions`
+Decisions (Zoran, 2026-11-28): countdown + alert for the Drop; Captains earned automatically; Sessions earned first,
+then open; video audio = real SFX + Zoran's own voice (see content notes, not code).
+- [x] **The Drop:** one weekly time for the whole city, **Wednesdays 19:00** (Cape Town). Change it in Supabase SQL:
+  `update app_config set drop_dow = 3, drop_time = '19:00';` (0 = Sunday). When posting, "Hold it for the weekly Drop"
+  holds each game until the Drop before it (at least 2h before kickoff; if that Drop has passed it opens straight
+  away). While held, the game page and `/m/` link show a live countdown and nobody can join (`NOT_DROPPED`, enforced
+  in `join_match`). People can "Add the Drop to my calendar" (`/api/drop/<slug>/ics`, no account) or, signed in with an
+  email, "Email me when it drops". The organiser can "Open it now". The WhatsApp list says "Opens at the Drop, …".
+  Feed cards show "Drops Wed 3 Dec, 19:00". At drop time the 10-min cron announces it and emails, one per person
+  per Drop: people who asked on that game, plus people with **Drop alerts** on (profile, default off) whose home area
+  matches the game's. **The waitlist is not emailed** (it never opted in to Drop alerts; waitlist emails are S7).
+- [x] **Area Captains (earned, no manual step):** run a weekly game: 3 completed games in one weekly series, each with
+  4+ players ticked, the last in the past 60 days → Captain of that area. Profile shows "Area Captain · Southern
+  Suburbs" + "Run a Session".
+- [x] **Sessions** (`/sessions/new`, Captains only): one a month per Captain, posted 3–60 days ahead. The venue is
+  stored privately (`session_details`, RLS): the Captain always sees it; the people on the list see it from **24h
+  before kickoff**. Everywhere public (feed, link preview, share text, recap card) it's "Secret location · <area>".
+  Until **48h before kickoff** only players who've earned it can claim a spot (3 games played, or brought a new
+  player via their invite link who has played; `NOT_EARNED`); then any spots left are open to everyone. The 24h/3h
+  "Still coming?" email for a Session adds "The location is now on the game page."
+- Area mapping now lives in SQL too (`public.area_for`, same keywords as `src/lib/areas.ts`: keep both in sync).
+- Privacy page: Drop emails + Session venues added.
+- **Migration 0032_drop_sessions** (`app_config.drop_dow/drop_time`, `drop_slot_before`, `drop_schedule`; `matches.drop_at
+  / drop_announced_at / kind` + `match_feed` re-created; invoker guard trigger `matches_drop_session_guard` (clients
+  can't post Sessions, mark drops announced, or add/move a drop; only release early); `captain_areas`,
+  `my_captain_areas`, `session_eligibility`, `my_session_eligibility`; `session_details` + RLS; `create_session`;
+  `join_match` re-created with the Drop + Session checks; `user_settings.drop_alerts`, `drop_reminders` (own rows),
+  `drop_alerts_queue` (no grants), `run_drops`, `drop_alert_emails_due`, `claim_drop_alert_emails` (service only);
+  `claim_checkin_emails` re-created with `is_session`; `private.checkins_tick` re-created (runs `run_drops`)). Tested
+  locally: new scenario 13, all scenarios 1–13 pass. **0032 applied to prod 2026-11-29** (version 20261129132821)
+  with Zoran's OK; the SQL is the repo file with shortened comments. Checked: `match_feed` has `drop_at` + `kind`, Drop
+  = Wed 19:00 (next 2026-12-02 19:00), the guard trigger exists and is SECURITY INVOKER, RLS on `session_details` /
+  `drop_reminders` / `drop_alerts_queue`, `create_session` signed-in only (not anon), `run_drops` /
+  `claim_drop_alert_emails` / `claim_checkin_emails` not callable by users (service role can claim), `checkins_tick`
+  runs `run_drops`, cron `no-show-checkins` still every 10 min. Security advisor: only the intended new items
+  (`drop_alerts_queue` RLS with no policy, `drop_schedule` callable signed out, the signed-in RPCs). The old app code
+  still works with it until the PR is merged.
+- Checked: `tsc`, `next build`, the `/m/` page of a held Session rendered locally against a mock DB (Session card,
+  countdown, calendar file, no "I'm in" while held). Not checked against real data.
+- Note: Resend's free tier is 100 emails/day. A busy Drop could hit that; each cron run sends ≤100 across all kinds
+  and the rest wait for the next run.
+
+**Zoran, for S6 part 2:**
+1. ~~OK applying migration 0032 to prod~~ Done 2026-11-29. Merge the S6 part 2 PR (#24) (deploys on merge).
+
+## Next session → S7 (launch kit) in PRODUCT-BRIEF.md
+"Claim your profile" email (magic link, pre-filled from the waitlist) in batches through Resend, with an unsubscribe
+link; WhatsApp community link; area unlock announcements. Outreach to organisers (GROWTH-STRATEGY.md §12) runs
+alongside. Content: C5 cinematic edit with Zoran's 6 clips (see `content/cinematic/c5-alone-to-crew/`).
 
 ## Working style
 - The user starts a fresh session every couple of prompts. Keep this file current; don't re-derive context.
 - Plan before acting; ask clarifying questions when a decision is genuinely the user's.
 - The ECC plugin is installed. Its GateGuard hook asks for "facts" before the first Bash/Write of a session — just answer and retry.
+
+## Update 2026-12-15: offline fail-safes (Zoran offline from 2027-01-01), branch `fix/offline-failsafes`
+- **Sign-in methods are detected live** (`src/lib/authSettings.ts`, reads Supabase `/auth/v1/settings`, 5 min cache).
+  Google buttons only show when Google is on in Supabase. No redeploy is needed when a provider is switched on.
+- **Guest join fallback**: if anonymous sign-ins are off, or a guest join fails on the day, "I'm in" offers an email
+  link instead (`intent=join` in `sendMagicLink`; new accounts are allowed on that path under PRELAUNCH). A member who
+  joins that way fills in name + WhatsApp once (`guestJoin` now saves details for any signed-in user).
+- **Keepalive**: `.github/workflows/keepalive.yml` calls `GET /api/health` daily (06:17 SAST). That hits Supabase, so the
+  free project doesn't pause after 7 quiet days. A failed run emails the repo owner.
+- Still Zoran's (dashboard, ~10 min): Supabase Auth → enable **Anonymous sign-ins**; Google OAuth client + enable
+  Google; Resend domain + Supabase SMTP (the default SMTP sends only a few emails an hour, which also limits the email
+  fallback). Check: `curl https://5sfindr.com/api/health` should show `"guestJoin":true,"google":true`.

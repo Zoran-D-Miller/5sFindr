@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { MatchFeedItem } from "@/lib/types";
+import { labelList } from "@/lib/labels";
+import { dropWhen, isHeld } from "@/lib/drop";
 
 function kickoffLabel(iso: string): { day: string; time: string } {
   const d = new Date(iso);
@@ -51,6 +53,19 @@ export function MatchCard({ match, manage = false }: { match: MatchFeedItem; man
               R{match.price_per_player_zar}pp
             </span>
           )}
+          {match.kind === "session" && (
+            <span className="rounded-full bg-pitch px-2 py-0.5 font-bold text-ink-900">Session</span>
+          )}
+          {isHeld(match.drop_at) && (
+            <span className="rounded-full border border-pitch px-2 py-0.5 font-bold text-pitch">
+              Drops {dropWhen(match.drop_at!)}
+            </span>
+          )}
+          {labelList(match).map((l) => (
+            <span key={l} className="rounded-full border border-pitch/40 px-2 py-0.5 font-semibold text-pitch">
+              {l}
+            </span>
+          ))}
         </div>
       </div>
 

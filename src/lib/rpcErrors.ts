@@ -37,6 +37,20 @@ const MESSAGES: Record<string, string> = {
   NOT_ATTENDEE: "Only players who showed up can vote.",
   BAD_VOTEE: "You can only vote for someone who attended.",
   ALREADY_VOTED: "You’ve already voted in this match.",
+  // S6 social
+  NOT_PLAYED_WITH: "You can add someone as a regular once you’ve played a game together.",
+  SELF: "That’s you.",
+  TOO_MANY: "You’ve got 200 regulars already. Remove some first.",
+  NOT_NEW: "This tag is for your first game. You’ve played on 5sFindr before.",
+  // S6 part 2: The Drop + Sessions
+  NOT_DROPPED: "This game opens at the Drop. Come back then.",
+  NOT_EARNED: "Session spots go first to players who’ve earned them. Any left open to everyone 48 hours before kickoff.",
+  NOT_CAPTAIN: "Sessions are run by Area Captains: run a weekly game (3 played games with 4+ players) in that area.",
+  BAD_AREA: "Pick one of the three areas.",
+  TOO_SOON: "Post a Session at least 3 days ahead, so players can claim spots.",
+  TOO_FAR_AHEAD: "Post a Session at most 60 days ahead.",
+  ONE_A_MONTH: "You’ve already got a Session that month. One a month.",
+  BAD_VENUE: "Add the venue (up to 80 characters).",
 };
 
 export function friendlyRpcError(message: string | undefined): string {

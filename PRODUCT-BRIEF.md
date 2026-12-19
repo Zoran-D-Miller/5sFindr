@@ -39,7 +39,7 @@ friends through football, and anyone who wants a quick game when their schedule 
 - Socials: TikTok `@5sfindr.com`, IG `@5sfindr.official`. About 0 followers, nothing to report yet.
 - Zoran: works **online only** (can't travel for now), **R0 marketing budget**, about 5–7 hours a day,
   and is a member of 2–3 social 5-a-side WhatsApp groups.
-- Code (2026-11-23): S1 essentials + S2 built (see `LAUNCH-HANDOFF.md`). Joining and posting are free,
+- Code (2026-11-25): S1–S5 built (0030 in prod 2026-11-25). S6 boxes 1–3 built (0031 applied to prod 2026-11-26). S6 box 4 (The Drop + Sessions) built (0032 applied to prod 2026-11-29). Earlier: S1 essentials + S2 built (see `LAUNCH-HANDOFF.md`). Joining and posting are free,
   guests join with name + WhatsApp, extras sit behind flags. Migration 0027 is in prod (2026-11-23).
 
 ## Locked decisions
@@ -98,7 +98,7 @@ leaderboard, Man-of-the-Match, shirt colours, Player⇄Organizer switcher, GPS +
 metadata, pinch-zoom, 5sfindr.com on Vercel, Umami visits, seed bots removed.
 
 **S1 — Leftover clean-up**
-- [x] Commit `PRODUCT-BRIEF.md`, `LAUNCH-HANDOFF.md`, `GROWTH-STRATEGY.md`. (Still open: what happens to `Waitlist/` (old page) and `z-seed profiles images/`, both untracked in the main checkout)
+- [x] Commit `PRODUCT-BRIEF.md`, `LAUNCH-HANDOFF.md`, `GROWTH-STRATEGY.md`. (2026-12-06: old page, seed photos and brag renders moved to git-ignored `_archive/`)
 - [x] Reconcile PRs #1–3 (migrations 0019–0021 are in prod but not in `main`)
 - [ ] **Deferred (2026-11-23):** separate **demo** Supabase project holding the seed data, for filming videos. Not on the critical path; mocked screens cover content until then
 - [x] Umami funnel events: waitlist submit, browse, "I'm in", post game, share
@@ -113,28 +113,28 @@ metadata, pinch-zoom, 5sfindr.com on Vercel, Umami visits, seed bots removed.
 - [x] Update `supabase/tests/economy_test.sql` for the new rules
 
 **S3 — Organiser soft launch**
-- [ ] Gate: organisers can sign up (an "I run a game" path). **Anyone with a game's `/m/<slug>` link
+- [x] Gate: organisers can sign up (an "I run a game" path). **Anyone with a game's `/m/<slug>` link
       can join that game.** The area feed stays closed until the area unlocks
-- [ ] Post a game in under 30 seconds: saved venues, last game's settings filled in, **repeat weekly**
-- [ ] One-tap WhatsApp share message laid out like a group list ("Thu 19:00 · venue · R60 each · 1. … 3 spots left → link")
-- [ ] Paid courts: payment details + reference on the game page, "I've paid", and the organiser's "who's paid" checklist
-- [ ] `/m/<slug>` preview shows spots left + players' faces
-- [ ] Admin view: counts by area and role, plus unlock progress
+- [x] Post a game in under 30 seconds: saved venues, last game's settings filled in, **repeat weekly**
+- [x] One-tap WhatsApp share message laid out like a group list ("Thu 19:00 · venue · R60 each · 1. … 3 spots left → link")
+- [x] Paid courts: payment details + reference on the game page, "I've paid", and the organiser's "who's paid" checklist
+- [x] `/m/<slug>` preview shows spots left + players' faces
+- [x] Admin view: counts by area and role, plus unlock progress
 
 **S4 — No-show tools**
-- [ ] Email through Resend (free tier, from `hello@5sfindr.com`; DNS records in Vercel)
-- [ ] "Still coming?" at 24h/3h, unconfirmed spots auto-released, show-up rate on profile
+- [x] Email through Resend (free tier, from `hello@5sfindr.com`; DNS records in Vercel)
+- [x] "Still coming?" at 24h/3h, unconfirmed spots auto-released, show-up rate on profile
 
 **S5 — Unlock mechanics + landing redesign**
-- [ ] Area progress board ("Sea Point 38/50"), Founding Member numbers, referrals that move your area closer to unlocking
-- [ ] Landing page in the "Open door, inner circle" style: product first, tap-through "claim a spot"
+- [x] Area progress board ("Sea Point 38/50"), Founding Member numbers, referrals that move your area closer to unlocking
+- [x] Landing page in the "Open door, inner circle" style: product first, tap-through "claim a spot"
       demo (6–7 steps, best part first), one main button, plain line under every teaser
 
 **S6 — Social stickiness**
-- [ ] "Played with" after each game, alerts when your regulars join a game, a "first game in Cape Town" newcomer tag
-- [ ] Game labels: skill (beginner / casual / competitive), women's, mixed, 30+
-- [ ] Shareable images: game recap card for organisers, player card for IG stories
-- [ ] The Drop (new games released at a set time each week) and Sessions (secret-location game, run by Area Captains)
+- [x] "Played with" after each game, alerts when your regulars join a game, a "first game in Cape Town" newcomer tag
+- [x] Game labels: skill (beginner / casual / competitive), women's, mixed, 30+
+- [x] Shareable images: game recap card for organisers, player card for IG stories
+- [x] The Drop (new games released at a set time each week) and Sessions (secret-location game, run by Area Captains)
 
 **S7 — Launch kit**
 - [ ] "Claim your profile" email (magic link, pre-filled from the waitlist) sent in batches through Resend

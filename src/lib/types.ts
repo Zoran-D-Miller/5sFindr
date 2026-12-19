@@ -1,4 +1,5 @@
 // Domain types — mirror the Supabase column shapes (snake_case) from 0001_init.sql.
+import type { GameLabels, GroupTag, SkillTag } from "@/lib/labels";
 
 export type Position = "GK" | "DEF" | "MID" | "FWD" | "ANY";
 export type SubscriptionState = "trialing" | "active" | "past_due" | "cancelled" | "free";
@@ -50,6 +51,8 @@ export interface DrawerProfile {
   neighborhood: string | null;
   preferred_positions: Position[];
   reliability_score: number;
+  games_played: number;
+  games_missed: number;
   motm_count: number;
   founding_number: number | null;
   created_at: string;
@@ -128,6 +131,13 @@ export interface MatchFeedItem {
   latitude: number | null;
   longitude: number | null;
   spots_taken: number;
+  // S6 game labels (0031)
+  skill_tag: SkillTag | null;
+  group_tag: GroupTag | null;
+  over_30: boolean;
+  // S6 part 2 (0032)
+  drop_at: string | null;
+  kind: "game" | "session";
 }
 
 /** A seeded venue option for the create-match dropdown. */
@@ -154,6 +164,27 @@ export interface CreateMatchInput {
   minSkillLevel?: number;
   requiredPositions?: Position[];
   minReliabilityScore?: number;
+  /** 1 = just this game; N = this game + the same slot for the next N-1 weeks. */
+  repeatWeeks?: number;
+  /** Paid courts: SnapScan link / EFT details, shown only to people on the list. */
+  paymentDetails?: string;
+  /** S6 labels: skill, women's / mixed, 30+. */
+  labels?: Partial<GameLabels>;
+  /** S6 The Drop: hold each game until the weekly Drop before it. */
+  drop?: boolean;
+}
+
+/** The organiser's last game, used to pre-fill the post form. */
+export interface LastGameDefaults {
+  locationId: string;
+  kickoffAtIso: string;
+  durationMin: number;
+  maxPlayers: number;
+  pricePerPlayerZar: number;
+  joinMode: JoinMode;
+  title: string | null;
+  paymentDetails: string | null;
+  labels: GameLabels;
 }
 
 /** The editable slice of a profile (what the Profile Editor writes back). */

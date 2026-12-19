@@ -46,3 +46,5 @@ cinematic/**/clips/*
 
 # Raw source footage (cut clips live in footage/ and week folders)
 Aerial footage *.mp4
+# per-week posting bundles (big PNG/MP4 copies for manual upload)
+**/TO-POST/
