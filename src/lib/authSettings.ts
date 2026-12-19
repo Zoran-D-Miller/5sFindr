@@ -13,7 +13,7 @@ export async function getAuthSettings(): Promise<AuthSettings> {
     const res = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key }, next: { revalidate: 300 } });
     if (!res.ok) return fallback;
     const s = (await res.json()) as { external?: Record<string, boolean>; anonymous_users?: boolean };
-    return { google: !!s.external?.google, anonymous: s.anonymous_users !== false };
+    return { google: !!s.external?.google, anonymous: (s.external?.anonymous_users ?? s.anonymous_users) !== false };
   } catch {
     return fallback;
   }

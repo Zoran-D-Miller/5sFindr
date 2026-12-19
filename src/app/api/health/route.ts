@@ -13,7 +13,7 @@ export async function GET() {
   if (url && key) {
     try {
       // The PostgREST root answers with the API schema: a cheap request that still reaches the database.
-      const res = await fetch(`${url}/rest/v1/`, { headers: { apikey: key }, cache: "no-store" });
+      const res = await fetch(`${url}/rest/v1/matches?select=id&limit=1`, { headers: { apikey: key }, cache: "no-store" });
       db = res.ok;
     } catch {
       db = false;
