@@ -1,0 +1,136 @@
+{
+  "type": "short",
+  "id": "27w01-01-one-thumbs-up",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*THIRTY EIGHT MEMBERS...*",
+    "vo": "vo/01-hook.wav",
+    "voText": "The Regulars. Thirty Eight Members.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Thirty eight people in the group. One thumbs up.",
+      "vo": "vo/01-b1.wav",
+      "voText": "Thirty eight people in the group. One thumbs up.",
+      "speaker": "Rashaad",
+      "minSec": 3,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "out"
+      },
+      "caption": "The thumbs up was me.",
+      "vo": "vo/01-b2.wav",
+      "voText": "The thumbs up was me.",
+      "speaker": "Kyle",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Mm. So you're in?",
+      "vo": "vo/01-b3.wav",
+      "voText": "Mm. So you're in?",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "out"
+      },
+      "caption": "No. I was just liking it.",
+      "vo": "vo/01-b4.wav",
+      "voText": "No. I was just liking it.",
+      "speaker": "Kyle",
+      "minSec": 2,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "phone",
+        "label": "ONE LINK",
+        "screen": "invite",
+        "organiser": "Rashaad",
+        "venue": "Green Point Urban Park",
+        "area": "Green Point",
+        "kickoff": "Thursday 18:30",
+        "court": false,
+        "claimAt": 0.6
+      },
+      "caption": "Link. Tap I'm in. That's it.",
+      "vo": "vo/01-b5.wav",
+      "voText": "Link. Tap I'm in. That's it.",
+      "speaker": "Rashaad",
+      "minSec": 2,
+      "sfx": [
+        {
+          "src": "im-alert",
+          "at": 0.3
+        }
+      ]
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/01-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · THU 18:30"
+}

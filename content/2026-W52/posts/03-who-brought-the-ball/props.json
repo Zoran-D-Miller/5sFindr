@@ -1,0 +1,164 @@
+{
+  "type": "short",
+  "id": "26w52-03-who-brought-the-ball",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*WHO BROUGHT THE BALL...*",
+    "vo": "vo/03-hook.wav",
+    "voText": "The Regulars. Who Brought The Ball.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Okay. Who brought the ball?",
+      "vo": "vo/03-b1.wav",
+      "voText": "Okay. Who brought the ball?",
+      "speaker": "Rashaad",
+      "minSec": 1.6666666666666667,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "out"
+      },
+      "caption": "I thought Sizwe.",
+      "vo": "vo/03-b2.wav",
+      "voText": "I thought Sizwe.",
+      "speaker": "Kyle",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/sizwe.jpg",
+        "speaker": "Sizwe",
+        "zoom": "in"
+      },
+      "caption": "I thought Jason.",
+      "vo": "vo/03-b3.wav",
+      "voText": "I thought Jason.",
+      "speaker": "Sizwe",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/jason.jpg",
+        "speaker": "Jason",
+        "zoom": "out"
+      },
+      "caption": "I thought this was a fitness session.",
+      "vo": "vo/03-b4.wav",
+      "voText": "I thought this was a fitness session.",
+      "speaker": "Jason",
+      "minSec": 2.3333333333333335,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Mm.",
+      "vo": "vo/03-b5.wav",
+      "voText": "Mm.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "phone",
+        "label": "ONE LINK",
+        "screen": "invite",
+        "organiser": "Rashaad",
+        "venue": "Rondebosch Common",
+        "area": "Rondebosch",
+        "kickoff": "Monday 18:30",
+        "court": false,
+        "claimAt": 0.6
+      },
+      "caption": "Time. Place. Who's in. One link.",
+      "vo": "vo/03-b6.wav",
+      "voText": "Time. Place. Who's in. One link.",
+      "speaker": "Rashaad",
+      "minSec": 2,
+      "sfx": [
+        {
+          "src": "im-alert",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "in"
+      },
+      "caption": "Does the link bring the ball?",
+      "vo": "vo/03-b7.wav",
+      "voText": "Does the link bring the ball?",
+      "speaker": "Kyle",
+      "minSec": 2,
+      "sfx": []
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/03-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · MON 18:30"
+}

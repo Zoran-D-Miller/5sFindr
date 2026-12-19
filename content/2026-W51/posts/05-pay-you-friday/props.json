@@ -1,0 +1,149 @@
+{
+  "type": "short",
+  "id": "26w51-05-pay-you-friday",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*JASON WILL PAY YOU FRIDAY...*",
+    "vo": "vo/05-hook.wav",
+    "voText": "The Regulars. Jason Will Pay You Friday.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/jason.jpg",
+        "speaker": "Jason",
+        "zoom": "in"
+      },
+      "caption": "I'll pay you Friday.",
+      "vo": "vo/05-b1.wav",
+      "voText": "I'll pay you Friday.",
+      "speaker": "Jason",
+      "minSec": 1.4,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "out"
+      },
+      "caption": "Mm. Which Friday?",
+      "vo": "vo/05-b2.wav",
+      "voText": "Mm. Which Friday?",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/jason.jpg",
+        "speaker": "Jason",
+        "zoom": "in"
+      },
+      "caption": "A Friday.",
+      "vo": "vo/05-b3.wav",
+      "voText": "A Friday.",
+      "speaker": "Jason",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "out"
+      },
+      "caption": "It's been four Fridays.",
+      "vo": "vo/05-b4.wav",
+      "voText": "It's been four Fridays.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "list",
+        "title": "WHO'S PAID · R60",
+        "items": [
+          "Rashaad ✓",
+          "Kyle ✓",
+          "Sizwe ✓",
+          "Jason ✗"
+        ]
+      },
+      "caption": "So now there's a list.",
+      "vo": "vo/05-b5.wav",
+      "voText": "So now there's a list.",
+      "speaker": "Rashaad",
+      "minSec": 1.6666666666666667,
+      "sfx": [
+        {
+          "src": "data-chirp",
+          "at": 0.2
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/jason.jpg",
+        "speaker": "Jason",
+        "zoom": "out"
+      },
+      "caption": "This Friday. This one.",
+      "vo": "vo/05-b6.wav",
+      "voText": "This Friday. This one.",
+      "speaker": "Jason",
+      "minSec": 1.4,
+      "sfx": []
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/05-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · WED 18:30"
+}

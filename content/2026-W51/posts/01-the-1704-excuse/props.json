@@ -1,0 +1,185 @@
+{
+  "type": "short",
+  "id": "26w51-01-the-1704-excuse",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*THE 17:04 EXCUSE...*",
+    "vo": "vo/01-hook.wav",
+    "voText": "The Regulars. The five oh four excuse.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Kick-off half six. Ten confirmed.",
+      "vo": "vo/01-b1.wav",
+      "voText": "Kick-off half six. Ten confirmed.",
+      "speaker": "Rashaad",
+      "minSec": 1.6666666666666667,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "out"
+      },
+      "caption": "Bru. My cousin's dog ate my boots.",
+      "vo": "vo/01-b2.wav",
+      "voText": "Bru. My cousin's dog ate my boots.",
+      "speaker": "Kyle",
+      "minSec": 2.3333333333333335,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Mm. You don't have a cousin.",
+      "vo": "vo/01-b3.wav",
+      "voText": "Mm. You don't have a cousin.",
+      "speaker": "Rashaad",
+      "minSec": 2,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "out"
+      },
+      "caption": "Second cousin.",
+      "vo": "vo/01-b4.wav",
+      "voText": "Second cousin.",
+      "speaker": "Kyle",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "phone",
+        "label": "ONE LINK",
+        "screen": "invite",
+        "organiser": "Rashaad",
+        "venue": "Rondebosch Common",
+        "area": "Rondebosch",
+        "kickoff": "Thursday 18:30",
+        "court": false,
+        "claimAt": 0.6
+      },
+      "caption": "Link's in the group. Spot's open.",
+      "vo": "vo/01-b5.wav",
+      "voText": "Link's in the group. Spot's open.",
+      "speaker": "Rashaad",
+      "minSec": 2,
+      "sfx": [
+        {
+          "src": "im-alert",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "phone",
+        "label": "THURSDAY 5s",
+        "screen": "fill",
+        "title": "Thursday 5s",
+        "kickoff": "Thu · 18:30 · Rondebosch Common",
+        "max": 10,
+        "startTaken": 9,
+        "names": [
+          "Rashaad",
+          "Sizwe",
+          "Jason",
+          "Aisha",
+          "Thabo",
+          "Ana",
+          "Yusuf",
+          "Kai",
+          "Sam",
+          "Pieter"
+        ],
+        "endLabel": "GAME ON"
+      },
+      "caption": "Full.",
+      "vo": "vo/01-b6.wav",
+      "voText": "Full.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": [
+        {
+          "src": "im-alert",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "in"
+      },
+      "caption": "Wait. Who's Pieter?",
+      "vo": "vo/01-b7.wav",
+      "voText": "Wait. Who's Pieter?",
+      "speaker": "Kyle",
+      "minSec": 1.4,
+      "sfx": []
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/01-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · THU 18:30"
+}

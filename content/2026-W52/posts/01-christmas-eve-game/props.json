@@ -1,0 +1,164 @@
+{
+  "type": "short",
+  "id": "26w52-01-christmas-eve-game",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*THE CHRISTMAS EVE GAME...*",
+    "vo": "vo/01-hook.wav",
+    "voText": "The Regulars. The Christmas Eve Game.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Christmas Eve game. Who's in?",
+      "vo": "vo/01-b1.wav",
+      "voText": "Christmas Eve game. Who's in?",
+      "speaker": "Rashaad",
+      "minSec": 1.6666666666666667,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "out"
+      },
+      "caption": "My mom says I'm grounded.",
+      "vo": "vo/01-b2.wav",
+      "voText": "My mom says I'm grounded.",
+      "speaker": "Kyle",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Mm. You're twenty six.",
+      "vo": "vo/01-b3.wav",
+      "voText": "Mm. You're twenty six.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/kyle.jpg",
+        "speaker": "Kyle",
+        "zoom": "out"
+      },
+      "caption": "She's very strict.",
+      "vo": "vo/01-b4.wav",
+      "voText": "She's very strict.",
+      "speaker": "Kyle",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/sizwe.jpg",
+        "speaker": "Sizwe",
+        "zoom": "in"
+      },
+      "caption": "I'm in. Five minutes away.",
+      "vo": "vo/01-b5.wav",
+      "voText": "I'm in. Five minutes away.",
+      "speaker": "Sizwe",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "phone",
+        "label": "ONE LINK",
+        "screen": "invite",
+        "organiser": "Rashaad",
+        "venue": "Green Point Urban Park",
+        "area": "Green Point",
+        "kickoff": "Thursday 17:00",
+        "court": false,
+        "claimAt": 0.6
+      },
+      "caption": "Link's in the group. First ten are in.",
+      "vo": "vo/01-b6.wav",
+      "voText": "Link's in the group. First ten are in.",
+      "speaker": "Rashaad",
+      "minSec": 2.6666666666666665,
+      "sfx": [
+        {
+          "src": "im-alert",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/jason.jpg",
+        "speaker": "Jason",
+        "zoom": "in"
+      },
+      "caption": "I'll pay you after Christmas.",
+      "vo": "vo/01-b7.wav",
+      "voText": "I'll pay you after Christmas.",
+      "speaker": "Jason",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/01-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · THU 10:00"
+}

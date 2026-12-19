@@ -1,0 +1,147 @@
+{
+  "type": "short",
+  "id": "27w01-05-organiser-burnout",
+  "subs": "yellow",
+  "cast": {
+    "Rashaad": "am_onyx",
+    "Kyle": "am_puck",
+    "Sizwe": "am_eric",
+    "Jason": "am_michael"
+  },
+  "hook": {
+    "text": "THE REGULARS\n*THE ORGANISER...*",
+    "vo": "vo/05-hook.wav",
+    "voText": "The Regulars. The Organiser.",
+    "minSec": 1.8,
+    "sfx": [
+      {
+        "src": "crt-on",
+        "vol": 0.8
+      },
+      {
+        "src": "glitch-burst",
+        "at": 1.2,
+        "vol": 0.5
+      }
+    ]
+  },
+  "beats": [
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "I count heads. I chase money. I find subs.",
+      "vo": "vo/05-b1.wav",
+      "voText": "I count heads. I chase money. I find subs.",
+      "speaker": "Rashaad",
+      "minSec": 3,
+      "sfx": [
+        {
+          "src": "static-hit",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/sizwe.jpg",
+        "speaker": "Sizwe",
+        "zoom": "out"
+      },
+      "caption": "When do you actually play?",
+      "vo": "vo/05-b2.wav",
+      "voText": "When do you actually play?",
+      "speaker": "Sizwe",
+      "minSec": 1.6666666666666667,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "Mm. Good question.",
+      "vo": "vo/05-b3.wav",
+      "voText": "Mm. Good question.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    },
+    {
+      "visual": {
+        "kind": "phone",
+        "label": "WHO'S IN",
+        "screen": "fill",
+        "title": "Wednesday 5s",
+        "kickoff": "Wed · 18:30 · Rondebosch Common",
+        "max": 10,
+        "startTaken": 5,
+        "names": [
+          "Rashaad",
+          "Sizwe",
+          "Kyle",
+          "Jason",
+          "Pieter",
+          "Aisha",
+          "Thabo",
+          "Ana",
+          "Kai",
+          "Sam"
+        ],
+        "endLabel": "GAME ON"
+      },
+      "caption": "Now the link does the counting.",
+      "vo": "vo/05-b4.wav",
+      "voText": "Now the link does the counting.",
+      "speaker": "Rashaad",
+      "minSec": 2,
+      "sfx": [
+        {
+          "src": "im-alert",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "visual": {
+        "kind": "still",
+        "src": "cast/rashaad.jpg",
+        "speaker": "Rashaad",
+        "zoom": "in"
+      },
+      "caption": "And I play.",
+      "vo": "vo/05-b5.wav",
+      "voText": "And I play.",
+      "speaker": "Rashaad",
+      "minSec": 1.4,
+      "sfx": []
+    }
+  ],
+  "end": {
+    "cta": "Run a game? 5sfindr.com/organise",
+    "vo": "vo/05-end.wav",
+    "voText": "Fives Finder. Free for organisers. Run your game at Fives Finder dot com slash organise.",
+    "sfx": [
+      {
+        "src": "relay",
+        "vol": 0.6
+      },
+      {
+        "src": "crt-off",
+        "at": -0.45,
+        "vol": 0.8
+      }
+    ]
+  },
+  "aiVoice": true,
+  "voice": "Chatterbox (bm_george timbre)",
+  "gapSec": 0.12,
+  "bed": "bed-machine.wav",
+  "coord": "33.96° S, 18.47° E · WED 18:30"
+}
