@@ -34,6 +34,19 @@ export async function updateSession(request: NextRequest) {
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) return response;
 
+  // Supabase sends the email link to its Site URL (the home page) whenever the
+  // exact callback URL isn't on its redirect allow-list. The one-time ?code=
+  // (or ?error=) would then sit on "/" unused and the user stays signed out.
+  // Forward it to the callback, which signs them in (or shows the error).
+  const sp = request.nextUrl.searchParams;
+  if (!request.nextUrl.pathname.startsWith("/auth/") && (sp.has("code") || sp.has("error_description"))) {
+    const dest = request.nextUrl.clone();
+    const from = request.nextUrl.pathname;
+    dest.pathname = "/auth/callback";
+    if (!sp.has("next")) dest.searchParams.set("next", from === "/" ? "/feed" : from);
+    return NextResponse.redirect(dest);
+  }
+
   const supabase = createServerClient(url, anon, {
     cookies: {
       getAll() {

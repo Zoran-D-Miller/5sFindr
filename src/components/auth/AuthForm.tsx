@@ -28,7 +28,7 @@ export function AuthForm({
   mode: "login" | "signup";
   next?: string;
   defaultRef?: string;
-  /** New accounts allowed (PRELAUNCH off) → offer Continue with Google. */
+  /** New accounts allowed (PRELAUNCH off) and Google enabled in Supabase → offer Continue with Google. */
   allowNew?: boolean;
   notice?: string;
 }) {
