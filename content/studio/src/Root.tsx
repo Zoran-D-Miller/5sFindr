@@ -5,6 +5,9 @@ import { Short, calculateShortMetadata, FPS, type ShortRenderProps } from "./sho
 import { Cinematic, calculateCinematicMetadata, CINE_FPS } from "./cinematic/Cinematic";
 import { sampleCarousel, sampleCinematic, sampleShort } from "./samples";
 import type { CarouselProps, CinematicProps } from "./types";
+import { PolyStill, type PolyProps } from "./polykit/PolyStill";
+
+const polyDefault: PolyProps = { scene: "pitch", caption: "go outside and lose in person" };
 
 export const Root: React.FC = () => (
   <>
@@ -32,5 +35,8 @@ export const Root: React.FC = () => (
       defaultProps={sampleCinematic}
       calculateMetadata={calculateCinematicMetadata}
     />
+    {/* Low-poly (PS1/PS2) scenes, free and unlimited: see content/lowpoly/README.md */}
+    <Still id="PolyStill" component={PolyStill as React.FC<PolyProps>} width={1080} height={1920} defaultProps={polyDefault} />
+    <Composition id="PolyShot" component={PolyStill as React.FC<PolyProps>} width={1080} height={1920} fps={30} durationInFrames={60} defaultProps={polyDefault} />
   </>
 );
