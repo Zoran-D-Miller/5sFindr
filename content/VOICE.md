@@ -1,13 +1,17 @@
 # Voice lines and sound: the machine narrator
 
-**The house sound (since 21 Nov 2026): a deliberately robotic AI narrator that glitches and breaks down mid-sentence,
-over early-2000s machine sound design.** Zoran's call: the free voices still sound robotic, so lean into it. It's
+**The house sound: a deliberately robotic AI narrator that glitches and breaks down mid-sentence (since 21 Nov 2026),
+over minimal Cyber Swiss Futurism sound design (since Dec 2026).** Zoran's call on the voice: the free voices still
+sound robotic, so lean into it. On the sound: fewer, cleaner, more expensive-sounding cues for a premium, exclusive
+feel. Precise ticks, soft air, low sub pulses and one glassy confirmation, with near-silence in between. Restraint
+is the point: one cue where a retro short had three. (Until Dec 2026 it was early-2000s machine sound: CRTs, dial-up,
+IM pops. That set still exists as `"sfxSet": "retro"`.) The voice is
 cryptic, it stops the scroll, and it can't be mistaken for a person. Zoran plans to record some posts in their own
 voice later (see "Optional: your own voice" below); those skip all the robot processing.
 
 **No music, ever:** no melodies, notes, beats or composed scores (Zoran's beliefs). Only sound design: synthesized
-machine noise, field-recording-style textures, and the tones real hardware makes (a modem handshake, CRT whine, mains
-hum). Don't add trending songs on TikTok/IG either; post with the original sound.
+clicks, air and sub pulses, field-recording-style textures. The one tonal cue (`swiss-glass`) uses inharmonic
+partials, like a struck glass plate, not a note. Don't add trending songs on TikTok/IG either; post with the original sound.
 
 Each short's voice lines are generated on this Mac, free, with no account. There are two engines:
 
@@ -38,7 +42,8 @@ The A/B samples (same script, 10 versions) are in `content/voice-samples/ab-2026
 
 ```json
 { "engine": "chatterbox", "voice": "bm_george", "lang": "en-gb", "speed": 1.12, "stretch": 1.12,
-  "polish": true, "gapSec": 0.12, "robot": { "amount": 0.65, "glitch": 0.7 }, "bed": "machine", "sfx": true }
+  "polish": true, "gapSec": 0.12, "robot": { "amount": 0.65, "glitch": 0.7 }, "bed": "air", "sfx": true,
+  "sfxSet": "swiss" }
 ```
 
 - `voice`: the Kokoro voice (Kokoro engine) or the timbre Chatterbox copies. Try `bm_fable` for a livelier British
@@ -61,32 +66,42 @@ The A/B samples (same script, 10 versions) are in `content/voice-samples/ab-2026
     (`stutter`, `pitch`, `wow`, `dropout`, `tapestop`). A line with any marks glitches **only** the marked words, so
     once Zoran likes a take it never changes on re-render. `npm run voice` prints the glitches it applied; copy them
     into marks to lock a take in. Keep the table in post.md the same as `voText`.
-- `bed`: `"machine"` is a room tone under the voice, dipped while it talks: fan rumble, 50 Hz mains hum, CRT whine,
-  and a hard drive, relay or data chirp now and then at random times. No rhythm, no notes. `null` = silence under the voice.
+- `bed`: a room tone under the voice, dipped while it talks. `"air"` (default): clean, dark, near-still air that
+  breathes very slowly, about -24 LUFS, so it reads as a quiet expensive room rather than a sound. No hum, no clicks.
+  `"machine"` (old retro bed): fan rumble, 50 Hz mains hum, CRT whine, random hard-drive and relay clicks. No rhythm,
+  no notes in either. `null` = silence under the voice. Weeks already voiced keep the bed their props.json names.
 - `sfx`: writes the effect library to `<week>/sfx/` (see below). `false` = skip.
+- `sfxSet`: `"swiss"` (default) or `"retro"`. voice.mjs writes that library and stamps `"sfxSet"` into each short's
+  props.json. With `"swiss"`, old retro cue names in props still work: they play their swiss equivalent (table below).
 - A week can override any of these with its own `<week>/voice.json`. One-off: `npm run voice 2026-W48 -- --engine kokoro`.
 
 ### The effect library (`<week>/sfx/*.wav`, made from code, nothing to license)
 
+The swiss set (default):
+
 | Name | What it is | Good for |
 |---|---|---|
-| `crt-on` | Relay thunk, degauss buzz, rising 15.7 kHz whine, crackle (1.3 s) | The cold open, frame 0 |
-| `crt-off` | Pop and collapsing zap (0.5 s) | The very end (`"at": -0.45` on the end card); loops back into `crt-on` |
-| `static-hit` | Crushed static burst (0.3 s) | A hard cut, a pattern break |
-| `glitch-burst` | Chopped digital garbage (0.3 s) | Before a number or reveal |
-| `dialup` | DTMF dialling, answer tone, handshake screech (3.4 s, phone band) | "Connecting" moments, at low `vol` (≈ 0.2) under a line |
-| `im-alert` | An original early-2000s message pop with two rising glides (0.3 s) | A chat message arriving, a spot filling |
-| `hdd-seek` | Hard-drive seek clicks (0.45 s) | "Searching…", empty results |
-| `servo` | Motor whine and click (0.65 s) | Something mechanical moving into place |
-| `relay` | Double relay click (0.1 s) | Small transitions, the end card appearing |
-| `alien-sweep` | Ring-modulated FM sweep with phaser (1.3 s) | The strange / "what is this?" moment |
-| `data-chirp` | Fast crushed data blips (0.5 s) | Data, links, numbers updating |
-| `power-down` | Motor winding down, final click (1 s) | Something dying: the old way, the group chat |
+| `swiss-air` | Soft air rising and opening up (0.7 s) | The cold open, frame 0 |
+| `swiss-out` | Air closing down to nothing (0.8 s) | The very end (`"at": -0.45` on the end card) |
+| `swiss-tick` | One precise high click (30 ms) | Cuts, small transitions, numbers or data updating |
+| `swiss-pulse` | Low sub thump, felt more than heard (0.5 s) | Before a reveal or a number, a pattern break |
+| `swiss-glass` | Struck glass plate, inharmonic, quiet (0.7 s) | A message arriving, a spot filling, the one "yes" moment |
+| `swiss-scan` | High filtered air sweep (0.9 s), very quiet | "Searching…", "connecting", the strange moment |
+| `swiss-lock` | Pulse plus a double tick (0.5 s) | Something locking into place: the game booked, the CTA |
+
+Old retro names map onto these automatically when the week is swiss, so older props and generators keep working:
+`crt-on` → `swiss-air`, `crt-off` / `power-down` → `swiss-out`, `static-hit` / `relay` / `data-chirp` → `swiss-tick`,
+`glitch-burst` → `swiss-pulse`, `im-alert` → `swiss-glass`, `dialup` / `hdd-seek` / `alien-sweep` → `swiss-scan`,
+`servo` → `swiss-lock`. Write the swiss names in new props.
+
+The retro set (`"sfxSet": "retro"`, the house sound until Dec 2026): `crt-on`, `crt-off`, `static-hit`,
+`glitch-burst`, `dialup`, `im-alert`, `hdd-seek`, `servo`, `relay`, `alien-sweep`, `data-chirp`, `power-down`
+(CRT warm-up and collapse, crushed static, modem handshake, an early-2000s message pop, hard-drive and relay clicks).
 
 Cue them per segment in `props.json` with `"sfx"` on the hook, any beat, or the end:
-`"sfx": ["crt-on", { "src": "im-alert", "at": 0.5, "vol": 0.6 }, { "src": "crt-off", "at": -0.45 }]`. `at` is seconds
-from the start of the segment (negative = from its end), and `vol` defaults to 0.7. Keep it to 1–2 cues per segment and
-keep loud ones off the words that matter: the voice must stay clear.
+`"sfx": ["swiss-air", { "src": "swiss-glass", "at": 0.5, "vol": 0.6 }, { "src": "swiss-out", "at": -0.45 }]`. `at` is
+seconds from the start of the segment (negative = from its end), and `vol` defaults to 0.7. Swiss means less: 0–1 cue
+per segment, most beats silent, and keep cues off the words that matter: the voice must stay clear.
 
 To hear Kokoro's other voices: `npm run voice -- --samples` (9 voices → `content/voice-samples/`).
 

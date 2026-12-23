@@ -17,9 +17,11 @@
 // glitches and breaks down on a few words; ~word~ in voText forces a glitch on that word) →
 // lib/audio.mjs (mono 48 kHz, ≈ -13 LUFS, silence trimmed) → content/<week>/vo/<name>.wav at the paths in props.json.
 // Every short it voices gets "aiVoice": true (AI VOICE chip + platform AI labels) and "gapSec" (the pause between
-// lines, read by Short.tsx). It also writes the week's sound-design files: sfx/<name>.wav (CRT, dial-up, IM alert,
-// glitch bursts… that props.json cues per segment with "sfx") and, if voice.json has "bed": "machine", a room-tone
-// bed under the voice. No music anywhere: sound design only.
+// lines, read by Short.tsx). It also writes the week's sound-design files: sfx/<name>.wav (voice.json "sfxSet":
+// "swiss", the minimal Cyber Swiss house set, by default; "retro" = the old early-2000s CRT/dial-up set) that
+// props.json cues per segment with "sfx", and a room-tone bed under the voice (voice.json "bed": "air", the
+// default, or "machine", the old retro one). Every short it voices also gets "sfxSet", so Short.tsx maps old cue
+// names (crt-on, im-alert …) onto the swiss set. No music anywhere: sound design only.
 //
 // Settings: content/voice.json; a week can override any of them with <week>/voice.json.
 // First run: npm run voice:setup (Kokoro), then npm run voice:setup -- --chatterbox (~1 GB more).
@@ -101,7 +103,7 @@ const weekDir = path.resolve(contentDir, target);
 const postsDir = path.join(weekDir, "posts");
 if (!fs.existsSync(postsDir)) throw new Error(`No posts/ in ${weekDir}`);
 
-const defaults = { engine: "kokoro", voice: "bm_george", speed: 1.05, stretch: 1.12, polish: true, gapSec: 0.35, robot: null, bed: null, sfx: true };
+const defaults = { engine: "kokoro", voice: "bm_george", speed: 1.05, stretch: 1.12, polish: true, gapSec: 0.35, robot: null, bed: "air", sfx: true, sfxSet: "swiss" };
 const cfg = { ...defaults, ...readJson(path.join(contentDir, "voice.json"), {}), ...readJson(path.join(weekDir, "voice.json"), {}) };
 if (opt("--voice")) cfg.voice = opt("--voice");
 if (opt("--engine")) cfg.engine = opt("--engine");
@@ -128,17 +130,24 @@ const manifestFile = path.join(voDir, ".voice-manifest.json");
 const manifest = readJson(manifestFile, {});
 
 // Sound design, made from scratch by audio_tools.py (no music): the effects library, and the optional room-tone bed.
-const SFX_VERSION = "1";
-if (cfg.sfx !== false && readJson(path.join(weekDir, "sfx", "version.json"), {}).v !== SFX_VERSION) {
-  py("audio_tools.py", ["sfx"], { dir: path.join(weekDir, "sfx") });
-  fs.writeFileSync(path.join(weekDir, "sfx", "version.json"), JSON.stringify({ v: SFX_VERSION }) + "\n");
+// The set is "swiss" (house sound since Dec 2026) or "retro" (the old early-2000s set); anything else falls back to swiss.
+const SFX_VERSION = "2";
+if (cfg.sfxSet !== "retro" && cfg.sfxSet !== "swiss") {
+  console.log(`! voice.json "sfxSet": "${cfg.sfxSet}" isn't a known set (use "swiss" or "retro"), so swiss`);
+  cfg.sfxSet = "swiss";
 }
+const sfxStamp = readJson(path.join(weekDir, "sfx", "version.json"), {});
+if (cfg.sfx !== false && (sfxStamp.v !== SFX_VERSION || (sfxStamp.set ?? "retro") !== cfg.sfxSet)) {
+  py("audio_tools.py", ["sfx"], { dir: path.join(weekDir, "sfx"), set: cfg.sfxSet });
+  fs.writeFileSync(path.join(weekDir, "sfx", "version.json"), JSON.stringify({ v: SFX_VERSION, set: cfg.sfxSet }) + "\n");
+}
+const BEDS = ["air", "machine"];
 let bedFile = null;
-if (cfg.bed === "machine") {
-  bedFile = "bed-machine.wav";
-  if (!fs.existsSync(path.join(weekDir, bedFile))) py("audio_tools.py", ["bed"], { out: path.join(weekDir, bedFile), sec: 60 });
+if (BEDS.includes(cfg.bed)) {
+  bedFile = `bed-${cfg.bed}.wav`;
+  if (!fs.existsSync(path.join(weekDir, bedFile))) py("audio_tools.py", ["bed"], { out: path.join(weekDir, bedFile), sec: 60, kind: cfg.bed });
 } else if (cfg.bed) {
-  console.log(`! voice.json "bed": "${cfg.bed}" isn't a known bed (use "machine" or null), so no bed`);
+  console.log(`! voice.json "bed": "${cfg.bed}" isn't a known bed (use ${BEDS.map((b) => `"${b}"`).join(", ")} or null), so no bed`);
 }
 const robot = cfg.robot ? { amount: 0.65, glitch: 0.7, ...cfg.robot } : null;
 
@@ -187,6 +196,7 @@ for (const d of fs.readdirSync(postsDir).sort()) {
   props.voice = voiceLabel;
   props.gapSec = cfg.gapSec;
   if (bedFile && props.bed === undefined) props.bed = bedFile;
+  if (cfg.sfx !== false && props.sfxSet === undefined) props.sfxSet = cfg.sfxSet;
   fs.writeFileSync(propsFile, JSON.stringify(props, null, 2) + "\n");
   touched.push(d);
 }

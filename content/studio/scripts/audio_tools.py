@@ -15,11 +15,15 @@ CRT's whine, mains hum).
                                        lines only glitch where the script marks a word with ~tildes~.
                                        Prints one JSON line per job: check score, what was heard, glitches applied.
   check   [{"file", "text"}]           Transcript check only (used when "robot" is off).
-  sfx     {"dir"}                      Writes the retro-tech effect library (sfx/<name>.wav, 48 kHz mono): crt-on,
-                                       crt-off, static-hit, glitch-burst, dialup, im-alert, hdd-seek, servo, relay,
+  sfx     {"dir", "set"}               Writes an effect library (sfx/<name>.wav, 48 kHz mono). Default set "swiss"
+                                       (the house sound since Dec 2026, minimal Cyber Swiss Futurism): swiss-tick,
+                                       swiss-pulse, swiss-air, swiss-out, swiss-glass, swiss-scan, swiss-lock.
+                                       "set": "retro" writes the old early-2000s library instead: crt-on, crt-off,
+                                       static-hit, glitch-burst, dialup, im-alert, hdd-seek, servo, relay,
                                        alien-sweep, data-chirp, power-down.
-  bed     {"out", "sec"}               "machine" room tone for under the voice: fan noise, 50 Hz mains hum, CRT
-                                       whine, a hard drive ticking now and then, rare data chirps. No rhythm.
+  bed     {"out", "sec", "kind"}       Room tone for under the voice. "air" (default): clean, near-still air, no hum,
+                                       no clicks. "machine" (old retro bed): fan noise, 50 Hz mains hum, CRT whine,
+                                       a hard drive ticking now and then, rare data chirps. No rhythm in either.
 
 pedalboard (Spotify, GPL-3.0) and faster-whisper (MIT) are used as tools only; nothing of them ends up in the posts.
 """
@@ -497,7 +501,7 @@ def sfx_power_down(rng):
 # ---------------------------------------------------------------- "swiss" set (Dec 2026): minimal Cyber Swiss Futurism
 # Zoran's new direction: fewer, cleaner, more expensive-sounding cues. Precise ticks, soft air, sub pulses and one
 # glassy confirmation. Still no music: no melodies, no beats, and the one tonal cue (glass) uses inharmonic partials,
-# like a struck plate, not a note. Written with `{"set": "swiss"}`, named swiss-*.
+# like a struck plate, not a note. The default set since Dec 2026 (`{"set": "retro"}` for the old one), named swiss-*.
 
 
 def _sweep_lp(x, f0, f1, r=SR):
@@ -601,15 +605,42 @@ SFX = {
 
 def sfx(job):
     os.makedirs(job["dir"], exist_ok=True)
-    lib = SFX_SWISS if job.get("set") == "swiss" else SFX
+    lib = SFX if job.get("set") == "retro" else SFX_SWISS
     for name, fn in lib.items():
         sf.write(os.path.join(job["dir"], f"{name}.wav"), fn(np.random.default_rng(_seed(name))), SR, subtype="PCM_16")
     print(json.dumps({"dir": job["dir"], "sfx": list(lib)}), flush=True)
 
 
+def _to_lufs(out, target):
+    try:
+        import pyloudnorm as pyln
+
+        return out * 10 ** ((target - pyln.Meter(SR).integrated_loudness(out)) / 20)
+    except ImportError:
+        return out * (0.1 / np.sqrt((out**2).mean()))
+
+
+def bed_air(sec):
+    """Swiss room tone: soft, dark air that breathes very slowly. No hum, no whine, no clicks, nothing you could tap
+    along to. It should read as "an expensive, quiet room", not as a sound."""
+    rng = np.random.default_rng(49)
+    n = int(sec * SR)
+    t = np.arange(n) / SR
+    white = rng.standard_normal(n)
+    air = _filt(white, SR, hp=120, lp=2400, order=1)
+    sheen = _filt(white, SR, hp=6000, lp=12000, order=1) * 0.08
+    drift = 1 + 0.12 * np.sin(2 * np.pi * 0.071 * t) + 0.06 * np.sin(2 * np.pi * 0.023 * t + 1.3)  # slow, never periodic together
+    out = ((air + sheen) * drift).astype(np.float32)
+    out *= np.minimum(1, t / 0.6).astype(np.float32)
+    return _to_lufs(out, -24)
+
+
 def bed(job):
-    """Machine room tone. Irregular on purpose: no beat, no pulse, nothing you could tap along to."""
+    """Room tone under the voice. Irregular on purpose: no beat, no pulse, nothing you could tap along to."""
     sec = float(job.get("sec", 60))
+    if job.get("kind", "air") == "air":
+        sf.write(job["out"], np.clip(bed_air(sec), -0.89, 0.89).astype(np.float32), SR, subtype="PCM_16")
+        return
     rng = np.random.default_rng(48)
     n = int(sec * SR)
     t = np.arange(n) / SR
@@ -629,12 +660,7 @@ def bed(job):
         fx = sfx_hdd_seek(rng) * 0.25 if pick < 0.6 else sfx_relay(rng) * 0.2 if pick < 0.85 else sfx_data_chirp(rng) * 0.12
         _place(out, fx, at)
     out *= np.minimum(1, t / 0.4).astype(np.float32)
-    try:
-        import pyloudnorm as pyln
-
-        out *= 10 ** ((-18 - pyln.Meter(SR).integrated_loudness(out)) / 20)
-    except ImportError:
-        out *= 0.1 / np.sqrt((out**2).mean())
+    out = _to_lufs(out, -18)
     sf.write(job["out"], np.clip(out, -0.89, 0.89).astype(np.float32), SR, subtype="PCM_16")
 
 
