@@ -129,7 +129,7 @@ export const Short: React.FC<ShortRenderProps> = (props) => {
         <SfxCues key={i} cues={b.sfx} seg={beatSeqs[i]} />
       ))}
       <SfxCues cues={props.end?.sfx} seg={endSeq} />
-      {props.aiVoice && props._vo?.some(Boolean) && <AiVoiceChip />}
+      {props.aiChip && props._vo?.some(Boolean) && <AiVoiceChip />}
     </AbsoluteFill>
   );
 };

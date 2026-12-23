@@ -28,8 +28,8 @@ export type LowPolyProps = {
   segments: { from: number; to: number }[]; // seconds of the source, played in order
   clipVol?: number;
   hook: { lines: string[]; kicker: string; sec: number }; // *word* = pitch green
-  chip: string; // AI disclosure on screen
-  end: { kicker: string; headline: string[]; cta: string; site: string; plain: string; disclosure: string; vo?: string; voAt?: number; sec: number };
+  chip?: string; // optional on-screen label (dropped by default since 24 Dec 2026)
+  end: { kicker: string; headline: string[]; cta: string; site: string; plain: string; disclosure?: string; vo?: string; voAt?: number; sec: number };
   sfx?: { src: string; at: number; vol?: number }[]; // at = seconds of the output; negative = from the very end
 };
 
@@ -126,7 +126,7 @@ const Hook: React.FC<{ p: LowPolyProps }> = ({ p }) => {
   );
 };
 
-// Small brand mark (top left) + AI disclosure chip (top right) over the clip, after the cover frames.
+// Small brand mark (top left) + optional label chip (top right) over the clip, after the cover frames.
 const Furniture: React.FC<{ p: LowPolyProps }> = ({ p }) => {
   const frame = useCurrentFrame();
   const u = useU();
@@ -145,7 +145,7 @@ const Furniture: React.FC<{ p: LowPolyProps }> = ({ p }) => {
       <div style={{ position: "absolute", ...at("l", 14), opacity: 0.9, filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.55))" }}>
         <Wordmark size={40 * u} />
       </div>
-      <div
+      {p.chip ? (<div
         style={{
           position: "absolute",
           ...at("r", 18),
@@ -161,7 +161,7 @@ const Furniture: React.FC<{ p: LowPolyProps }> = ({ p }) => {
         }}
       >
         {p.chip}
-      </div>
+      </div>) : null}
     </AbsoluteFill>
   );
 };
@@ -226,7 +226,7 @@ const EndCard: React.FC<{ p: LowPolyProps }> = ({ p }) => {
           </div>
           <div style={{ textAlign: "right", fontFamily: F.mono, fontSize: 22 * u, lineHeight: 1.5, color: C.dim, letterSpacing: "0.06em" }}>
             <div>{e.plain}</div>
-            <div style={{ color: C.faint }}>{e.disclosure}</div>
+            {e.disclosure ? <div style={{ color: C.faint }}>{e.disclosure}</div> : null}
           </div>
         </div>
       </div>

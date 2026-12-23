@@ -1,35 +1,24 @@
 # REVIEW · low-poly ad trial (23 Dec 2026)
 
-Watch these three, then reply "approve low-poly-trial" or tell me what to change. Nothing is queued or posted.
+**Approved by Zoran, 24 Dec 2026.** The reel is queued as W52 post 06: Fri 25 Dec 18:30 SAST, TikTok draft (Zoran taps Post) + IG/FB Reels.
 
-| Watch | What to check |
-|---|---|
-| `reel-9x16.mp4` (34 s) | Hook card on frame 0 (it's the cover), brand mark + AI chip top corners, end card, end line |
-| `ad15-9x16.mp4` (15 s) | The jump cut at 8.4 s (masked with a tick), the shorter end line |
-| `ad15-4x5.mp4` (15 s) | The crop (top numbers kept), mark + chip rotated on the side edges |
-| `stills/` | Covers + end cards |
+## Decisions (24 Dec)
 
-## Decisions only you can make
-
-1. **End-line voice match.** The script notes said luvvoice "Guy (Male)", but luvvoice was already set to
-   **English (South Africa) · Luke (Male)**, so I used Luke. Listen to the end line against the clip's voice. If it
-   doesn't match, tell me the voice name and I'll remake it (two minutes).
-2. **"World Cup" in paid ads.** The voice says "2006 World Cup" (a FIFA trademark). Factual use in organic posts is
-   normal. For paid Meta ads, the ad text avoids it, but the audio can't. Fine as is, or should I cut that phrase from
-   the ad cuts?
-3. **Faces / Canva licence.** You said the visuals were "Canva, I think". Canva lets you use its AI output in
-   commercial work, ads included. Please confirm it was Canva's AI (Magic Media / Dream Lab) and that every face
-   (moustache hero, #9, #7, doctor) is AI-made, not a photo of a real person.
-4. **CTA.** Organiser: "Start the game yourself · Post your game free · 5sfindr.com/organise". The feed had 0 upcoming
-   games today, so a player CTA ("Find a game") would overpromise. Switch to a player CTA once there are real games.
-5. **Queue.** Not added. The open weeks' `queue.json` belong to the holiday batch (another session), and editing them
-   here would clash. Once you approve, I'll add it to the first free slot of the next week I plan (suggested:
-   Sat 9 Jan, TikTok + IG Reel 18:30).
+1. **End-line voice:** Luke (luvvoice en-ZA) matches. It was 15–20% quieter: now compressed and lifted about +4.5 dB.
+2. **"World Cup":** kept. It's a factual reference to a 2006 event (nominative use), in organic posts and the ad cuts.
+   The Meta ad text still avoids the phrase, to stay clear of trademark review on paid placements.
+3. **Faces:** all AI-generated with Canva AI. Commercial use is allowed. Canva's limit runs out fast, so future
+   episodes need a free, unlimited image tool (proposed as a separate task).
+4. **AI labels:** dropped from the screen and the captions (this trial and all future content). The platform flags stay:
+   IG "AI info" (set by the publisher) and TikTok's "AI-generated content" toggle, because both platforms' rules
+   require them for a realistic AI voice. Facebook has no API flag, so FB carries no label (accepted risk).
+5. **CTA:** organiser "Post your game free · 5sfindr.com/organise". The feed has 0 upcoming games, so no player CTA yet.
+   PLAYBOOK.md's waitlist funnel is replaced by the launch funnel (organiser CTA by default, player CTA once games exist).
 
 ## What changed vs the source clip
 
 - Picture and sound untouched (your call: you like the look and the South African voice).
-- Added: hook card (0–1.2 s), 5sFindr mark + "AI voice · AI visuals" chip, a Cyber-Swiss end card (grid, hairlines,
+- Added: hook card (0–1.2 s), 5sFindr mark, a Cyber-Swiss end card (grid, hairlines,
   pitch-green CTA block), the end line in the same luvvoice voice, and the new Swiss sfx.
 - No extra subtitles: the clip's own captions already cover every word.
 
@@ -42,7 +31,6 @@ VOICE.md) is a separate change: I've proposed it as its own task.
 
 ## Flags
 
-- `content/PLAYBOOK.md` still says the CTA is the waitlist ("Get on the list"). The app is open now. I didn't touch it.
 - Canva's limit: for future low-poly episodes we need a free, unlimited tool. Blender (free, GPL, local) with scripted
   scenes is the obvious one.
 - Source clip + its two notes are in `source/` (gitignored, not committed: the style guide names another creator).

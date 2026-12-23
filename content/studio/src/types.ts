@@ -69,7 +69,8 @@ export type ShortProps = {
   end?: { line?: string; cta?: string; vo?: string; voText?: string; sfx?: Sfx[] };
   bed?: string; // optional room-tone file in the week folder, dipped under the voice (voice.json "bed": "machine")
   gapSec?: number; // pause after each voice line before the next beat (default 0.35; voice.mjs sets the week's value)
-  aiVoice?: boolean; // voice lines are AI: shows the "AI voice" chip; queue.mjs sets the AI label
+  aiVoice?: boolean; // voice lines are AI: queue.mjs sets the platform AI flag (IG "AI info", TikTok reminder)
+  aiChip?: boolean; // show the on-screen "AI voice" chip (off by default since 24 Dec 2026: Zoran dropped visible labels)
   voice?: string; // which voice made them, e.g. "Chatterbox (bm_george timbre)" (set by scripts/voice.mjs)
   cast?: Record<string, string>; // skits: character name → Kokoro voice id, e.g. { "Rashaad": "bm_daniel" }
   subs?: "yellow"; // skit-style subtitles

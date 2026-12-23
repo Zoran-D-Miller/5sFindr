@@ -1,11 +1,11 @@
 # Ad trial · Watching Is The Dangerous Part (low-poly)
 
-- **Day:** one-off test, not in a week queue yet (see REVIEW.md, "Queue")
+- **Day:** Fri 25 Dec 18:30 SAST, queued as `content/2026-W52/posts/06-lowpoly-watching-is-dangerous`
 - **Pillar:** Cape Town 5s culture → organiser CTA
 - **Format:** Low-poly fact short (hook fact → simple cause → bigger consequence → joke ending), wrapped in the 5sFindr look
 - **Where and when (SAST):** TikTok 18:30 · IG Reel 18:30 · FB Reel (organic). Ads: Meta Reels/Stories (9:16 15 s), Meta Feed (4:5 15 s)
-- **Footage:** Zoran's low-poly short, `Playing_vs_Watching_Football_Short.mp4` (made in another Claude session, Canva AI visuals). Picture and sound untouched; 5sFindr adds the hook card, brand mark, AI chip, end card, end line and Swiss sfx.
-- **Status:** draft, waiting for Zoran's review
+- **Footage:** Zoran's low-poly short, `Playing_vs_Watching_Football_Short.mp4` (made in another Claude session, Canva AI visuals). Picture and sound untouched; 5sFindr adds the hook card, brand mark, end card, end line and Swiss sfx.
+- **Status:** approved by Zoran, 24 Dec 2026
 
 **Hook formula:** Pattern break ("Watching is the dangerous part."), with a coordinates kicker (Munich · 48.14° N, 11.58° E · 2006).
 
@@ -13,7 +13,7 @@
 
 | File | Size | Length | Use |
 |---|---|---|---|
-| `reel-9x16.mp4` | 1080×1920 | 34.0 s | TikTok, IG Reels, FB Reels (organic) |
+| `reel-9x16.mp4` | 1080×1920 | 34.0 s | TikTok, IG Reels, FB Reels (organic, W52 06) |
 | `ad15-9x16.mp4` | 1080×1920 | 15.0 s | Reels / Stories ads |
 | `ad15-4x5.mp4` | 1080×1350 | 15.0 s | Feed ads (IG + FB) |
 | `stills/*-cover.png` | | frame 0 | Covers (the hook) |
@@ -38,8 +38,6 @@ Who in your group only ever watches? 👇
 
 5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise
 
-Made with AI visuals and an AI voice. The characters aren't real people.
-
 Hashtags: #capetown #5aside #capetownfootball #fivesfootball #5sfindr
 
 ## Caption: Instagram + Facebook
@@ -52,8 +50,6 @@ Who in your group only ever watches? 👇
 
 5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)
 
-Made with AI visuals and an AI voice. The characters aren't real people.
-
 Hashtags (IG, end of caption): #capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #footballfacts #5sfindr
 
 ## Ad copy (Meta, for when there's budget)
@@ -62,7 +58,7 @@ Hashtags (IG, end of caption): #capetown #capetownfootball #5aside #fivesfootbal
 - **Headline:** Post your game free
 - **Description:** 5sfindr.com/organise
 - **Button:** Learn more → `https://5sfindr.com/organise?utm_source=meta&utm_medium=paid&utm_campaign=lowpoly-trial`
-- **AI:** turn on "AI info" (AI voice + AI visuals).
+- **AI:** no visible label (Zoran's call). Meta's "AI info" toggle stays on for the realistic AI voice.
 - Ad text avoids "World Cup" (FIFA trademark). The voice still says it (see REVIEW.md).
 
 ## Alt text
@@ -80,6 +76,6 @@ Vertical video in a low-poly 3D game style. Opening card: "Watching is the dange
 
 - CTA is the organiser one ("Post your game free"). On 23 Dec 2026 the feed had **0 upcoming games**, so "Find a game" would promise something that isn't there yet. Switch to a player CTA once there are real games.
 - Product claims: one link, players tap “I'm in”, no app needed. True since 21 Dec 2026 (full app open).
-- AI disclosed: on-screen chip (AI voice · AI visuals), end card line, caption line, Meta "AI info", TikTok "AI-generated content".
+- AI: no on-screen chip or caption line (Zoran, 24 Dec 2026). Platform flags only: IG "AI info" (publisher) and TikTok "AI-generated content" toggle.
 - No music. Sound: the clip's own sound plus the new Swiss set (`swiss-lock`, `swiss-tick`, `swiss-glass`, `swiss-out`).
 - No competitor named. No fake numbers: all stats are sourced, nothing about our own users.

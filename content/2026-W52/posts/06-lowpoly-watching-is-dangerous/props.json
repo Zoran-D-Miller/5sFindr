@@ -1,0 +1,8 @@
+{
+  "type": "lowpoly",
+  "id": "26w52-06-lowpoly-watching",
+  "aiVoice": true,
+  "voice": "luvvoice en-ZA Luke",
+  "source": "content/ads/low-poly-trial/props.json",
+  "note": "Rendered by the LowPolyTrial composition (render-week skips this type). The mp4 + cover are copies of content/ads/low-poly-trial/reel-9x16.mp4 and stills/reel-9x16-cover.png."
+}
