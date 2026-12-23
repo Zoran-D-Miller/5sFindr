@@ -1,11 +1,11 @@
 {
   "week": "2026-W52",
   "timezone": "Africa/Johannesburg",
-  "generated_at": "2026-12-17T13:15:54.863Z",
+  "generated_at": "2026-12-23T22:52:14.508Z",
   "approved": true,
-  "approved_at": "2026-12-19T15:51:20.776Z",
-  "approved_by": "Zoran (in chat)",
-  "approval_hash": "416c7d1f13d5e813584c5cc86a12a3adf6974479fb177f5027dbb4de7ef32abd",
+  "approved_at": "2026-12-23T22:53:16.976Z",
+  "approved_by": "Zoran (chat 24 Dec: approve low poly trial, start early)",
+  "approval_hash": "94873925ce459eb04756d57005f4676e65c781d1d0c5c4faf2d9bb3ea6360c4f",
   "items": [
     {
       "id": "2026-W52/01/tiktok",
@@ -15,7 +15,7 @@
       "mode": "draft",
       "at": "2026-12-24T10:00:00+02:00",
       "run_at": "2026-12-24T09:30:00+02:00",
-      "caption": "The Regulars: The Christmas Eve Game...\n\nIs there a Christmas Eve game where you are? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "caption": "The Regulars: The Christmas Eve Game...\n\nIs there a Christmas Eve game where you are? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
       "hashtags": [
         "#capetown",
         "#5aside",
@@ -51,7 +51,7 @@
       "mode": "publish",
       "at": "2026-12-24T10:00:00+02:00",
       "run_at": "2026-12-24T10:00:00+02:00",
-      "caption": "The Regulars: The Christmas Eve Game...\n\nIs there a Christmas Eve game where you are? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "caption": "The Regulars: The Christmas Eve Game...\n\nIs there a Christmas Eve game where you are? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -89,7 +89,7 @@
       "mode": "publish",
       "at": "2026-12-24T10:00:00+02:00",
       "run_at": "2026-12-24T10:00:00+02:00",
-      "caption": "The Regulars: The Christmas Eve Game...\n\nIs there a Christmas Eve game where you are? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "caption": "The Regulars: The Christmas Eve Game...\n\nIs there a Christmas Eve game where you are? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -120,6 +120,117 @@
       "excluded": false
     },
     {
+      "id": "2026-W52/06/tiktok",
+      "post": "06-lowpoly-watching-is-dangerous",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2026-12-25T18:30:00+02:00",
+      "run_at": "2026-12-25T18:00:00+02:00",
+      "caption": "Watching is the dangerous part.\n\nOn Germany's 2006 World Cup match days, heart emergencies around Munich were 2.66 times higher. Playing does the opposite.\n\nWho in your group only ever watches? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Watching is the dangerous part.\" A fan with a big moustache screams at the TV while a voice explains that heart emergencies around Munich more than doubled on Germany's 2006 match days, because watching stresses your heart while your body sits still. Then he plays: a pro covers about ten kilometres and burns over 1,300 calories, and an hour twice a week can lower your resting heart rate by six beats a minute. Ends: \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/06-lowpoly-watching-is-dangerous/26w52-06-lowpoly-watching.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W52/06-lowpoly-watching-is-dangerous/26w52-06-lowpoly-watching.mp4",
+          "sha256": "2d09b68c317c3aab56e2052b30960b740746e5dbf215a55e086c4414acd2c350",
+          "file": "posts/06-lowpoly-watching-is-dangerous/26w52-06-lowpoly-watching.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/06-lowpoly-watching-is-dangerous/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W52/06-lowpoly-watching-is-dangerous/publish/cover.jpg",
+        "sha256": "d59019487358cc98db55ed7fa9b2f45bed903f6f88cd294ff16e147cfa78cdef",
+        "file": "posts/06-lowpoly-watching-is-dangerous/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
+    },
+    {
+      "id": "2026-W52/06/facebook",
+      "post": "06-lowpoly-watching-is-dangerous",
+      "platform": "facebook",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2026-12-25T18:30:00+02:00",
+      "run_at": "2026-12-25T18:30:00+02:00",
+      "caption": "Watching is the dangerous part.\n\nOn Germany's 2006 World Cup match days, heart emergencies around Munich were 2.66 times higher. Playing does the opposite.\n\nWho in your group only ever watches? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #footballfacts #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#footballfacts",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Watching is the dangerous part.\" A fan with a big moustache screams at the TV while a voice explains that heart emergencies around Munich more than doubled on Germany's 2006 match days, because watching stresses your heart while your body sits still. Then he plays: a pro covers about ten kilometres and burns over 1,300 calories, and an hour twice a week can lower your resting heart rate by six beats a minute. Ends: \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/06-lowpoly-watching-is-dangerous/26w52-06-lowpoly-watching.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W52/06-lowpoly-watching-is-dangerous/26w52-06-lowpoly-watching.mp4",
+          "sha256": "2d09b68c317c3aab56e2052b30960b740746e5dbf215a55e086c4414acd2c350",
+          "file": "posts/06-lowpoly-watching-is-dangerous/26w52-06-lowpoly-watching.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/06-lowpoly-watching-is-dangerous/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W52/06-lowpoly-watching-is-dangerous/publish/cover.jpg",
+        "sha256": "d59019487358cc98db55ed7fa9b2f45bed903f6f88cd294ff16e147cfa78cdef",
+        "file": "posts/06-lowpoly-watching-is-dangerous/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
+    },
+    {
+      "id": "2026-W52/06/instagram",
+      "post": "06-lowpoly-watching-is-dangerous",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2026-12-25T18:30:00+02:00",
+      "run_at": "2026-12-25T18:30:00+02:00",
+      "caption": "Watching is the dangerous part.\n\nOn Germany's 2006 World Cup match days, heart emergencies around Munich were 2.66 times higher. Playing does the opposite.\n\nWho in your group only ever watches? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #footballfacts #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#capetownlife",
+        "#football",
+        "#footballfacts",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Watching is the dangerous part.\" A fan with a big moustache screams at the TV while a voice explains that heart emergencies around Munich more than doubled on Germany's 2006 match days, because watching stresses your heart while your body sits still. Then he plays: a pro covers about ten kilometres and burns over 1,300 calories, and an hour twice a week can lower your resting heart rate by six beats a minute. Ends: \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/06-lowpoly-watching-is-dangerous/26w52-06-lowpoly-watching.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W52/06-lowpoly-watching-is-dangerous/26w52-06-lowpoly-watching.mp4",
+          "sha256": "2d09b68c317c3aab56e2052b30960b740746e5dbf215a55e086c4414acd2c350",
+          "file": "posts/06-lowpoly-watching-is-dangerous/26w52-06-lowpoly-watching.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/06-lowpoly-watching-is-dangerous/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W52/06-lowpoly-watching-is-dangerous/publish/cover.jpg",
+        "sha256": "d59019487358cc98db55ed7fa9b2f45bed903f6f88cd294ff16e147cfa78cdef",
+        "file": "posts/06-lowpoly-watching-is-dangerous/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
+    },
+    {
       "id": "2026-W52/02/tiktok",
       "post": "02-boxing-day-walk-it-off",
       "platform": "tiktok",
@@ -127,7 +238,7 @@
       "mode": "draft",
       "at": "2026-12-26T09:00:00+02:00",
       "run_at": "2026-12-26T08:30:00+02:00",
-      "caption": "Boxing Day. Walk it off.\n\nBoxing Day fives: yes or no? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
+      "caption": "Boxing Day. Walk it off.\n\nBoxing Day fives: yes or no? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
       "hashtags": [
         "#capetown",
         "#5aside",
@@ -162,7 +273,7 @@
       "mode": "publish",
       "at": "2026-12-26T09:00:00+02:00",
       "run_at": "2026-12-26T09:00:00+02:00",
-      "caption": "Boxing Day. Walk it off.\n\nBoxing Day fives: yes or no? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "caption": "Boxing Day. Walk it off.\n\nBoxing Day fives: yes or no? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -199,7 +310,7 @@
       "mode": "publish",
       "at": "2026-12-26T09:00:00+02:00",
       "run_at": "2026-12-26T09:00:00+02:00",
-      "caption": "Boxing Day. Walk it off.\n\nBoxing Day fives: yes or no? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "caption": "Boxing Day. Walk it off.\n\nBoxing Day fives: yes or no? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -236,7 +347,7 @@
       "mode": "draft",
       "at": "2026-12-28T18:30:00+02:00",
       "run_at": "2026-12-28T18:00:00+02:00",
-      "caption": "The Regulars: Who Brought The Ball...\n\nWho's the ball guy in your group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "caption": "The Regulars: Who Brought The Ball...\n\nWho's the ball guy in your group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
       "hashtags": [
         "#capetown",
         "#5aside",
@@ -272,7 +383,7 @@
       "mode": "publish",
       "at": "2026-12-28T18:30:00+02:00",
       "run_at": "2026-12-28T18:30:00+02:00",
-      "caption": "The Regulars: Who Brought The Ball...\n\nWho's the ball guy in your group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "caption": "The Regulars: Who Brought The Ball...\n\nWho's the ball guy in your group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -310,7 +421,7 @@
       "mode": "publish",
       "at": "2026-12-28T18:30:00+02:00",
       "run_at": "2026-12-28T18:30:00+02:00",
-      "caption": "The Regulars: Who Brought The Ball...\n\nWho's the ball guy in your group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "caption": "The Regulars: Who Brought The Ball...\n\nWho's the ball guy in your group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -348,7 +459,7 @@
       "mode": "draft",
       "at": "2026-12-29T18:30:00+02:00",
       "run_at": "2026-12-29T18:00:00+02:00",
-      "caption": "The drone saw everything.\n\nWhich one are you in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
+      "caption": "The drone saw everything.\n\nWhich one are you in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
       "hashtags": [
         "#capetown",
         "#5aside",
@@ -383,7 +494,7 @@
       "mode": "publish",
       "at": "2026-12-29T18:30:00+02:00",
       "run_at": "2026-12-29T18:30:00+02:00",
-      "caption": "The drone saw everything.\n\nWhich one are you in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "caption": "The drone saw everything.\n\nWhich one are you in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -420,7 +531,7 @@
       "mode": "publish",
       "at": "2026-12-29T18:30:00+02:00",
       "run_at": "2026-12-29T18:30:00+02:00",
-      "caption": "The drone saw everything.\n\nWhich one are you in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
+      "caption": "The drone saw everything.\n\nWhich one are you in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nReal game, filmed from above by the 5sFindr team.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -457,7 +568,7 @@
       "mode": "draft",
       "at": "2026-12-30T18:30:00+02:00",
       "run_at": "2026-12-30T18:00:00+02:00",
-      "caption": "The Regulars: New Year's Resolutions...\n\nWhat's your fives resolution for next year? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "caption": "The Regulars: New Year's Resolutions...\n\nWhat's your fives resolution for next year? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
       "hashtags": [
         "#capetown",
         "#5aside",
@@ -493,7 +604,7 @@
       "mode": "publish",
       "at": "2026-12-30T18:30:00+02:00",
       "run_at": "2026-12-30T18:30:00+02:00",
-      "caption": "The Regulars: New Year's Resolutions...\n\nWhat's your fives resolution for next year? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "caption": "The Regulars: New Year's Resolutions...\n\nWhat's your fives resolution for next year? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -531,7 +642,7 @@
       "mode": "publish",
       "at": "2026-12-30T18:30:00+02:00",
       "run_at": "2026-12-30T18:30:00+02:00",
-      "caption": "The Regulars: New Year's Resolutions...\n\nWhat's your fives resolution for next year? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
+      "caption": "The Regulars: New Year's Resolutions...\n\nWhat's your fives resolution for next year? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nThe Regulars are made-up AI characters, not real people.\n\n#capetown #capetownfootball #5aside #fivesfootball #capetownlife #football #5sfindr #theregulars",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
