@@ -10,6 +10,7 @@ import { AreaBoard } from "@/components/unlock/AreaBoard";
 import { FeedShell } from "@/components/feed/FeedShell";
 import { RegularAlerts, type RegularAlertRow } from "@/components/social/RegularAlerts";
 import type { MatchFeedItem, ViewMode } from "@/lib/types";
+import type { MyTournament } from "@/lib/tournamentView";
 
 interface PingRow {
   match_id: string;
@@ -116,6 +117,11 @@ export default async function FeedPage({ searchParams }: { searchParams: { poste
     : { data: [], error: null };
   if (alertErr) console.error("[feed] regular alerts:", alertErr.message);
 
+  const { data: tournaments, error: tournamentErr } = uid
+    ? await supabase.rpc("my_tournaments")
+    : { data: [], error: null };
+  if (tournamentErr) console.error("[feed] tournaments:", tournamentErr.message);
+
   return (
     <>
       <TrackEvent name="browse" data={{ who: member ? "member" : user ? "guest" : "visitor" }} />
@@ -169,6 +175,7 @@ export default async function FeedPage({ searchParams }: { searchParams: { poste
         neighborhoods={neighborhoods}
         isPremium={premium}
         canPost={premium}
+        tournaments={(tournaments ?? []) as MyTournament[]}
       />
     </>
   );

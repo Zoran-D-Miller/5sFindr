@@ -5,6 +5,7 @@ import type { MatchFeedItem, ViewMode } from "@/lib/types";
 import Link from "next/link";
 import { setViewPreference } from "@/server/actions/preferences";
 import { FEATURES } from "@/lib/flags";
+import { whenLabel, type MyTournament } from "@/lib/tournamentView";
 import { MatchCard } from "./MatchCard";
 import { ViewSwitcher } from "./ViewSwitcher";
 import { PlayerFeed } from "./PlayerFeed";
@@ -19,6 +20,7 @@ export function FeedShell({
   neighborhoods,
   isPremium,
   canPost = false,
+  tournaments = [],
 }: {
   initialView: ViewMode;
   playerMatches: MatchFeedItem[];
@@ -27,6 +29,8 @@ export function FeedShell({
   isPremium: boolean;
   /** Signed-in member (not a guest) who may post a game. */
   canPost?: boolean;
+  /** Tournaments I run or entered. */
+  tournaments?: MyTournament[];
 }) {
   const [view, setView] = useState<ViewMode>(initialView);
   const [hood, setHood] = useState<string>(ALL);
@@ -75,6 +79,28 @@ export function FeedShell({
           >
             <span className="text-xl leading-none">+</span> Post a game
           </Link>
+        )}
+        <Link
+          href="/tournaments/new"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-pitch/40 py-3 text-base font-bold text-pitch transition hover:bg-pitch/10"
+        >
+          🏆 Run a tournament
+        </Link>
+        {tournaments.length > 0 && (
+          <section>
+            <h2 className="mb-2 px-1 text-sm font-bold uppercase tracking-wide text-white/50">Your tournaments</h2>
+            <div className="space-y-2.5">
+              {tournaments.map((t) => (
+                <Link key={t.slug} href={`/t/${t.slug}`} className="block rounded-2xl border border-ink-700 bg-ink-800/60 p-4 transition hover:border-pitch/50">
+                  <p className="truncate font-bold">{t.name}</p>
+                  <p className="mt-0.5 text-sm text-white/50">
+                    {whenLabel(t.starts_at)} · {t.status === "live" ? "Fixtures out" : `${t.teams} of ${t.max_teams} teams`}
+                    {t.is_organizer ? "" : " · You’re in"}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
         )}
         {mine.length > 0 && (
           <section>
