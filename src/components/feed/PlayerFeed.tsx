@@ -18,7 +18,7 @@ export function PlayerFeed({ matches }: { matches: MatchFeedItem[] }) {
       <div className="rounded-2xl border border-dashed border-ink-700 px-5 py-12 text-center">
         <p className="font-semibold text-white/70">No games near you yet</p>
         <p className="mt-1 text-sm text-white/40">
-          Switch to Organizer and be the first to put one on.
+          Be the first: tap “+ Organise” below to put one on.
         </p>
       </div>
     );

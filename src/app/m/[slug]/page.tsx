@@ -224,7 +224,7 @@ export default async function MatchInvitePage({
 
       <p className="mt-auto pt-10 text-center text-xs text-white/40">
         Run your own game?{" "}
-        <Link href="/organise" className="font-semibold text-white/70 underline">
+        <Link href="/organise?for=game" className="font-semibold text-white/70 underline">
           Post it on 5sFindr, free
         </Link>
       </p>
