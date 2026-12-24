@@ -136,12 +136,12 @@ const STEPS: Step[] = [
     ),
   },
   {
-    hint: "Join before your area opens and you get a Founding Member number. Lower number, earlier in.",
+    hint: "Claim your Founding Member number below. Lower number, earlier in.",
     screen: (
       <div className="space-y-3 text-center">
         <p className="font-display text-heading font-extrabold uppercase tracking-[0.2em] text-white/60">Founding Member</p>
         <p className="font-display text-[4rem] font-extrabold leading-none text-pitch">#0??</p>
-        <p className="text-meta text-white/50">Areas open as players join. Your signup counts.</p>
+        <p className="text-meta text-white/50">Numbers go in the order people claim them.</p>
       </div>
     ),
   },

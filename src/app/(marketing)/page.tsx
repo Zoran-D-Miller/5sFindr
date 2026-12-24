@@ -6,6 +6,7 @@ import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
 import { ClaimDemo } from "@/components/landing/ClaimDemo";
 import { AreaBoard } from "@/components/unlock/AreaBoard";
 import { UNLOCK } from "@/lib/areas";
+import { PRELAUNCH } from "@/lib/flags";
 import { getAreaProgress } from "@/server/areaProgress";
 
 // Pre-launch landing page, "Open door, inner circle" (GROWTH-STRATEGY.md §6a):
@@ -25,7 +26,8 @@ export default async function LandingPage({
   const siteUrl = `${host.startsWith("localhost") ? "http" : "https"}://${host}`;
   const refCode = searchParams.ref?.replace(/[^a-zA-Z0-9]/g, "").slice(0, 12) || undefined;
   const source = searchParams.utm_source?.slice(0, 120) || undefined;
-  const areas = await getAreaProgress();
+  // "Areas open at N players" is only true while the feed is closed.
+  const areas = PRELAUNCH ? await getAreaProgress() : null;
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pb-16 pt-6 sm:max-w-xl">
@@ -33,7 +35,7 @@ export default async function LandingPage({
         <span className="text-lg font-extrabold tracking-tight">
           5s<span className="text-pitch">Findr</span>
         </span>
-        <Link href="/login?next=/feed" className="py-1 text-body font-semibold text-pitch">Log in</Link>
+        <span className="font-mono text-micro uppercase tracking-widest text-white/40">33.92° S · 18.42° E</span>
       </header>
 
       <section className="mt-10">
@@ -49,17 +51,26 @@ export default async function LandingPage({
         </p>
       </section>
 
-      <div className="mt-8">
-        <ClaimDemo />
-      </div>
-
-      <div className="mt-6">
-        <a href="#claim" className="btn-primary block" data-umami-event="landing-claim">
-          Claim your spot
-        </a>
-        <p className="mt-2 text-center text-meta text-white/45">
-          Free. Founding members are numbered and get Premium free for their first year.
-        </p>
+      <div className="mt-6 space-y-3">
+        {PRELAUNCH ? (
+          <a href="#claim" className="btn-primary block text-center" data-umami-event="landing-claim">
+            Claim your spot
+          </a>
+        ) : (
+          <Link href="/feed" className="btn-primary block text-center" data-umami-event="landing-view-games">
+            View games
+          </Link>
+        )}
+        <div className={`grid gap-3 ${PRELAUNCH ? "" : "grid-cols-2"}`}>
+          {!PRELAUNCH && (
+            <Link href="/signup?next=/feed" className="btn-outline text-center" data-umami-event="landing-signup">
+              Sign up free
+            </Link>
+          )}
+          <Link href="/login?next=/feed" className="btn-outline text-center" data-umami-event="landing-login">
+            Log in
+          </Link>
+        </div>
       </div>
 
       <section className="mt-8">
@@ -72,6 +83,11 @@ export default async function LandingPage({
             Run a tournament
           </Link>
         </div>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="mb-4 font-display text-title font-extrabold uppercase tracking-wide">How it works</h2>
+        <ClaimDemo />
       </section>
 
       {areas && (
@@ -88,9 +104,9 @@ export default async function LandingPage({
       )}
 
       <section id="claim" className="mt-14 scroll-mt-6">
-        <h2 className="font-display text-title font-extrabold uppercase tracking-wide">Claim your spot</h2>
+        <h2 className="font-display text-title font-extrabold uppercase tracking-wide">Be a Founding Member</h2>
         <p className="mb-4 mt-1 text-body text-white/55">
-          Tell us where you play. You get your Founding Member number and a link to bring your mates.
+          Tell us where you play. You get your number, Premium free for your first year and a link to bring your mates.
         </p>
         <WaitlistForm refCode={refCode} source={source} siteUrl={siteUrl} />
         <p className="mt-4 text-center text-sm text-white/60">
@@ -102,7 +118,7 @@ export default async function LandingPage({
       </section>
 
       <footer className="mt-16 text-center text-xs text-white/30">
-        © {new Date().getFullYear()} 5sFindr · Cape Town, 33.92° S · 18.42° E ·{" "}
+        © {new Date().getFullYear()} 5sFindr · Cape Town, South Africa ·{" "}
         <Link href="/privacy" className="underline hover:text-white/60">
           Privacy
         </Link>{" "}

@@ -35,6 +35,7 @@ export function AuthForm({
   const action = mode === "signup" ? signUp : signIn;
   const [state, formAction] = useFormState(action, {});
   const isSignup = mode === "signup";
+  const keepNext = next ? `?next=${encodeURIComponent(next)}` : ""; // switching form keeps where you were going
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-12">
@@ -104,14 +105,14 @@ export function AuthForm({
         {isSignup ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-pitch">
+            <Link href={`/login${keepNext}`} className="font-semibold text-pitch">
               Log in
             </Link>
           </>
         ) : (
           <>
             New here?{" "}
-            <Link href="/signup" className="font-semibold text-pitch">
+            <Link href={`/signup${keepNext}`} className="font-semibold text-pitch">
               Create a profile
             </Link>
           </>
