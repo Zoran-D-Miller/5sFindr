@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { MatchFeedItem } from "@/lib/types";
 import { MatchCard } from "./MatchCard";
 
@@ -18,7 +19,8 @@ export function PlayerFeed({ matches }: { matches: MatchFeedItem[] }) {
       <div className="rounded-2xl border border-dashed border-ink-700 px-5 py-12 text-center">
         <p className="font-semibold text-white/70">No games near you yet</p>
         <p className="mt-1 text-sm text-white/40">
-          Be the first: tap “+ Organise” below to put one on.
+          Got a group or a slot?{" "}
+          <Link href="/organise?for=game" className="font-semibold text-pitch underline">Post the first game</Link>
         </p>
       </div>
     );
