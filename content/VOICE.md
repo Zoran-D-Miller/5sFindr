@@ -1,17 +1,17 @@
 # Voice lines and sound: the machine narrator
 
 **The house sound: a deliberately robotic AI narrator that glitches and breaks down mid-sentence (since 21 Nov 2026),
-over minimal Cyber Swiss Futurism sound design (since Dec 2026).** Zoran's call on the voice: the free voices still
-sound robotic, so lean into it. On the sound: fewer, cleaner, more expensive-sounding cues for a premium, exclusive
-feel. Precise ticks, soft air, low sub pulses and one glassy confirmation, with near-silence in between. Restraint
-is the point: one cue where a retro short had three. (Until Dec 2026 it was early-2000s machine sound: CRTs, dial-up,
+over console-era futurist sound design (since Dec 2026).** Zoran's call on the voice: the free voices still sound
+robotic, so lean into it. On the sound (Zoran, 24 Dec 2026): like the UI sounds of early-2000s Xbox 360 / Halo:
+nostalgic, minimal, futuristic. Glassy blips, soft blade swooshes, deep menu booms and energy swells, all in a big,
+dark, spacious reverb, with near-silence in between. Every sound is original synthesis: nothing copied or sampled
+from any game or console. Restraint is the point: one cue where a retro short had three. (Until Dec 2026 it was early-2000s machine sound: CRTs, dial-up,
 IM pops. That set still exists as `"sfxSet": "retro"`.) The voice is
 cryptic, it stops the scroll, and it can't be mistaken for a person. Zoran plans to record some posts in their own
 voice later (see "Optional: your own voice" below); those skip all the robot processing.
 
 **No music, ever:** no melodies, notes, beats or composed scores (Zoran's beliefs). Only sound design: synthesized
-clicks, air and sub pulses, field-recording-style textures. The one tonal cue (`swiss-glass`) uses inharmonic
-partials, like a struck glass plate, not a note. Don't add trending songs on TikTok/IG either; post with the original sound.
+blips, swooshes, sub booms, reverb. Tonal parts are glides or inharmonic partials (like struck glass), never notes. Don't add trending songs on TikTok/IG either; post with the original sound.
 
 Each short's voice lines are generated on this Mac, free, with no account. There are two engines:
 
@@ -77,17 +77,17 @@ The A/B samples (same script, 10 versions) are in `content/voice-samples/ab-2026
 
 ### The effect library (`<week>/sfx/*.wav`, made from code, nothing to license)
 
-The swiss set (default):
+The house set (named `swiss-*` for history; it's the console-era set). Lengths include the reverb tail:
 
 | Name | What it is | Good for |
 |---|---|---|
-| `swiss-air` | Soft air rising and opening up (0.7 s) | The cold open, frame 0 |
-| `swiss-out` | Air closing down to nothing (0.8 s) | The very end (`"at": -0.45` on the end card) |
-| `swiss-tick` | One precise high click (30 ms) | Cuts, small transitions, numbers or data updating |
-| `swiss-pulse` | Low sub thump, felt more than heard (0.5 s) | Before a reveal or a number, a pattern break |
-| `swiss-glass` | Struck glass plate, inharmonic, quiet (0.7 s) | A message arriving, a spot filling, the one "yes" moment |
-| `swiss-scan` | High filtered air sweep (0.9 s), very quiet | "Searching…", "connecting", the strange moment |
-| `swiss-lock` | Pulse plus a double tick (0.5 s) | Something locking into place: the game booked, the CTA |
+| `swiss-air` | Blade swoosh in: a band of air sliding up, stopping clean (0.45 s + tail) | The cold open, frame 0 |
+| `swiss-out` | Blade swoosh out: air sliding down onto a soft low thud (0.6 s + tail) | The very end (`"at": -0.45` on the end card) |
+| `swiss-tick` | UI select blip: tiny glassy blip dropping in pitch, short shiny tail (0.5 s) | Cuts, small transitions, numbers or data updating |
+| `swiss-pulse` | Menu boom: deep sub drop ringing out in a dark hall (2 s) | Before a reveal or a number, a pattern break |
+| `swiss-glass` | Glassy confirm: two quick bubbly pings, inharmonic, never a chord (1.3 s) | A message arriving, a spot filling, the one "yes" moment |
+| `swiss-scan` | HUD scan: soft ring-modulated glide with air riding along, very quiet (1.8 s) | "Searching…", "connecting", the strange moment |
+| `swiss-lock` | Energy lock: short rising swell snapping shut on a click and sub boom (snap at +0.38 s) | Something locking into place: the game booked, the CTA |
 
 Old retro names map onto these automatically when the week is swiss, so older props and generators keep working:
 `crt-on` → `swiss-air`, `crt-off` / `power-down` → `swiss-out`, `static-hit` / `relay` / `data-chirp` → `swiss-tick`,

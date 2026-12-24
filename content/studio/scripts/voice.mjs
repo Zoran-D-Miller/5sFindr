@@ -18,7 +18,7 @@
 // lib/audio.mjs (mono 48 kHz, ≈ -13 LUFS, silence trimmed) → content/<week>/vo/<name>.wav at the paths in props.json.
 // Every short it voices gets "aiVoice": true (AI VOICE chip + platform AI labels) and "gapSec" (the pause between
 // lines, read by Short.tsx). It also writes the week's sound-design files: sfx/<name>.wav (voice.json "sfxSet":
-// "swiss", the minimal Cyber Swiss house set, by default; "retro" = the old early-2000s CRT/dial-up set) that
+// "swiss", the console-era house set: glassy blips, swooshes, booms, big reverb, by default; "retro" = the old early-2000s CRT/dial-up set) that
 // props.json cues per segment with "sfx", and a room-tone bed under the voice (voice.json "bed": "air", the
 // default, or "machine", the old retro one). Every short it voices also gets "sfxSet", so Short.tsx maps old cue
 // names (crt-on, im-alert …) onto the swiss set. No music anywhere: sound design only.
