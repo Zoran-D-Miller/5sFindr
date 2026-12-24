@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { canPostGames } from "@/lib/entitlements";
@@ -58,7 +59,10 @@ export default async function NewMatchPage() {
 
   return (
     <>
-      <h1 className="mb-6 text-2xl font-black tracking-tight">Post a game</h1>
+      <h1 className="text-2xl font-black tracking-tight">Post a game</h1>
+      <p className="mb-6 mt-1 text-sm text-white/50">
+        4 teams or more? <Link href="/tournaments/new" className="font-semibold text-pitch underline">Run a tournament</Link> instead.
+      </p>
       <MatchCreateForm venues={seeded ?? []} savedVenues={saved} defaults={defaults} dropSchedule={(dropSchedule as DropSchedule | null) ?? null} />
     </>
   );

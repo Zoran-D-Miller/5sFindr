@@ -45,6 +45,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <div className="mx-auto flex max-w-md justify-around py-2 sm:max-w-2xl">
           {[
             ["Feed", "/feed"],
+            ["+ Organise", "/organise"],
             ...(FEATURES.leaderboard ? [["Ranks", "/leaderboard"]] : []),
             ...(WALLET_ENABLED ? [["Wallet", "/wallet"]] : []),
             ["Profile", "/profile/edit"],

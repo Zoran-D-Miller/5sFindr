@@ -81,7 +81,7 @@ export function FeedShell({
           </Link>
         )}
         <Link
-          href="/tournaments/new"
+          href={canPost ? "/tournaments/new" : "/organise?for=tournament"}
           className="flex w-full items-center justify-center gap-2 rounded-2xl border border-pitch/40 py-3 text-base font-bold text-pitch transition hover:bg-pitch/10"
         >
           🏆 Run a tournament

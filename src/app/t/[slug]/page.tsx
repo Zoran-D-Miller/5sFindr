@@ -188,7 +188,7 @@ export default async function TournamentPage({ params, searchParams }: { params:
         )}
         {!t.isOrganizer && (
           <p className="pt-2 text-center text-xs text-white/40">
-            Run your own, free: <Link href="/tournaments/new" className="text-pitch underline">start a tournament</Link>
+            Run your own, free: <Link href="/organise?for=tournament" className="text-pitch underline">start a tournament</Link>
           </p>
         )}
       </div>

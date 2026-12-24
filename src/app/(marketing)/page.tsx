@@ -1,5 +1,7 @@
 import { headers } from "next/headers";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
 import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
 import { ClaimDemo } from "@/components/landing/ClaimDemo";
 import { AreaBoard } from "@/components/unlock/AreaBoard";
@@ -15,6 +17,10 @@ export default async function LandingPage({
 }: {
   searchParams: { ref?: string; utm_source?: string };
 }) {
+  // Members (and the installed app, which opens "/") go straight to their games.
+  const { data: { user } } = await createClient().auth.getUser();
+  if (user && !user.is_anonymous) redirect("/feed");
+
   const host = headers().get("host") ?? "5sfindr.com";
   const siteUrl = `${host.startsWith("localhost") ? "http" : "https"}://${host}`;
   const refCode = searchParams.ref?.replace(/[^a-zA-Z0-9]/g, "").slice(0, 12) || undefined;
@@ -27,7 +33,7 @@ export default async function LandingPage({
         <span className="text-lg font-extrabold tracking-tight">
           5s<span className="text-pitch">Findr</span>
         </span>
-        <span className="font-mono text-micro uppercase tracking-widest text-white/40">33.92° S · 18.42° E</span>
+        <Link href="/login?next=/feed" className="py-1 text-body font-semibold text-pitch">Log in</Link>
       </header>
 
       <section className="mt-10">
@@ -56,6 +62,18 @@ export default async function LandingPage({
         </p>
       </div>
 
+      <section className="mt-8">
+        <h2 className="text-center text-body font-bold">Running something? Set it up now, free.</h2>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <Link href="/organise?for=game" className="btn-outline px-2 text-center text-sm" data-umami-event="landing-organise-game">
+            Post a game
+          </Link>
+          <Link href="/organise?for=tournament" className="btn-outline px-2 text-center text-sm" data-umami-event="landing-organise-tournament">
+            Run a tournament
+          </Link>
+        </div>
+      </section>
+
       {areas && (
         <section className="mt-14">
           <h2 className="font-display text-title font-extrabold uppercase tracking-wide">
@@ -77,14 +95,14 @@ export default async function LandingPage({
         <WaitlistForm refCode={refCode} source={source} siteUrl={siteUrl} />
         <p className="mt-4 text-center text-sm text-white/60">
           Run a regular game?{" "}
-          <Link href="/organise" className="font-semibold text-pitch underline">
+          <Link href="/organise?for=game" className="font-semibold text-pitch underline">
             Post it now, free
           </Link>
         </p>
       </section>
 
       <footer className="mt-16 text-center text-xs text-white/30">
-        © {new Date().getFullYear()} 5sFindr · Cape Town, South Africa ·{" "}
+        © {new Date().getFullYear()} 5sFindr · Cape Town, 33.92° S · 18.42° E ·{" "}
         <Link href="/privacy" className="underline hover:text-white/60">
           Privacy
         </Link>{" "}
