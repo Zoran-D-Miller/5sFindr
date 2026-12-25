@@ -45,8 +45,13 @@
       "at": "2026-12-25T16:51:00.832Z"
     },
     "2026-W52/06/instagram": {
-      "status": "claimed",
-      "claimed_at": "2026-12-25T16:49:51.818Z"
+      "status": "published",
+      "claimed_at": "2026-12-25T16:49:51.818Z",
+      "container_id": "18144818179784859",
+      "platform_id": "17886455262631096",
+      "permalink": "https://www.instagram.com/reel/DhYP3zth60W/",
+      "ai_label": "is_ai_generated",
+      "at": "2026-12-25T16:51:45.599Z"
     }
   },
   "notices": {}
