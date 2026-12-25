@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { createEmailClient } from "@/lib/supabase/emailAuth";
 import { PRELAUNCH } from "@/lib/flags";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://5sfindr.com";
@@ -11,6 +12,8 @@ function safeNext(next: FormDataEntryValue | null): string {
   // only allow same-site relative paths
   return n.startsWith("/") && !n.startsWith("//") ? n : "/profile/edit";
 }
+
+const callbackUrl = (next: string) => `${SITE_URL}/auth/callback?next=${encodeURIComponent(next)}`;
 
 // supabase-js returns "fetch failed" when it can't reach the Supabase URL, and
 // a missing env throws our requireEnv message. Both are config issues, not user
@@ -28,9 +31,9 @@ function authErrorMessage(e: unknown): string {
 }
 
 export async function signIn(
-  _prev: { error?: string },
+  _prev: { error?: string; offerLink?: boolean },
   formData: FormData,
-): Promise<{ error?: string }> {
+): Promise<{ error?: string; offerLink?: boolean }> {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   if (!email || !password) return { error: "Email and password are required." };
@@ -38,6 +41,9 @@ export async function signIn(
   try {
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error?.code === "email_not_confirmed")
+      return { error: "Tap the link we emailed you first. Can’t find it?", offerLink: true };
+    if (error?.code === "invalid_credentials") return { error: "That email and password don’t match.", offerLink: true };
     if (error) return { error: error.message };
   } catch (e) {
     return { error: authErrorMessage(e) };
@@ -47,9 +53,9 @@ export async function signIn(
 }
 
 export async function signUp(
-  _prev: { error?: string },
+  _prev: { error?: string; sentTo?: string },
   formData: FormData,
-): Promise<{ error?: string }> {
+): Promise<{ error?: string; sentTo?: string }> {
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
@@ -69,22 +75,37 @@ export async function signUp(
   // creates the profile, grants 1 free token, starts the 30-day trial, and
   // (if ref is valid) awards the referrer +7 days. All in one transaction.
   try {
-    const supabase = createClient();
-    const { error } = await supabase.auth.signUp({
+    const mailer = createEmailClient();
+    const emailRedirectTo = callbackUrl(safeNext(next));
+    const { data, error } = await mailer.auth.signUp({
       email,
       password,
       options: {
+        emailRedirectTo,
         data: { name, phone_number: phone, referral_code: ref || null },
       },
     });
     if (error) return { error: error.message };
+    if (!data.session) {
+      // Supabase hides that an email already has an account (no error, no
+      // identities, no email sent). Send that person a sign-in link, and show
+      // everyone the same message so we don't reveal who has an account.
+      if (data.user && !data.user.identities?.length) {
+        const again = await mailer.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo } });
+        if (again.error) {
+          console.error("[5sFindr] sign-in link for existing account failed:", again.error.message);
+          return { error: "Couldn’t send the email. Try again in a minute." };
+        }
+      }
+      return { sentTo: email };
+    }
+    // Email confirmation switched off in Supabase: they're in already.
+    const { error: saveError } = await createClient().auth.setSession(data.session);
+    if (saveError) return { error: saveError.message };
   } catch (e) {
     return { error: authErrorMessage(e) };
   }
 
-  // Confirmations are disabled, so the session is already set. If they came
-  // from a match invite (?next=/matches/…) send them there to claim the spot;
-  // otherwise drop the brand-new baller onto their profile.
   redirect(safeNext(next));
 }
 
@@ -99,13 +120,12 @@ export async function sendMagicLink(
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Enter a valid email." };
   const next = safeNext(formData.get("next"));
   try {
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOtp({
+    const { error } = await createEmailClient().auth.signInWithOtp({
       email,
       options: {
         // "join" = the email fallback on a game page when guest sign-in is off (see GuestJoin).
         shouldCreateUser: !PRELAUNCH || ["organise", "join"].includes(String(formData.get("intent"))),
-        emailRedirectTo: `${SITE_URL}/auth/callback?next=${encodeURIComponent(next)}`,
+        emailRedirectTo: callbackUrl(next),
       },
     });
     if (error) {

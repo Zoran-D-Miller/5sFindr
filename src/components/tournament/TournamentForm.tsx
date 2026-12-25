@@ -64,6 +64,7 @@ export function TournamentForm({ venues, existing, onDone }: {
   const [pitches, setPitches] = useState(existing?.pitches ?? 1);
   const [entryFee, setEntryFee] = useState(existing?.entryFee ?? "");
   const [paymentDetails, setPaymentDetails] = useState(existing?.paymentDetails ?? "");
+  const [listed, setListed] = useState(existing?.listed ?? true);
   const { pending, error, setError, run } = useRun();
 
   const locked = existing?.status === "live";
@@ -80,7 +81,7 @@ export function TournamentForm({ venues, existing, onDone }: {
       () => {
         if (!existing) track("post_tournament");
         return saveTournament(existing ? { id: existing.id, slug: existing.slug } : null, {
-          name, venue, startsAtIso: startsAt.toISOString(), maxTeams, format, groups, matchMin, pitches, entryFee, paymentDetails,
+          name, venue, startsAtIso: startsAt.toISOString(), maxTeams, format, groups, matchMin, pitches, entryFee, paymentDetails, listed,
         });
       },
       onDone,
@@ -140,6 +141,17 @@ export function TournamentForm({ venues, existing, onDone }: {
         <textarea className="input-field" rows={3} value={paymentDetails} onChange={(e) => setPaymentDetails(e.target.value)}
           maxLength={300} placeholder="SnapScan link, or bank + account number + branch code" />
       </Field>
+
+      <label className="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" checked={listed} onChange={(e) => setListed(e.target.checked)}
+          className="mt-0.5 h-5 w-5 shrink-0 accent-pitch" />
+        <span>
+          <span className="block text-sm font-medium text-white/70">Show it in the feed</span>
+          <span className="mt-1 block text-xs text-white/40">
+            Anyone on 5sFindr can find it and enter a team. Untick to keep it to people with your link.
+          </span>
+        </span>
+      </label>
 
       {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
       <button type="submit" disabled={pending || !!problem} className="btn-primary w-full disabled:opacity-60">

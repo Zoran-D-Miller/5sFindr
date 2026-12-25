@@ -52,6 +52,7 @@ export async function saveTournament(
     p_pitches: input.pitches,
     p_entry_fee: input.entryFee.slice(0, 60),
     p_payment_details: input.paymentDetails.slice(0, 300),
+    p_listed: input.listed,
   });
   if (error) {
     console.error("[tournament] save_tournament:", error.message);

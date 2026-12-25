@@ -14,6 +14,8 @@ export interface TournamentView {
   pitches: number;
   entryFee: string | null;
   status: "open" | "live" | "cancelled";
+  /** Shown in the feed. */
+  listed: boolean;
   organizer: string;
   isOrganizer: boolean;
   myTeamId: string | null;
@@ -31,6 +33,18 @@ export interface TeamView extends TeamRef {
   phone?: string | null;
   /** Organiser: every team. Captain: their own. */
   paid?: boolean;
+}
+
+/** A listed tournament in the feed that I'm not part of. */
+export interface OpenTournament {
+  slug: string;
+  name: string;
+  venue: string;
+  starts_at: string;
+  status: "open" | "live";
+  teams: number;
+  max_teams: number;
+  entry_fee: string | null;
 }
 
 export interface MyTournament {
@@ -55,6 +69,7 @@ export interface TournamentInput {
   pitches: number;
   entryFee: string;
   paymentDetails: string;
+  listed: boolean;
 }
 
 const ZA = { timeZone: "Africa/Johannesburg", hour12: false } as const;

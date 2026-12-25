@@ -5,7 +5,7 @@ import type { MatchFeedItem, ViewMode } from "@/lib/types";
 import Link from "next/link";
 import { setViewPreference } from "@/server/actions/preferences";
 import { FEATURES } from "@/lib/flags";
-import { whenLabel, type MyTournament } from "@/lib/tournamentView";
+import { whenLabel, type MyTournament, type OpenTournament } from "@/lib/tournamentView";
 import { MatchCard } from "./MatchCard";
 import { ViewSwitcher } from "./ViewSwitcher";
 import { PlayerFeed } from "./PlayerFeed";
@@ -21,6 +21,7 @@ export function FeedShell({
   isPremium,
   canPost = false,
   tournaments = [],
+  openTournaments = [],
 }: {
   initialView: ViewMode;
   playerMatches: MatchFeedItem[];
@@ -31,6 +32,8 @@ export function FeedShell({
   canPost?: boolean;
   /** Tournaments I run or entered. */
   tournaments?: MyTournament[];
+  /** Everyone else's, listed in the feed by their organiser. */
+  openTournaments?: OpenTournament[];
 }) {
   const [view, setView] = useState<ViewMode>(initialView);
   const [hood, setHood] = useState<string>(ALL);
@@ -109,6 +112,29 @@ export function FeedShell({
               {mine.map((m) => (
                 <MatchCard key={m.id} match={m} manage />
               ))}
+            </div>
+          </section>
+        )}
+        {openTournaments.length > 0 && (
+          <section>
+            <h2 className="mb-2 px-1 text-sm font-bold uppercase tracking-wide text-white/50">Tournaments</h2>
+            <div className="space-y-2.5">
+              {openTournaments.map((t) => {
+                const canEnter = t.status === "open" && t.teams < t.max_teams;
+                return (
+                  <Link key={t.slug} href={`/t/${t.slug}`} className="flex items-center gap-3 rounded-2xl border border-ink-700 bg-ink-800/60 p-4 transition hover:border-pitch/50">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-bold">{t.name}</span>
+                      <span className="mt-0.5 block truncate text-sm text-white/50">{whenLabel(t.starts_at)} · {t.venue}</span>
+                      <span className="mt-0.5 block truncate text-sm text-white/50">
+                        {t.status === "live" ? "Fixtures out" : `${t.teams} of ${t.max_teams} teams`}
+                        {t.entry_fee ? ` · ${t.entry_fee}` : ""}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-sm font-bold text-pitch">{canEnter ? "Enter a team" : "View"} →</span>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         )}
