@@ -12,7 +12,8 @@
     "queue": "node scripts/queue.mjs",
     "approve": "node scripts/approve.mjs",
     "publish:dry": "node ../publisher/publish.mjs --dry-run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lowpoly": "node scripts/lowpoly.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.539",
@@ -20,9 +21,11 @@
     "@remotion/google-fonts": "4.0.539",
     "@remotion/media-utils": "4.0.539",
     "@remotion/renderer": "4.0.539",
+    "@types/three": "0.172.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "remotion": "4.0.539"
+    "remotion": "4.0.539",
+    "three": "0.172.0"
   },
   "devDependencies": {
     "@types/react": "18.3.3",
