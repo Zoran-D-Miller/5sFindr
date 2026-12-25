@@ -16,7 +16,7 @@ const MESSAGES: Record<string, string> = {
   NO_CONSENT: "Tick the box so the organiser can add you.",
   NO_TOKEN: "You need an available token. Top up in your wallet.",
   NOT_IN: "You’re not in this match.",
-  NOT_ORGANIZER: "Only the organizer can do that.",
+  NOT_ORGANIZER: "Only the organiser can do that. Check which account you’re logged in with.",
   NO_REQUEST: "That request is no longer pending.",
   MATCH_FULL: "The squad is already full.",
   NOT_CANCELLABLE: "This match can no longer be cancelled.",

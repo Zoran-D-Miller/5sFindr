@@ -7,11 +7,11 @@ import { createEmailClient } from "@/lib/supabase/emailAuth";
 import { friendlyRpcError as friendly } from "@/lib/rpcErrors";
 import { toE164 } from "@/lib/phone";
 import type { JoinResult } from "./participation";
+import { SITE_URL } from "@/lib/siteUrl";
 
 // Bump when the consent wording in GuestJoin.tsx or /privacy changes.
 const CONSENT_VERSION = "guest-join-2026-11";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://5sfindr.com";
 
 /**
  * "I'm in" without an account: Supabase anonymous sign-in (session cookie stays

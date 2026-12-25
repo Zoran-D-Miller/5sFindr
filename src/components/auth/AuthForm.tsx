@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useFormState, useFormStatus } from "react-dom";
-import { sendMagicLink, signIn, signUp } from "@/server/actions/auth";
+import { sendMagicLink, sendPasswordLink, signIn, signUp } from "@/server/actions/auth";
 import { PasswordInput } from "./PasswordInput";
 import { PasswordlessOptions } from "./PasswordlessOptions";
 import { FEATURES } from "@/lib/flags";
@@ -35,9 +35,10 @@ export function AuthForm({
   const [login, loginAction] = useFormState(signIn, {});
   const [signup, signupAction] = useFormState(signUp, {});
   const [link, linkAction] = useFormState(sendMagicLink, {});
+  const [reset, resetAction] = useFormState(sendPasswordLink, {});
   const isSignup = mode === "signup";
-  const error = isSignup ? signup.error : (link.error ?? login.error);
-  const sent = signup.sentTo || link.sent;
+  const error = isSignup ? signup.error : (reset.error ?? link.error ?? login.error);
+  const sent = signup.sentTo || link.sent || reset.sent;
   const keepNext = next ? `?next=${encodeURIComponent(next)}` : ""; // switching form keeps where you were going
 
   if (sent) {
@@ -50,13 +51,15 @@ export function AuthForm({
         <p className="mt-3 text-white/70" role="status">
           {signup.sentTo ? (
             <>We sent a link to <strong className="break-words text-white">{signup.sentTo}</strong>. Tap it and you’re in.</>
+          ) : reset.sent ? (
+            "If that email has a profile, a link is on its way. Tap it, choose a new password and you’re in."
           ) : (
             "If that email has a profile, a sign-in link is on its way. Tap it and you’re in."
           )}
         </p>
         <p className="mt-3 text-sm text-white/50">
-          Nothing after a minute? Look in spam.
-          {signup.sentTo && " Had a profile with this email already? The link logs you in to it, and your old password stays the same."}
+          Nothing after a minute? Look in spam. Each link works once, and only the newest one works.
+          {signup.sentTo && " Had a profile with this email already? The link logs you in and lets you choose a new password."}
         </p>
       </main>
     );
@@ -95,7 +98,7 @@ export function AuthForm({
           name="email"
           type="email"
           placeholder="Email"
-          autoComplete="email"
+          autoComplete="username"
           inputMode="email"
           className={inputCls}
           required
@@ -120,15 +123,25 @@ export function AuthForm({
         {isSignup && <input type="hidden" name="ref" value={defaultRef ?? ""} />}
 
         {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
-        {!isSignup && login.offerLink && (
+        {!isSignup && login.offer === "link" && (
           <button type="submit" formAction={linkAction} formNoValidate className="btn-outline w-full">
-            Email me a sign-in link instead
+            Send the link again
+          </button>
+        )}
+        {!isSignup && login.offer === "password" && (
+          <button type="submit" formAction={resetAction} formNoValidate className="btn-outline w-full">
+            Email me a link to set a new password
           </button>
         )}
 
         <div className="pt-1">
           <SubmitButton label={isSignup ? "Get started free" : "Log in"} />
         </div>
+        {!isSignup && login.offer !== "password" && (
+          <button type="submit" formAction={resetAction} formNoValidate className="w-full py-1 text-sm text-white/60 underline">
+            Forgot password?
+          </button>
+        )}
       </form>
 
       <p className="mt-6 text-center text-sm text-white/50">

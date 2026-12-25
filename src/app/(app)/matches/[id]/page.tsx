@@ -29,6 +29,7 @@ import { SessionCard, type SessionEligibility, type SessionVenue } from "@/compo
 import { isHeld } from "@/lib/drop";
 import type { MatchStatus, JoinMode, VenueType, RosterEntry } from "@/lib/types";
 import { getAuthSettings } from "@/lib/authSettings";
+import { SITE_URL } from "@/lib/siteUrl";
 
 interface MatchRow {
   id: string;
@@ -84,7 +85,6 @@ function payReference(kickoffIso: string, name: string) {
 const MATCH_COLS =
   "id, organizer_id, title, venue_type, kickoff_at, ends_at, duration_min, max_players, price_per_player_zar, join_mode, status, teams_assigned, motm_awarded, motm_winner_id, share_slug, series_id, skill_tag, group_tag, over_30, drop_at, kind, location:locations(name, neighborhood, type, latitude)";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://5sfindr.com";
 
 function fmt(iso: string) {
   return new Date(iso).toLocaleString("en-ZA", {

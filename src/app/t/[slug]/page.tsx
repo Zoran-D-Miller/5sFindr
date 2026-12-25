@@ -6,13 +6,15 @@ import { createClient } from "@/lib/supabase/server";
 import { getAuthSettings } from "@/lib/authSettings";
 import { champion, groupName, resolveBracket, standings, type ResolvedFixture } from "@/lib/tournament";
 import { formatLabel, slotTime, whenLabel, type TournamentView } from "@/lib/tournamentView";
+import { AccountSync } from "@/components/auth/AccountSync";
+import { signOut } from "@/server/actions/auth";
 import { AutoRefresh } from "@/components/tournament/AutoRefresh";
 import { FixtureRow } from "@/components/tournament/FixtureRow";
 import { MyTeam } from "@/components/tournament/MyTeam";
-import { OrganizerPanel, SharePanel } from "@/components/tournament/OrganizerPanel";
+import { FeedPanel, OrganizerPanel, SharePanel } from "@/components/tournament/OrganizerPanel";
 import { TeamEntry } from "@/components/tournament/TeamEntry";
+import { SITE_URL } from "@/lib/siteUrl";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://5sfindr.com";
 
 const load = cache(async (slug: string): Promise<TournamentView | null> => {
   const { data, error } = await createClient().rpc("get_tournament", { p_slug: slug });
@@ -174,6 +176,7 @@ export default async function TournamentPage({ params, searchParams }: { params:
 
         {t.isOrganizer && t.status !== "cancelled" && (
           <>
+            <FeedPanel t={t} />
             <SharePanel t={t} siteUrl={SITE_URL} />
             <OrganizerPanel t={t} venues={(venues ?? []).map((v) => v.name)} />
           </>
@@ -192,6 +195,12 @@ export default async function TournamentPage({ params, searchParams }: { params:
           </p>
         )}
       </div>
+      {user && !user.is_anonymous && (
+        <form action={signOut} className="mt-6 break-words text-center text-xs text-white/50">
+          Logged in as {user.email} · <button type="submit" className="py-1 underline">Sign out</button>
+        </form>
+      )}
+      <AccountSync userId={user?.id ?? null} />
       {live && !t.isOrganizer && !winner && <AutoRefresh />}
     </main>
   );

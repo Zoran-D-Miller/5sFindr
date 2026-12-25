@@ -142,16 +142,22 @@ export function TournamentForm({ venues, existing, onDone }: {
           maxLength={300} placeholder="SnapScan link, or bank + account number + branch code" />
       </Field>
 
-      <label className="flex cursor-pointer items-start gap-3">
-        <input type="checkbox" checked={listed} onChange={(e) => setListed(e.target.checked)}
-          className="mt-0.5 h-5 w-5 shrink-0 accent-pitch" />
-        <span>
-          <span className="block text-sm font-medium text-white/70">Show it in the feed</span>
-          <span className="mt-1 block text-xs text-white/40">
-            Anyone on 5sFindr can find it and enter a team. Untick to keep it to people with your link.
-          </span>
-        </span>
-      </label>
+      <fieldset className="rounded-2xl border border-pitch/40 bg-pitch/5 p-4">
+        <legend className="px-1 text-base font-bold">Who can find it?</legend>
+        <div className="space-y-2">
+          {([[true, "Everyone: show it in the feed", "Any player on 5sFindr can see it and enter a team."],
+            [false, "Only people with my link", "It won’t be in the feed. You share the link yourself."]] as const).map(([value, title, text]) => (
+            <label key={title} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${listed === value ? "border-pitch bg-pitch/10" : "border-ink-600"}`}>
+              <input type="radio" name="listed" checked={listed === value} onChange={() => setListed(value)}
+                className="mt-0.5 h-5 w-5 shrink-0 accent-pitch" />
+              <span>
+                <span className="block text-sm font-bold">{title}</span>
+                <span className="mt-0.5 block text-xs text-white/60">{text}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
       <button type="submit" disabled={pending || !!problem} className="btn-primary w-full disabled:opacity-60">

@@ -93,9 +93,9 @@ export async function updateSession(request: NextRequest) {
   }
 
   if (member && AUTH_PAGES.some((p) => path.startsWith(p))) {
-    const dest = request.nextUrl.clone();
-    dest.pathname = "/profile/edit";
-    return NextResponse.redirect(dest);
+    const next = sp.get("next") ?? "";
+    const ok = next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") && !AUTH_PAGES.some((p) => next.startsWith(p));
+    return NextResponse.redirect(new URL(ok ? next : "/profile/edit", request.nextUrl));
   }
 
   return response;

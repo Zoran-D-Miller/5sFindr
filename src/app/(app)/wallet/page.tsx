@@ -8,6 +8,7 @@ import { TokenLedger } from "@/components/wallet/TokenLedger";
 import { ReferralCard } from "@/components/wallet/ReferralCard";
 import { CommunityBanner } from "@/components/CommunityBanner";
 import type { Subscription, Token, TokenTransaction, Profile } from "@/lib/types";
+import { SITE_URL } from "@/lib/siteUrl";
 
 export default async function WalletPage() {
   if (!WALLET_ENABLED) redirect("/profile/edit");
@@ -40,7 +41,7 @@ export default async function WalletPage() {
       supabase.from("profiles").select("referral_code").eq("id", uid).single<Pick<Profile, "referral_code">>(),
     ]);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://5sfindr.com";
+  const siteUrl = SITE_URL;
 
   return (
     <div className="space-y-6">

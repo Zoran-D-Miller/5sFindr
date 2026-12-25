@@ -15,12 +15,20 @@ export type Result = { ok: boolean; error?: string };
 // Bump when the consent wording in TeamEntry.tsx or /privacy changes.
 const CONSENT_VERSION = "team-entry-2026-12";
 
+// The page can be out of date: someone logs in to another account in a second
+// tab, then taps a button here. Say which account they're on.
+async function explain(message: string): Promise<string> {
+  if (!message.includes("NOT_ORGANIZER")) return friendly(message);
+  const { data: { user } } = await createClient().auth.getUser();
+  return `You’re logged in as ${user?.email ?? "a guest"}. Log in with the account that made this tournament.`;
+}
+
 // Every rule (who may do what, limits, score order) is enforced in the database functions of migration 0033.
 async function call(slug: string, fn: string, args: Record<string, unknown>): Promise<Result> {
   const { error } = await createClient().rpc(fn, args);
   if (error) {
     console.error(`[tournament] ${fn}:`, error.message);
-    return { ok: false, error: friendly(error.message) };
+    return { ok: false, error: await explain(error.message) };
   }
   revalidatePath(`/t/${slug}`);
   return { ok: true };
@@ -56,7 +64,7 @@ export async function saveTournament(
   });
   if (error) {
     console.error("[tournament] save_tournament:", error.message);
-    return { ok: false, error: friendly(error.message) };
+    return { ok: false, error: await explain(error.message) };
   }
   revalidatePath(`/t/${slug}`);
   if (!existing) redirect(`/t/${slug}?new=1`);
@@ -130,11 +138,25 @@ export async function cancelTournament(slug: string, id: string) {
   return call(slug, "cancel_tournament", { p_id: id });
 }
 
+/** Show it in, or hide it from, everyone's feed. Everything else stays as it is. */
+export async function setListed(slug: string, listed: boolean): Promise<Result> {
+  const { data } = await createClient().rpc("get_tournament", { p_slug: slug });
+  const t = data as TournamentView | null;
+  if (!t?.isOrganizer) return { ok: false, error: await explain("NOT_ORGANIZER") };
+  const res = await call(slug, "save_tournament", {
+    p_id: t.id, p_name: t.name, p_venue: t.venue, p_starts_at: t.startsAt, p_max_teams: t.maxTeams, p_format: t.format,
+    p_group_count: t.groups, p_match_min: t.matchMin, p_pitches: t.pitches, p_entry_fee: t.entryFee,
+    p_payment_details: t.paymentDetails, p_listed: listed,
+  });
+  if (res.ok) revalidatePath("/feed");
+  return res;
+}
+
 /** One tap: random draw, all fixtures, kick-off order. Closes entries. */
 export async function makeFixtures(slug: string): Promise<Result> {
   const { data } = await createClient().rpc("get_tournament", { p_slug: slug });
   const t = data as TournamentView | null;
-  if (!t?.isOrganizer) return { ok: false, error: "Only the organiser can do that." };
+  if (!t?.isOrganizer) return { ok: false, error: await explain("NOT_ORGANIZER") };
   const problem = formatProblem(t.teams.length, t.format, t.groups);
   if (problem) return { ok: false, error: problem };
 

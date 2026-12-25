@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createEmailClient } from "@/lib/supabase/emailAuth";
 import { PRELAUNCH } from "@/lib/flags";
+import { SITE_URL } from "@/lib/siteUrl";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://5sfindr.com";
 
 function safeNext(next: FormDataEntryValue | null): string {
   const n = typeof next === "string" ? next : "";
@@ -31,9 +31,9 @@ function authErrorMessage(e: unknown): string {
 }
 
 export async function signIn(
-  _prev: { error?: string; offerLink?: boolean },
+  _prev: { error?: string; offer?: "link" | "password" },
   formData: FormData,
-): Promise<{ error?: string; offerLink?: boolean }> {
+): Promise<{ error?: string; offer?: "link" | "password" }> {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   if (!email || !password) return { error: "Email and password are required." };
@@ -42,8 +42,8 @@ export async function signIn(
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error?.code === "email_not_confirmed")
-      return { error: "Tap the link we emailed you first. Can’t find it?", offerLink: true };
-    if (error?.code === "invalid_credentials") return { error: "That email and password don’t match.", offerLink: true };
+      return { error: "Tap the link we emailed you first. Can’t find it?", offer: "link" };
+    if (error?.code === "invalid_credentials") return { error: "That email and password don’t match.", offer: "password" };
     if (error) return { error: error.message };
   } catch (e) {
     return { error: authErrorMessage(e) };
@@ -82,18 +82,19 @@ export async function signUp(
       password,
       options: {
         emailRedirectTo,
-        data: { name, phone_number: phone, referral_code: ref || null },
+        data: { name, phone_number: phone, referral_code: ref || null, has_password: true },
       },
     });
     if (error) return { error: error.message };
     if (!data.session) {
       // Supabase hides that an email already has an account (no error, no
-      // identities, no email sent). Send that person a sign-in link, and show
-      // everyone the same message so we don't reveal who has an account.
+      // identities, no email sent) and does NOT save the password they just typed.
+      // Send that person a link to choose a new one, and show everyone the same
+      // message so we don't reveal who has an account.
       if (data.user && !data.user.identities?.length) {
-        const again = await mailer.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo } });
+        const again = await mailer.auth.resetPasswordForEmail(email, { redirectTo: emailRedirectTo });
         if (again.error) {
-          console.error("[5sFindr] sign-in link for existing account failed:", again.error.message);
+          console.error("[5sFindr] password link for existing account failed:", again.error.message);
           return { error: "Couldn’t send the email. Try again in a minute." };
         }
       }
@@ -139,6 +140,47 @@ export async function sendMagicLink(
     return { error: authErrorMessage(e) };
   }
   return { sent: true };
+}
+
+// "Forgot password": emails a link that logs them in and opens /auth/password.
+export async function sendPasswordLink(
+  _prev: { error?: string; sent?: boolean },
+  formData: FormData,
+): Promise<{ error?: string; sent?: boolean }> {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Type your email first, then tap it again." };
+  try {
+    const { error } = await createEmailClient().auth.resetPasswordForEmail(email, {
+      redirectTo: callbackUrl(safeNext(formData.get("next"))),
+    });
+    if (error) {
+      console.error("[5sFindr] password link failed:", error.message);
+      return { error: "Couldn’t send the link. Try again in a minute." };
+    }
+  } catch (e) {
+    return { error: authErrorMessage(e) };
+  }
+  return { sent: true };
+}
+
+// Choose or change the password of the account that's logged in.
+export async function setPassword(_prev: { error?: string }, formData: FormData): Promise<{ error?: string }> {
+  const password = String(formData.get("password") ?? "");
+  if (password.length < 6) return { error: "Use at least 6 characters." };
+  try {
+    const supabase = createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user || user.is_anonymous) return { error: "You’re logged out. Go to Log in and send yourself a new link." };
+    let { error } = await supabase.auth.updateUser({ password, data: { has_password: true } });
+    // Typed the password they already have: that's fine, it works.
+    if (error?.code === "same_password") ({ error } = await supabase.auth.updateUser({ data: { has_password: true } }));
+    if (error?.code === "reauthentication_needed")
+      return { error: "For safety, log out, tap “Forgot password?” and use the link we email you." };
+    if (error) return { error: error.message };
+  } catch (e) {
+    return { error: authErrorMessage(e) };
+  }
+  redirect(safeNext(formData.get("next")));
 }
 
 export async function signOut(): Promise<void> {
