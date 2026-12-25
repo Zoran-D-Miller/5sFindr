@@ -48,3 +48,8 @@ cinematic/**/clips/*
 Aerial footage *.mp4
 # per-week posting bundles (big PNG/MP4 copies for manual upload)
 **/TO-POST/
+
+# Ads (content/ads/<slug>/): the raw source clips and their notes stay local; the luvvoice end line is kept
+# because no script can rebuild it.
+ads/*/source/
+!ads/*/vo/*.wav

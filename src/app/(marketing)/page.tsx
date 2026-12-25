@@ -1,9 +1,12 @@
 import { headers } from "next/headers";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
 import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
 import { ClaimDemo } from "@/components/landing/ClaimDemo";
 import { AreaBoard } from "@/components/unlock/AreaBoard";
 import { UNLOCK } from "@/lib/areas";
+import { PRELAUNCH } from "@/lib/flags";
 import { getAreaProgress } from "@/server/areaProgress";
 
 // Pre-launch landing page, "Open door, inner circle" (GROWTH-STRATEGY.md §6a):
@@ -15,11 +18,16 @@ export default async function LandingPage({
 }: {
   searchParams: { ref?: string; utm_source?: string };
 }) {
+  // Members (and the installed app, which opens "/") go straight to their games.
+  const { data: { user } } = await createClient().auth.getUser();
+  if (user && !user.is_anonymous) redirect("/feed");
+
   const host = headers().get("host") ?? "5sfindr.com";
   const siteUrl = `${host.startsWith("localhost") ? "http" : "https"}://${host}`;
   const refCode = searchParams.ref?.replace(/[^a-zA-Z0-9]/g, "").slice(0, 12) || undefined;
   const source = searchParams.utm_source?.slice(0, 120) || undefined;
-  const areas = await getAreaProgress();
+  // "Areas open at N players" is only true while the feed is closed.
+  const areas = PRELAUNCH ? await getAreaProgress() : null;
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pb-16 pt-6 sm:max-w-xl">
@@ -43,18 +51,44 @@ export default async function LandingPage({
         </p>
       </section>
 
-      <div className="mt-8">
-        <ClaimDemo />
+      <div className="mt-6 space-y-3">
+        {PRELAUNCH ? (
+          <a href="#claim" className="btn-primary block text-center" data-umami-event="landing-claim">
+            Claim your spot
+          </a>
+        ) : (
+          <Link href="/feed" className="btn-primary block text-center" data-umami-event="landing-view-games">
+            View games
+          </Link>
+        )}
+        <div className={`grid gap-3 ${PRELAUNCH ? "" : "grid-cols-2"}`}>
+          {!PRELAUNCH && (
+            <Link href="/signup?next=/feed" className="btn-outline text-center" data-umami-event="landing-signup">
+              Sign up free
+            </Link>
+          )}
+          <Link href="/login?next=/feed" className="btn-outline text-center" data-umami-event="landing-login">
+            Log in
+          </Link>
+        </div>
       </div>
 
-      <div className="mt-6">
-        <a href="#claim" className="btn-primary block" data-umami-event="landing-claim">
-          Claim your spot
-        </a>
-        <p className="mt-2 text-center text-meta text-white/45">
-          Free. Founding members are numbered and get Premium free for their first year.
-        </p>
-      </div>
+      <section className="mt-8">
+        <h2 className="text-center text-body font-bold">Running something? Set it up now, free.</h2>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <Link href="/organise?for=game" className="btn-outline px-2 text-center text-sm" data-umami-event="landing-organise-game">
+            Post a game
+          </Link>
+          <Link href="/organise?for=tournament" className="btn-outline px-2 text-center text-sm" data-umami-event="landing-organise-tournament">
+            Run a tournament
+          </Link>
+        </div>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="mb-4 font-display text-title font-extrabold uppercase tracking-wide">How it works</h2>
+        <ClaimDemo />
+      </section>
 
       {areas && (
         <section className="mt-14">
@@ -70,14 +104,14 @@ export default async function LandingPage({
       )}
 
       <section id="claim" className="mt-14 scroll-mt-6">
-        <h2 className="font-display text-title font-extrabold uppercase tracking-wide">Claim your spot</h2>
+        <h2 className="font-display text-title font-extrabold uppercase tracking-wide">Be a Founding Member</h2>
         <p className="mb-4 mt-1 text-body text-white/55">
-          Tell us where you play. You get your Founding Member number and a link to bring your mates.
+          Tell us where you play. You get your number, Premium free for your first year and a link to bring your mates.
         </p>
-        <WaitlistForm refCode={refCode} source={source} siteUrl={siteUrl} />
+        <WaitlistForm refCode={refCode} source={source} siteUrl={siteUrl} feedOpen={!PRELAUNCH} />
         <p className="mt-4 text-center text-sm text-white/60">
           Run a regular game?{" "}
-          <Link href="/organise" className="font-semibold text-pitch underline">
+          <Link href="/organise?for=game" className="font-semibold text-pitch underline">
             Post it now, free
           </Link>
         </p>

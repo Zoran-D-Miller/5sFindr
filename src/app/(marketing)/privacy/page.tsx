@@ -89,6 +89,10 @@ export default function PrivacyPage() {
           <List>
             <li>the games you join, and whether the organiser ticked you as there</li>
             <li>
+              the tournament teams you enter. Anyone with the tournament’s link sees the team name; only the
+              organiser sees your name and WhatsApp number
+            </li>
+            <li>
               a “first game in Cape Town” tag, only if you add it to a game. People on that game can see it
               next to your name.
             </li>

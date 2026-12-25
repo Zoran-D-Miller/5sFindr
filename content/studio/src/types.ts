@@ -45,10 +45,12 @@ export type Visual =
   | { kind: "still"; src: string; speaker?: string; zoom?: "in" | "out"; focusY?: number }
   | { kind: "map"; areas: { name: string; now: number; goal: number }[]; title?: string };
 
-// A sound-design cue: a name from the week's sfx library ("crt-on", "dialup", "im-alert" … see VOICE.md) or a path
-// in the week folder, played `at` seconds after its segment starts (default 0; negative = before the segment ends)
-// at `vol` (default 0.7). No music.
+// A sound-design cue: a name from the week's sfx library ("swiss-tick", "swiss-glass", "swiss-lock" … see VOICE.md)
+// or a path in the week folder, played `at` seconds after its segment starts (default 0; negative = before the
+// segment ends) at `vol` (default 0.7). With sfxSet "swiss", old retro names ("crt-on", "im-alert" …) play their
+// swiss equivalent (SFX_SWISS_FOR in short/Short.tsx). No music.
 export type Sfx = string | { src: string; at?: number; vol?: number };
+export type SfxSet = "swiss" | "retro";
 
 export type Beat = {
   visual: Visual;
@@ -67,9 +69,11 @@ export type ShortProps = {
   hook: { text: string; sub?: string; vo?: string; voText?: string; minSec?: number; sfx?: Sfx[] }; // on screen from frame 0
   beats: Beat[];
   end?: { line?: string; cta?: string; vo?: string; voText?: string; sfx?: Sfx[] };
-  bed?: string; // optional room-tone file in the week folder, dipped under the voice (voice.json "bed": "machine")
+  bed?: string; // optional room-tone file in the week folder, dipped under the voice (voice.json "bed": "air" | "machine")
+  sfxSet?: SfxSet; // which library the week's sfx/ holds; voice.mjs sets it. Unset = "retro" (weeks voiced before Dec 2026)
   gapSec?: number; // pause after each voice line before the next beat (default 0.35; voice.mjs sets the week's value)
-  aiVoice?: boolean; // voice lines are AI: shows the "AI voice" chip; queue.mjs sets the AI label
+  aiVoice?: boolean; // voice lines are AI: queue.mjs sets the platform AI flag (IG "AI info", TikTok reminder)
+  aiChip?: boolean; // show the on-screen "AI voice" chip (off by default since 24 Dec 2026: Zoran dropped visible labels)
   voice?: string; // which voice made them, e.g. "Chatterbox (bm_george timbre)" (set by scripts/voice.mjs)
   cast?: Record<string, string>; // skits: character name → Kokoro voice id, e.g. { "Rashaad": "bm_daniel" }
   subs?: "yellow"; // skit-style subtitles

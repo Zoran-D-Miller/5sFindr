@@ -87,7 +87,6 @@ function sastIso(day, hhmm, minusMin = 0) {
   return local.toISOString().slice(0, 16) + ":00+02:00";
 }
 
-const AI_LINE = "AI voiceover.";
 const postsDir = path.join(weekDir, "posts");
 const items = [];
 const warnings = [];
@@ -128,7 +127,7 @@ for (const slug of fs.readdirSync(postsDir).sort()) {
       warnings.push(`${slug}: no ${platform} caption, skipped`);
       continue;
     }
-    const body = ai ? `${cap.text}\n\n${AI_LINE}` : cap.text;
+    const body = cap.text; // no "AI voiceover." caption line since 24 Dec 2026; ai_label still sets the platform flag
     const at = sastIso(day, time);
     items.push({
       id: `${week}/${num}/${platform}`,

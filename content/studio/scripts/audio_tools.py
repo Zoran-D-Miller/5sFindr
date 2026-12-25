@@ -15,11 +15,16 @@ CRT's whine, mains hum).
                                        lines only glitch where the script marks a word with ~tildes~.
                                        Prints one JSON line per job: check score, what was heard, glitches applied.
   check   [{"file", "text"}]           Transcript check only (used when "robot" is off).
-  sfx     {"dir"}                      Writes the retro-tech effect library (sfx/<name>.wav, 48 kHz mono): crt-on,
-                                       crt-off, static-hit, glitch-burst, dialup, im-alert, hdd-seek, servo, relay,
+  sfx     {"dir", "set"}               Writes an effect library (sfx/<name>.wav, 48 kHz mono). Default set "swiss"
+                                       (the house sound since Dec 2026: original console-era UI sounds, glassy
+                                       blips, swooshes, booms, big dark reverb): swiss-tick,
+                                       swiss-pulse, swiss-air, swiss-out, swiss-glass, swiss-scan, swiss-lock.
+                                       "set": "retro" writes the old early-2000s library instead: crt-on, crt-off,
+                                       static-hit, glitch-burst, dialup, im-alert, hdd-seek, servo, relay,
                                        alien-sweep, data-chirp, power-down.
-  bed     {"out", "sec"}               "machine" room tone for under the voice: fan noise, 50 Hz mains hum, CRT
-                                       whine, a hard drive ticking now and then, rare data chirps. No rhythm.
+  bed     {"out", "sec", "kind"}       Room tone for under the voice. "air" (default): clean, near-still air, no hum,
+                                       no clicks. "machine" (old retro bed): fan noise, 50 Hz mains hum, CRT whine,
+                                       a hard drive ticking now and then, rare data chirps. No rhythm in either.
 
 pedalboard (Spotify, GPL-3.0) and faster-whisper (MIT) are used as tools only; nothing of them ends up in the posts.
 """
@@ -494,6 +499,151 @@ def sfx_power_down(rng):
     return _peak(_fade(out), -6)
 
 
+# ---------------------------------------------------------------- "swiss" set (Dec 2026): console-era futurism
+# Zoran's direction (24 Dec 2026): "like early-2000s Xbox 360 / Halo sound effects: nostalgic, minimal, futuristic".
+# So: glassy UI blips, soft blade swooshes, deep menu booms and energy swells, all sitting in a big, dark, spacious
+# reverb, the thing that made that era's menus feel huge. Every sound is original synthesis: nothing is copied or
+# sampled from any game or console. Still no music: no melodies, no beats; tonal parts are glides or inharmonic
+# partials, never notes. The default set (`{"set": "retro"}` for the old CRT/dial-up one). Names stay swiss-* so
+# older props and the alias map keep working.
+
+
+def _sweep_lp(x, f0, f1, r=SR):
+    """One-pole low-pass whose cutoff glides from f0 to f1 (log) across the clip."""
+    fc = np.geomspace(f0, f1, len(x))
+    a = 1 - np.exp(-2 * np.pi * fc / r)
+    y = np.empty_like(x)
+    acc = 0.0
+    for i in range(len(x)):
+        acc += a[i] * (x[i] - acc)
+        y[i] = acc
+    return y
+
+
+def _sweep_band(x, f0, f1, r=SR):
+    """A band of noise whose centre glides from f0 to f1: two gliding low-passes, one an octave under the other."""
+    return _sweep_lp(x, f0 * 1.5, f1 * 1.5, r) - _sweep_lp(x, f0 * 0.5, f1 * 0.5, r)
+
+
+def _glide(f0, f1, sec, r=SR):
+    """Phase of a sine gliding f0 → f1 (exponential)."""
+    f = f0 * (f1 / f0) ** (np.arange(int(sec * r)) / (sec * r))
+    return 2 * np.pi * np.cumsum(f) / r
+
+
+def _space(x, tail=1.2, decay=0.35, mix=0.35, lp=6000, pre=0.015, seed=7, r=SR):
+    """The big, dark room every console menu of that era lived in: x convolved with a synthetic decaying-noise
+    impulse (pre-delay, a few early reflections, low-passed tail), mixed under the dry sound. Adds `tail` seconds."""
+    rng = np.random.default_rng(seed)
+    n = int(tail * r)
+    t = np.arange(n) / r
+    ir = rng.standard_normal(n) * np.exp(-t / decay)
+    ir[: int(pre * r)] = 0
+    for d, g in ((0.019, 0.5), (0.031, 0.35), (0.047, 0.25)):  # early reflections
+        ir[int(d * r)] += g * 4
+    ir = _filt(ir, r, hp=120, lp=lp)
+    ir /= np.sqrt((ir**2).sum()) + 1e-9
+    dry = np.concatenate([x, np.zeros(n, dtype=x.dtype)])
+    m = len(dry) + n
+    wet = np.fft.irfft(np.fft.rfft(dry, m) * np.fft.rfft(ir, m), m)[: len(dry)]
+    wet *= np.sqrt((dry**2).sum() / ((wet**2).sum() + 1e-12))
+    return ((1 - mix) * dry + mix * wet).astype(np.float32)
+
+
+def sfx_swiss_tick(rng):
+    """UI blade select: a tiny glassy blip that drops in pitch, a click, a short shiny tail."""
+    sec = 0.04
+    t = _t(sec)
+    blip = np.sin(_glide(3400, 2300, sec)) * np.exp(-t / 0.009)
+    out = blip * 0.7
+    _place(out, _click(rng, ms=3, hp=3000) * 0.5, 0)
+    return _peak(_fade(_space(_fade(out, fi=0.0005, fo=0.004), tail=0.5, decay=0.12, mix=0.3, lp=9000)), -10)
+
+
+def sfx_swiss_pulse(rng):
+    """Menu boom: a deep sub drop with a soft noise thump, ringing out in a dark hall."""
+    sec = 0.6
+    t = _t(sec)
+    sub = np.sin(_glide(62, 36, sec)) * np.minimum(1, t / 0.003) * np.exp(-t / 0.18)
+    thump = _filt(rng.standard_normal(len(t)), SR, lp=400) * np.exp(-t / 0.04) * 0.6
+    return _peak(_fade(_space(_fade(sub + thump), tail=1.4, decay=0.55, mix=0.4, lp=1500)), -6)
+
+
+def sfx_swiss_air(rng):
+    """Blade swoosh in: a band of air sliding up and stopping clean, a faint shimmer on top."""
+    sec = 0.45
+    t = _t(sec)
+    noise = rng.standard_normal(len(t))
+    x = _sweep_band(noise, 350, 5200)
+    shimmer = _filt(rng.standard_normal(len(t)), SR, hp=6000, lp=9000) * 0.05
+    env = (t / sec) ** 1.3 * np.minimum(1, (sec - t) / 0.03)
+    x = _filt((x + shimmer) * env, SR, lp=6500)
+    return _peak(_fade(_space(x.astype(np.float32), tail=0.8, decay=0.25, mix=0.3, lp=5000)), -12)
+
+
+def sfx_swiss_out(rng):
+    """Blade swoosh out: air sliding down, landing on a soft low thud, fading into the room."""
+    sec = 0.6
+    t = _t(sec)
+    x = _sweep_band(rng.standard_normal(len(t)), 4200, 260) * np.minimum(1, t / 0.02) * (1 - t / sec) ** 1.2
+    x = _filt(x, SR, lp=5500)
+    thud = np.zeros_like(t)
+    tt = _t(0.25)
+    _place(thud, np.sin(_glide(70, 40, 0.25)) * np.exp(-tt / 0.07) * 0.5, sec - 0.3)
+    return _peak(_fade(_space(_fade(x + thud), tail=1.0, decay=0.4, mix=0.35, lp=3000)), -14)
+
+
+def sfx_swiss_glass(rng):
+    """Glassy confirm: two quick bubbly pings (each bends up as it starts), inharmonic like struck glass, never a
+    chord, in a bright tail."""
+    def ping(base, sec=0.35):
+        t = _t(sec)
+        bend = np.minimum(1, t / 0.012) * 0.06 + 0.94  # a little "bwip" up into the pitch
+        parts = [(1.0, 1.0, 0.09), (2.76, 0.35, 0.05), (5.40, 0.15, 0.025)]
+        x = sum(a * np.sin(2 * np.pi * np.cumsum(base * k * bend) / SR) * np.exp(-t / d) for k, a, d in parts)
+        return x * np.minimum(1, t / 0.0015)
+
+    out = np.zeros(int(0.45 * SR), dtype=np.float32)
+    _place(out, ping(1850), 0)
+    _place(out, ping(1850 * 1.37) * 0.8, 0.075)  # 1.37: deliberately not a musical interval
+    return _peak(_fade(_space(_fade(out), tail=0.9, decay=0.3, mix=0.35, lp=10000)), -15)
+
+
+def sfx_swiss_scan(rng):
+    """HUD scan: a soft ring-modulated glide with an airy band riding along, very quiet."""
+    sec = 0.9
+    t = _t(sec)
+    tone = np.sin(_glide(700, 2100, sec)) * np.sin(2 * np.pi * 37 * t)
+    air = _filt(_sweep_band(rng.standard_normal(len(t)), 900, 4500), SR, lp=6000) * 0.4
+    env = np.sin(np.pi * t / sec) ** 2
+    return _peak(_fade(_space(((tone * 0.6 + air) * env).astype(np.float32), tail=0.9, decay=0.3, mix=0.35, lp=5000)), -17)
+
+
+def sfx_swiss_lock(rng):
+    """Energy lock: a short rising swell of filtered energy that snaps shut on a click and a sub boom."""
+    sec = 0.38
+    t = _t(sec)
+    saw = 2 * ((np.cumsum(90 * (1 + t / sec)) / SR) % 1) - 1  # a buzzy glide underneath, filtered to a hum
+    swell = _filt(_sweep_lp(rng.standard_normal(len(t)) * 0.4 + saw * 0.6, 200, 3000), SR, lp=4000) * (t / sec) ** 2
+    out = np.zeros(int(0.9 * SR), dtype=np.float32)
+    _place(out, swell.astype(np.float32), 0)
+    st = _t(0.5)
+    _place(out, (np.sin(_glide(60, 38, 0.5)) * np.exp(-st / 0.12)).astype(np.float32) * 0.9, sec)
+    _place(out, _filt(_click(rng, ms=3, hp=2500), SR, lp=7000) * 0.6, sec)
+    return _peak(_fade(_space(_fade(out), tail=1.0, decay=0.4, mix=0.35, lp=4000)), -6)
+
+
+SFX_SWISS = {
+    "swiss-tick": sfx_swiss_tick,
+    "swiss-pulse": sfx_swiss_pulse,
+    "swiss-air": sfx_swiss_air,
+    "swiss-out": sfx_swiss_out,
+    "swiss-glass": sfx_swiss_glass,
+    "swiss-scan": sfx_swiss_scan,
+    "swiss-lock": sfx_swiss_lock,
+}
+
+
 SFX = {
     "crt-on": sfx_crt_on,
     "crt-off": sfx_crt_off,
@@ -512,14 +662,42 @@ SFX = {
 
 def sfx(job):
     os.makedirs(job["dir"], exist_ok=True)
-    for name, fn in SFX.items():
+    lib = SFX if job.get("set") == "retro" else SFX_SWISS
+    for name, fn in lib.items():
         sf.write(os.path.join(job["dir"], f"{name}.wav"), fn(np.random.default_rng(_seed(name))), SR, subtype="PCM_16")
-    print(json.dumps({"dir": job["dir"], "sfx": list(SFX)}), flush=True)
+    print(json.dumps({"dir": job["dir"], "sfx": list(lib)}), flush=True)
+
+
+def _to_lufs(out, target):
+    try:
+        import pyloudnorm as pyln
+
+        return out * 10 ** ((target - pyln.Meter(SR).integrated_loudness(out)) / 20)
+    except ImportError:
+        return out * (0.1 / np.sqrt((out**2).mean()))
+
+
+def bed_air(sec):
+    """Swiss room tone: soft, dark air that breathes very slowly. No hum, no whine, no clicks, nothing you could tap
+    along to. It should read as "an expensive, quiet room", not as a sound."""
+    rng = np.random.default_rng(49)
+    n = int(sec * SR)
+    t = np.arange(n) / SR
+    white = rng.standard_normal(n)
+    air = _filt(white, SR, hp=120, lp=2400, order=1)
+    sheen = _filt(white, SR, hp=6000, lp=12000, order=1) * 0.08
+    drift = 1 + 0.12 * np.sin(2 * np.pi * 0.071 * t) + 0.06 * np.sin(2 * np.pi * 0.023 * t + 1.3)  # slow, never periodic together
+    out = ((air + sheen) * drift).astype(np.float32)
+    out *= np.minimum(1, t / 0.6).astype(np.float32)
+    return _to_lufs(out, -24)
 
 
 def bed(job):
-    """Machine room tone. Irregular on purpose: no beat, no pulse, nothing you could tap along to."""
+    """Room tone under the voice. Irregular on purpose: no beat, no pulse, nothing you could tap along to."""
     sec = float(job.get("sec", 60))
+    if job.get("kind", "air") == "air":
+        sf.write(job["out"], np.clip(bed_air(sec), -0.89, 0.89).astype(np.float32), SR, subtype="PCM_16")
+        return
     rng = np.random.default_rng(48)
     n = int(sec * SR)
     t = np.arange(n) / SR
@@ -539,12 +717,7 @@ def bed(job):
         fx = sfx_hdd_seek(rng) * 0.25 if pick < 0.6 else sfx_relay(rng) * 0.2 if pick < 0.85 else sfx_data_chirp(rng) * 0.12
         _place(out, fx, at)
     out *= np.minimum(1, t / 0.4).astype(np.float32)
-    try:
-        import pyloudnorm as pyln
-
-        out *= 10 ** ((-18 - pyln.Meter(SR).integrated_loudness(out)) / 20)
-    except ImportError:
-        out *= 0.1 / np.sqrt((out**2).mean())
+    out = _to_lufs(out, -18)
     sf.write(job["out"], np.clip(out, -0.89, 0.89).astype(np.float32), SR, subtype="PCM_16")
 
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useFormState, useFormStatus } from "react-dom";
-import { signIn, signUp } from "@/server/actions/auth";
+import { sendMagicLink, signIn, signUp } from "@/server/actions/auth";
 import { PasswordInput } from "./PasswordInput";
 import { PasswordlessOptions } from "./PasswordlessOptions";
 import { FEATURES } from "@/lib/flags";
@@ -32,9 +32,35 @@ export function AuthForm({
   allowNew?: boolean;
   notice?: string;
 }) {
-  const action = mode === "signup" ? signUp : signIn;
-  const [state, formAction] = useFormState(action, {});
+  const [login, loginAction] = useFormState(signIn, {});
+  const [signup, signupAction] = useFormState(signUp, {});
+  const [link, linkAction] = useFormState(sendMagicLink, {});
   const isSignup = mode === "signup";
+  const error = isSignup ? signup.error : (link.error ?? login.error);
+  const sent = signup.sentTo || link.sent;
+  const keepNext = next ? `?next=${encodeURIComponent(next)}` : ""; // switching form keeps where you were going
+
+  if (sent) {
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-12">
+        <Link href="/" className="mb-8 text-center text-xl font-extrabold tracking-tight">
+          5s<span className="text-pitch">Findr</span>
+        </Link>
+        <h1 className="text-2xl font-black tracking-tight">One more step: check your email</h1>
+        <p className="mt-3 text-white/70" role="status">
+          {signup.sentTo ? (
+            <>We sent a link to <strong className="break-words text-white">{signup.sentTo}</strong>. Tap it and you’re in.</>
+          ) : (
+            "If that email has a profile, a sign-in link is on its way. Tap it and you’re in."
+          )}
+        </p>
+        <p className="mt-3 text-sm text-white/50">
+          Nothing after a minute? Look in spam.
+          {signup.sentTo && " Had a profile with this email already? The link logs you in to it, and your old password stays the same."}
+        </p>
+      </main>
+    );
+  }
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-12">
@@ -55,7 +81,7 @@ export function AuthForm({
 
       <PasswordlessOptions next={next} allowGoogle={allowNew} />
 
-      <form action={formAction} className="mt-3 space-y-3">
+      <form action={isSignup ? signupAction : loginAction} className="mt-3 space-y-3">
         {isSignup && (
           <input
             name="name"
@@ -93,7 +119,12 @@ export function AuthForm({
         {next && <input type="hidden" name="next" value={next} />}
         {isSignup && <input type="hidden" name="ref" value={defaultRef ?? ""} />}
 
-        {state?.error && <p className="text-sm text-red-400">{state.error}</p>}
+        {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+        {!isSignup && login.offerLink && (
+          <button type="submit" formAction={linkAction} formNoValidate className="btn-outline w-full">
+            Email me a sign-in link instead
+          </button>
+        )}
 
         <div className="pt-1">
           <SubmitButton label={isSignup ? "Get started free" : "Log in"} />
@@ -104,14 +135,14 @@ export function AuthForm({
         {isSignup ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-pitch">
+            <Link href={`/login${keepNext}`} className="font-semibold text-pitch">
               Log in
             </Link>
           </>
         ) : (
           <>
             New here?{" "}
-            <Link href="/signup" className="font-semibold text-pitch">
+            <Link href={`/signup${keepNext}`} className="font-semibold text-pitch">
               Create a profile
             </Link>
           </>
