@@ -1,0 +1,69 @@
+{
+  "src": "source/Playing_vs_Watching_Football_Short.mp4",
+  "format": "9x16",
+  "segments": [
+    {
+      "from": 0,
+      "to": 8.4
+    },
+    {
+      "from": 25.9,
+      "to": 29.5
+    }
+  ],
+  "hook": {
+    "kicker": "Munich · 48.14° N, 11.58° E · 2006",
+    "lines": [
+      "Watching is",
+      "the *dangerous*",
+      "part."
+    ],
+    "sec": 1.2
+  },
+  "end": {
+    "kicker": "Cape Town · 33.92° S, 18.42° E",
+    "headline": [
+      "Start the",
+      "game",
+      "*yourself.*"
+    ],
+    "cta": "Post your game free",
+    "site": "5sfindr.com/organise",
+    "plain": "Free 5-a-side in Cape Town",
+    "vo": "vo/endline-short.wav",
+    "voAt": 0.3,
+    "sec": 3.0
+  },
+  "sfx": [
+    {
+      "src": "swiss-lock",
+      "at": 0,
+      "vol": 0.5
+    },
+    {
+      "src": "swiss-tick",
+      "at": 1.2,
+      "vol": 0.45
+    },
+    {
+      "src": "swiss-tick",
+      "at": 8.4,
+      "vol": 0.55
+    },
+    {
+      "src": "swiss-lock",
+      "at": 12.0,
+      "vol": 0.7
+    },
+    {
+      "src": "swiss-glass",
+      "at": 12.38,
+      "vol": 0.3
+    },
+    {
+      "src": "swiss-out",
+      "at": -0.8,
+      "vol": 0.45
+    }
+  ]
+}

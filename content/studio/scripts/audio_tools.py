@@ -494,6 +494,95 @@ def sfx_power_down(rng):
     return _peak(_fade(out), -6)
 
 
+# ---------------------------------------------------------------- "swiss" set (Dec 2026): minimal Cyber Swiss Futurism
+# Zoran's new direction: fewer, cleaner, more expensive-sounding cues. Precise ticks, soft air, sub pulses and one
+# glassy confirmation. Still no music: no melodies, no beats, and the one tonal cue (glass) uses inharmonic partials,
+# like a struck plate, not a note. Written with `{"set": "swiss"}`, named swiss-*.
+
+
+def _sweep_lp(x, f0, f1, r=SR):
+    """One-pole low-pass whose cutoff glides from f0 to f1 (log) across the clip."""
+    fc = np.geomspace(f0, f1, len(x))
+    a = 1 - np.exp(-2 * np.pi * fc / r)
+    y = np.empty_like(x)
+    acc = 0.0
+    for i in range(len(x)):
+        acc += a[i] * (x[i] - acc)
+        y[i] = acc
+    return y
+
+
+def sfx_swiss_tick(rng):
+    t = _t(0.03)
+    blip = np.sin(2 * np.pi * 5600 * t) * np.exp(-t / 0.0025)
+    out = np.zeros_like(t)
+    _place(out, _click(rng, ms=4, hp=3500) * 0.8, 0)
+    return _peak(_fade(out + blip * 0.6, fi=0.0005, fo=0.005), -10)
+
+
+def sfx_swiss_pulse(rng):
+    t = _t(0.5)
+    f = 54 * np.exp(-t * 0.6)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.18 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    env = np.minimum(1, t / 0.004) * np.exp(-t / 0.13)
+    return _peak(_fade(body * env), -6)
+
+
+def sfx_swiss_air(rng):
+    sec = 0.7
+    t = _t(sec)
+    noise = _filt(rng.standard_normal(len(t)), SR, hp=300, order=1)
+    x = _sweep_lp(noise, 500, 7000)
+    env = (t / sec) ** 1.6 * np.minimum(1, (sec - t) / 0.06)
+    return _peak(_fade(x * env), -12)
+
+
+def sfx_swiss_out(rng):
+    sec = 0.8
+    t = _t(sec)
+    noise = _filt(rng.standard_normal(len(t)), SR, hp=200, order=1)
+    x = _sweep_lp(noise, 6000, 300)
+    env = np.minimum(1, t / 0.03) * (1 - t / sec) ** 1.5
+    return _peak(_fade(x * env), -14)
+
+
+def sfx_swiss_glass(rng):
+    t = _t(0.7)
+    base = 2350
+    parts = [(1.0, 1.0, 0.32), (2.76, 0.45, 0.16), (5.40, 0.22, 0.08), (8.93, 0.08, 0.04)]
+    x = sum(a * np.sin(2 * np.pi * base * k * t) * np.exp(-t / d) for k, a, d in parts)
+    x *= np.minimum(1, t / 0.002)
+    return _peak(_fade(x), -15)
+
+
+def sfx_swiss_scan(rng):
+    sec = 0.9
+    t = _t(sec)
+    noise = _filt(rng.standard_normal(len(t)), SR, hp=1200, order=1)
+    x = _sweep_lp(noise, 1500, 11000)
+    env = np.sin(np.pi * t / sec) ** 2
+    return _peak(_fade(x * env), -17)
+
+
+def sfx_swiss_lock(rng):
+    out = np.zeros(int(0.5 * SR), dtype=np.float32)
+    _place(out, sfx_swiss_pulse(rng) * 0.8, 0)
+    _place(out, sfx_swiss_tick(rng) * 1.0, 0)
+    _place(out, sfx_swiss_tick(rng) * 0.45, 0.065)
+    return _peak(_fade(out), -6)
+
+
+SFX_SWISS = {
+    "swiss-tick": sfx_swiss_tick,
+    "swiss-pulse": sfx_swiss_pulse,
+    "swiss-air": sfx_swiss_air,
+    "swiss-out": sfx_swiss_out,
+    "swiss-glass": sfx_swiss_glass,
+    "swiss-scan": sfx_swiss_scan,
+    "swiss-lock": sfx_swiss_lock,
+}
+
+
 SFX = {
     "crt-on": sfx_crt_on,
     "crt-off": sfx_crt_off,
@@ -512,9 +601,10 @@ SFX = {
 
 def sfx(job):
     os.makedirs(job["dir"], exist_ok=True)
-    for name, fn in SFX.items():
+    lib = SFX_SWISS if job.get("set") == "swiss" else SFX
+    for name, fn in lib.items():
         sf.write(os.path.join(job["dir"], f"{name}.wav"), fn(np.random.default_rng(_seed(name))), SR, subtype="PCM_16")
-    print(json.dumps({"dir": job["dir"], "sfx": list(SFX)}), flush=True)
+    print(json.dumps({"dir": job["dir"], "sfx": list(lib)}), flush=True)
 
 
 def bed(job):

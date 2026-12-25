@@ -5,6 +5,8 @@ import { Short, calculateShortMetadata, FPS, type ShortRenderProps } from "./sho
 import { Cinematic, calculateCinematicMetadata, CINE_FPS } from "./cinematic/Cinematic";
 import { sampleCarousel, sampleCinematic, sampleShort } from "./samples";
 import type { CarouselProps, CinematicProps } from "./types";
+import { LowPolyTrial, calculateLowPolyMetadata, LP_FPS, type LowPolyProps } from "./lowpoly/LowPolyTrial";
+import { sampleLowPoly } from "./lowpoly/sample";
 
 export const Root: React.FC = () => (
   <>
@@ -31,6 +33,17 @@ export const Root: React.FC = () => (
       durationInFrames={300}
       defaultProps={sampleCinematic}
       calculateMetadata={calculateCinematicMetadata}
+    />
+    {/* A finished external edit wrapped in the brand look (content/ads/<slug>/props*.json), 9:16 / 4:5 / 1:1 */}
+    <Composition
+      id="LowPolyTrial"
+      component={LowPolyTrial as React.FC<LowPolyProps>}
+      width={1080}
+      height={1920}
+      fps={LP_FPS}
+      durationInFrames={300}
+      defaultProps={sampleLowPoly}
+      calculateMetadata={calculateLowPolyMetadata}
     />
   </>
 );
