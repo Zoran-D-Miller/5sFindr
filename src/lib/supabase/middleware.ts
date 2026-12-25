@@ -8,7 +8,7 @@ type CookieToSet = { name: string; value: string; options: CookieOptions };
 // (/feed, /matches/[id], /leaderboard, /m/* invites) is public; the auth wall
 // triggers on Wallet, Profile, and Post-a-Match. Join-a-match is guarded
 // in-page (login CTA) and by RLS.
-const PROTECTED = ["/wallet", "/profile", "/matches/new", "/sessions/new", "/admin"];
+const PROTECTED = ["/wallet", "/profile", "/matches/new", "/sessions/new", "/tournaments/new", "/admin"];
 const AUTH_PAGES = ["/login", "/signup"];
 
 // Pre-launch, signed-out visitors only reach these (plus / and files such as
@@ -16,10 +16,10 @@ const AUTH_PAGES = ["/login", "/signup"];
 // /login stays open so existing accounts can still sign in and use the app.
 // /m/<slug> invites and /organise are the S3 soft launch: anyone with a game's
 // link can join it, and organisers can sign up. The feed stays closed.
-const PRELAUNCH_OPEN = ["/privacy", "/terms", "/login", "/offline", "/api/", "/auth/", "/m/", "/organise"];
+const PRELAUNCH_OPEN = ["/privacy", "/terms", "/login", "/offline", "/api/", "/auth/", "/m/", "/t/", "/organise"];
 // Guests (Supabase anonymous sign-in) only ever need their game and the
 // sign-in callback; everything else treats them as signed out.
-const GUEST_OPEN = ["/matches/", "/m/", "/auth/"];
+const GUEST_OPEN = ["/matches/", "/m/", "/t/", "/auth/"];
 const FILE_PATH = /\.[a-z0-9]+$/i;
 
 // Refreshes the Supabase session cookie on every request AND enforces

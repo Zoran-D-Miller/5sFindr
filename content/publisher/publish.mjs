@@ -152,7 +152,7 @@ async function instagram(item, entry, save, log) {
   await igWait(entry.container_id, log);
   const { id } = await graph("POST", `${ig}/media_publish`, { creation_id: entry.container_id });
   const { permalink } = await graph("GET", id, { fields: "permalink" }).catch(() => ({}));
-  return { status: "published", platform_id: id, permalink, ai_label: item.ai_label ? (env.META_AI_FLAG === "off" ? "caption + on-screen chip" : "is_ai_generated") : null };
+  return { status: "published", platform_id: id, permalink, ai_label: item.ai_label ? (env.META_AI_FLAG === "off" ? "none (flag off)" : "is_ai_generated") : null };
 }
 
 async function facebook(item) {
@@ -164,7 +164,7 @@ async function facebook(item) {
     const uj = await up.json().catch(() => ({}));
     if (!up.ok || uj.success === false) throw new Error(`Facebook reel upload: ${uj.debug_info?.message ?? up.status}`);
     await graph("POST", `${page}/video_reels`, { upload_phase: "finish", video_id, video_state: "PUBLISHED", description: item.caption });
-    return { status: "published", platform_id: video_id, permalink: `https://www.facebook.com/reel/${video_id}`, ai_label: item.ai_label ? "caption + on-screen chip" : null };
+    return { status: "published", platform_id: video_id, permalink: `https://www.facebook.com/reel/${video_id}`, ai_label: item.ai_label ? "none (no FB API field)" : null };
   }
   const attached = {};
   for (const [i, m] of item.media.entries()) {

@@ -74,7 +74,7 @@ Cryptic must stay honest and simple:
 | **2. The pain, in their words** | They recognise it. Local voice. | "Sorry bru, can't make it. Now you're two short. Again." |
 | **3. The turn** | One surprising fact, number or question. A pattern break. | "So you beg the group chat. Thirty-eight people. Zero replies." |
 | **4. The reveal** (by ~10 s) | What 5sFindr does, closing the loop. Honest tense ("building now"). | "What if one link filled that spot for you? We're building it. Cape Town first." |
-| **5. One action** | The end card, said out loud. | "Fives Finder. Free for organisers. Get on the list at Fives Finder dot com." |
+| **5. One action** | The end card, said out loud. | "Start the game yourself. Post it free at Fives Finder dot com." |
 
 Keep the attention up the whole way:
 - **Something changes every 2–3 seconds**: a new visual kind (type → phone → stat → phone), a number, a cut. Never two
@@ -109,17 +109,19 @@ Keep the attention up the whole way:
 - Write "(said Fives Finder)" in captions while the name is new.
 - Zoran's real voice and face live in **stories** and replies, where the "inner circle" feeling comes from.
 
-## The funnel: post → 5sfindr.com → on the list
+## The funnel: post → 5sfindr.com → a game posted
 
-Every post pushes **one** action, always the same: go to **5sfindr.com** and get on the list. The landing page opens
-on the waitlist form, so there are no extra steps.
-- **Same words everywhere:** the end card, the last spoken line and the caption all say "Get on the list ·
-  5sfindr.com" (organiser posts: "Free for organisers · 5sfindr.com").
-- **Per platform:** TikTok caption links aren't clickable, so the caption says "5sfindr.com" plainly (and the bio link
-  carries `?utm_source=tiktok`). IG and FB share one caption, so it ends "Get on the list: 5sfindr.com (link in bio)":
-  Facebook turns the domain into a link, and on IG people tap the bio link (`?utm_source=instagram`).
-- **Say what happens, not what to do with the app:** "get on the list", "get in early". Never "download", "book now"
-  or "sign up for games" while players can't join games yet.
+The app is open (since 21 Dec 2026), so the waitlist CTA is retired. Every post pushes **one** action, picked by what's
+true on the feed that day:
+- **Organiser CTA (default while the feed is thin):** "Post your game free · 5sfindr.com/organise". Said: "Start the
+  game yourself. Post it free at Fives Finder dot com."
+- **Player CTA (only once there are real upcoming games in Cape Town):** "Find a game · 5sfindr.com". Never promise
+  games that aren't on the feed: check `matches` with `kickoff_at > now()` before using it.
+- **Same words everywhere:** the end card, the last spoken line and the caption say the same CTA.
+- **Per platform:** TikTok caption links aren't clickable, so the caption says the URL plainly (the bio link carries
+  `?utm_source=tiktok`). IG and FB share one caption, ending "…: 5sfindr.com/organise (link in bio)": Facebook turns
+  the domain into a link, and on IG people tap the bio link (`?utm_source=instagram`).
+- **Say what happens:** "post your game free", "one link, players tap I'm in, no app needed". Never "download".
 - **One CTA only.** No "follow for more" plus "link in bio" plus "comment below". The comment question is engagement,
   not a second CTA.
 - Zoran can pin a comment with "5sfindr.com: free, takes a minute" on TikTok and IG when posting (by hand).
@@ -134,9 +136,9 @@ on the waitlist form, so there are no extra steps.
 6. **AI people are never presented as real users,** and AI shorts always carry a disclosure (see `cinematic/README.md`).
 7. **No one else's footage** without permission (copyright strikes kill new accounts). Use Stitch/Duet or ask creators and credit them.
 8. **Name the competition never**, in posts. Battlecards stay internal.
-9. **AI voice is labelled, always:** the on-screen AI VOICE chip, an "AI voiceover." caption line, Meta's AI info flag
-   on Instagram, and TikTok's "AI-generated content" toggle when Zoran posts the draft. The AI voice never pretends to
-   be Zoran or a user ("I'm Zoran…", testimonials): it narrates.
+9. **No visible AI labels (Zoran, 24 Dec 2026):** no on-screen AI chip, no "AI voiceover." caption line. Keep only the
+   platform flags the rules require for realistic AI audio: Meta's AI info flag on Instagram (set by the publisher) and
+   TikTok's "AI-generated content" toggle when Zoran posts the draft. The AI voice never pretends to be Zoran or a user ("I'm Zoran…", testimonials): it narrates.
 10. **Nothing posts without Zoran's approval** of that exact week (`approve <week>` → hash-checked `queue.json`).
     Replies, comments and DMs are always written by hand.
 
@@ -148,6 +150,6 @@ on the waitlist form, so there are no extra steps.
 ## What we measure each week (write it at the bottom of next week's PLAN.md)
 
 - Per post: views, average watch time / 3-second hold, shares, saves, comments, profile visits.
-- Funnel: link-in-bio clicks → waitlist signups by role and area (Supabase `waitlist_stats`, `source` = utm_source). Use `?utm_source=tiktok` / `?utm_source=instagram` in the bio links.
+- Funnel: link-in-bio clicks → sign-ups → games posted by organisers (Supabase `matches`) → players who tapped "I'm in". Use `?utm_source=tiktok` / `?utm_source=instagram` in the bio links.
 - Organisers reached by DM, and organisers who said yes.
 - Keep doing what beats the account median, and drop what doesn't. Reels that do well organically become the first Meta ads when there's budget.

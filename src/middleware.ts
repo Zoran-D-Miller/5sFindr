@@ -1,7 +1,12 @@
-import { type NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
+  // Logins belong to one address. Send people on the old Vercel one to the real
+  // site, or they look logged out. (/api stays for anything still calling it.)
+  if (request.headers.get("host") === "5s-findr.vercel.app" && !request.nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.redirect(`https://5sfindr.com${request.nextUrl.pathname}${request.nextUrl.search}`);
+  }
   return updateSession(request);
 }
 

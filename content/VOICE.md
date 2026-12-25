@@ -138,25 +138,25 @@ To hear Kokoro's other voices: `npm run voice -- --samples` (9 voices → `conte
    and `"gapSec"`. Then it transcribes each new line (faster-whisper, local). **Any Chatterbox line that doesn't match
    its script is re-made with Kokoro in the same voice and effects, and the better take is kept** (in W47 this fixed a
    "Fife's Finder", an "EFTU" and a hook where Chatterbox produced almost nothing). It prints `⚠ … Heard: "…"` only
-   for lines where neither take matched. The render stretches each beat to fit its line and shows a small
-   **AI VOICE** chip (top right, hidden on the cover frame).
+   for lines where neither take matched. The render stretches each beat to fit its line. The on-screen
+   **AI VOICE** chip is off since 24 Dec 2026 (`"aiChip": true` in props brings it back).
 4. Fix a line by editing its `voText` (and the burned-in `caption` if it should match), then rerun both commands.
    Only the changed lines are regenerated. Chatterbox gives the same take for the same text, so to fix a fluffed word,
    reword the line slightly.
 
 The WAVs aren't committed: they're rebuilt from `voText`, so they never drift from the text.
 
-## The AI label (always on for AI-voice posts)
+## The AI label (platform flags only)
 
-A realistic synthetic voice counts as AI-generated audio under both Meta's and TikTok's rules, so every post with
-`"aiVoice": true` is labelled:
+Since 24 Dec 2026 Zoran dropped the visible labels (on-screen chip and "AI voiceover." caption line). A realistic
+synthetic voice still counts as AI-generated audio under Meta's and TikTok's rules, so posts with `"aiVoice": true`
+keep the platform flags:
 
 | Where | How |
 |---|---|
 | Instagram | `is_ai_generated=true` on the media container ("AI info" label), set by the publisher |
-| Facebook Page | no API field: the caption ends with "AI voiceover." and the video shows the AI VOICE chip |
+| Facebook Page | no API field, so no label (accepted risk) |
 | TikTok | inbox drafts can't carry the flag: **turn on "AI-generated content" when you post** (the GitHub comment reminds you) |
-| Every caption | "AI voiceover." line, added by `npm run queue` |
 
 `queue.json` carries `ai_label: true` and `ai_reason` per item, and the publisher records what it applied in
 `published.json`.

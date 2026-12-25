@@ -93,7 +93,7 @@ npm run studio
 
 ### Posting (automatic after `AUTOPOST-SETUP.md`)
 
-- **Instagram + Facebook Page:** posted by the GitHub Action at the times in `queue.json`. Reels go to IG and FB, and carousels go out as an IG carousel plus a FB multi-photo post, both with alt text. AI-voice posts get Meta's "AI info" label on IG (API flag), and a caption line plus on-screen chip everywhere.
+- **Instagram + Facebook Page:** posted by the GitHub Action at the times in `queue.json`. Reels go to IG and FB, and carousels go out as an IG carousel plus a FB multi-photo post, both with alt text. AI-voice posts get Meta's "AI info" label on IG (API flag). No visible chip or caption line (since 24 Dec 2026).
 - **TikTok:** the Action uploads the video to your **TikTok inbox** 30 min before the post time. You get a TikTok notification, plus a comment on the "Content publisher" GitHub issue with the caption. In the app: paste the caption, turn on "AI-generated content", add a trending sound at 5–10% if you like, then Post. Carousels stay off TikTok (photo mode is optional and manual).
 - Cover: `cover.png` (frame 0 = the hook) becomes the IG Reel cover.
 - Times come from each `post.md` (SAST). Default: TikTok 18:00, IG Reels 18:30, carousels 12:30 on weekdays and 10:00 at weekends.

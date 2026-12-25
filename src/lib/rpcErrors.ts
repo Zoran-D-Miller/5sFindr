@@ -51,6 +51,25 @@ const MESSAGES: Record<string, string> = {
   TOO_FAR_AHEAD: "Post a Session at most 60 days ahead.",
   ONE_A_MONTH: "You’ve already got a Session that month. One a month.",
   BAD_VENUE: "Add the venue (up to 80 characters).",
+  // tournaments
+  NO_TOURNAMENT: "This tournament no longer exists.",
+  TOURNAMENT_OFF: "This tournament was cancelled.",
+  TOURNAMENT_FULL: "All the team spots are taken.",
+  TOURNAMENT_LIMIT: "That’s 10 tournaments in a day. Try again tomorrow.",
+  GUEST_ORGANISER: "Sign in with your email to run a tournament.",
+  BAD_START: "Pick a start time in the future, within the next year.",
+  BAD_TEAM_NAME: "Give the team a name (up to 30 characters).",
+  TEAM_NAME_TAKEN: "Another team already has that name. Pick a different one.",
+  ALREADY_ENTERED: "You’ve already entered a team.",
+  ENTRIES_CLOSED: "Entries are closed: the fixtures are made.",
+  FIXTURES_SET: "The fixtures are already made. Clear them first to change that.",
+  BELOW_TEAMS: "More teams than that have entered. Remove some first.",
+  TEAMS_CHANGED: "A team just came in or dropped out. Refresh and try again.",
+  NOT_YOUR_TEAM: "Only the captain or the organiser can change that team.",
+  BAD_SCORE: "Enter both scores (0 to 99).",
+  NEED_PENS: "Level knockout game: pick who won on penalties.",
+  LATER_GAME_PLAYED: "A later game that depends on this one already has a score. Clear that score first.",
+  EARLIER_GAME_OPEN: "Enter the scores of the earlier games first.",
 };
 
 export function friendlyRpcError(message: string | undefined): string {

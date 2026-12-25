@@ -1,6 +1,6 @@
 import type { LowPolyProps } from "./LowPolyTrial";
 
-// Studio preview default = content/ads/low-poly-trial/props.json (open the studio with --public-dir ../ads/low-poly-trial).
+// Copy of content/ads/low-poly-trial/props.json (Studio preview defaults).
 export const sampleLowPoly: LowPolyProps = {
   "src": "source/Playing_vs_Watching_Football_Short.mp4",
   "format": "9x16",
@@ -19,7 +19,6 @@ export const sampleLowPoly: LowPolyProps = {
     ],
     "sec": 1.2
   },
-  "chip": "AI voice · AI visuals",
   "end": {
     "kicker": "Cape Town · 33.92° S, 18.42° E",
     "headline": [
@@ -30,7 +29,6 @@ export const sampleLowPoly: LowPolyProps = {
     "cta": "Post your game free",
     "site": "5sfindr.com/organise",
     "plain": "Free 5-a-side in Cape Town",
-    "disclosure": "AI voice · AI visuals",
     "vo": "vo/endline.wav",
     "voAt": 0.25,
     "sec": 4.5

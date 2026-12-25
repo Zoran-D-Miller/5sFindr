@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient as createSupabase } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
+import { createEmailClient } from "@/lib/supabase/emailAuth";
 import { friendlyRpcError as friendly } from "@/lib/rpcErrors";
 import { toE164 } from "@/lib/phone";
 import type { JoinResult } from "./participation";
@@ -80,7 +81,12 @@ export async function keepWithEmail(email: string, next: string): Promise<{ ok: 
   const { data: { user } } = await supabase.auth.getUser();
   if (!user?.is_anonymous) return { ok: false, error: "You already have a profile." };
 
-  const { error } = await supabase.auth.updateUser(
+  // Send it from the email client so the link opens on any device.
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) return { ok: false, error: "Couldn’t send the link. Try again shortly." };
+  const mailer = createEmailClient();
+  await mailer.auth.setSession(session);
+  const { error } = await mailer.auth.updateUser(
     { email: clean },
     { emailRedirectTo: `${SITE_URL}/auth/callback?next=${encodeURIComponent(path)}` },
   );
