@@ -6,7 +6,11 @@
   "stretch": 1.12,
   "polish": true,
   "gapSec": 0.12,
-  "robot": { "amount": 0.65, "glitch": 0.7 },
-  "bed": "machine",
-  "sfx": true
+  "robot": {
+    "amount": 0.65,
+    "glitch": 0.7
+  },
+  "bed": "air",
+  "sfx": true,
+  "sfxSet": "swiss"
 }

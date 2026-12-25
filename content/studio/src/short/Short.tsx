@@ -19,7 +19,7 @@ import { CoordTag, keep5s } from "../components/Brandmarks";
 import { Captions } from "../components/Captions";
 import { EndCard } from "../components/EndCard";
 import { PhoneFrame, ScreenView } from "../components/Phone";
-import type { ShortProps, Sfx, Visual } from "../types";
+import type { ShortProps, Sfx, SfxSet, Visual } from "../types";
 
 // Vertical short, 1080x1920 @ 30fps.
 //   hook (on screen from frame 0, readable as the thumbnail) → beats → end card.
@@ -64,17 +64,37 @@ const bedVolume = (frame: number, starts: number[], voSec: number[], total: numb
     talk = Math.max(talk, inside || near);
   });
   const fade = Math.min(1, frame / 6, (total - frame) / 24);
-  // ≈ 13 dB under the voice (AI lines at -13 LUFS; the "machine" bed is made at about -18 LUFS by audio_tools.py)
+  // Under the voice: AI lines at -13 LUFS; audio_tools.py makes the "air" bed at about -24 LUFS (barely there) and the
+  // old "machine" bed at about -18 LUFS (≈ 13 dB under the voice after this gain)
   return Math.max(0, fade) * (0.5 - 0.22 * talk);
 };
 
-// Sound-design cues ("crt-on", "dialup", { src: "im-alert", at: 0.8 } …), placed `at` seconds from the start of
-// their segment, or from its end when `at` is negative ({ src: "crt-off", at: -0.4 }). Each gets its own Sequence
-// so a long effect (the dial-up) can run on past the end of its segment.
-const SfxCues: React.FC<{ cues?: Sfx[]; seg: { from: number; durationInFrames: number } }> = ({ cues, seg }) => (
+// The house sound moved to the minimal "swiss" set in Dec 2026. Old retro cue names (in older props, series
+// generators and habits) play their swiss equivalent when the week's library is swiss. Weeks voiced before that
+// have no sfxSet and only the retro files, so they're left alone.
+export const SFX_SWISS_FOR: Record<string, string> = {
+  "crt-on": "swiss-air", // cold open: a rising breath instead of a CRT warming up
+  "crt-off": "swiss-out", // the very end: air closing down
+  "static-hit": "swiss-tick", // hard cut
+  "glitch-burst": "swiss-pulse", // before a number or reveal: a sub pulse
+  dialup: "swiss-scan", // "connecting"
+  "im-alert": "swiss-glass", // a message arriving, a spot filling
+  "hdd-seek": "swiss-scan", // "searching…"
+  servo: "swiss-lock", // something moving into place
+  relay: "swiss-tick", // small transitions
+  "alien-sweep": "swiss-scan", // the strange moment
+  "data-chirp": "swiss-tick", // data, numbers updating
+  "power-down": "swiss-out", // something dying
+};
+
+// Sound-design cues ("swiss-air", { src: "swiss-glass", at: 0.8 } …), placed `at` seconds from the start of
+// their segment, or from its end when `at` is negative ({ src: "swiss-out", at: -0.45 }). Each gets its own Sequence
+// so a long effect can run on past the end of its segment.
+const SfxCues: React.FC<{ cues?: Sfx[]; seg: { from: number; durationInFrames: number }; set?: SfxSet }> = ({ cues, seg, set }) => (
   <>
     {(cues ?? []).map((c, i) => {
-      const { src, at = 0, vol = 0.7 } = typeof c === "string" ? { src: c } : c;
+      const { src: name, at = 0, vol = 0.7 } = typeof c === "string" ? { src: c } : c;
+      const src = set === "swiss" ? (SFX_SWISS_FOR[name] ?? name) : name;
       const file = src.includes("/") || src.endsWith(".wav") ? src : `sfx/${src}.wav`;
       const start = Math.max(0, (at < 0 ? seg.from + seg.durationInFrames : seg.from) + Math.round(at * FPS));
       return (
@@ -124,11 +144,11 @@ export const Short: React.FC<ShortRenderProps> = (props) => {
           loop
         />
       )}
-      <SfxCues cues={props.hook.sfx} seg={hookSeq} />
+      <SfxCues cues={props.hook.sfx} seg={hookSeq} set={props.sfxSet} />
       {props.beats.map((b, i) => (
-        <SfxCues key={i} cues={b.sfx} seg={beatSeqs[i]} />
+        <SfxCues key={i} cues={b.sfx} seg={beatSeqs[i]} set={props.sfxSet} />
       ))}
-      <SfxCues cues={props.end?.sfx} seg={endSeq} />
+      <SfxCues cues={props.end?.sfx} seg={endSeq} set={props.sfxSet} />
       {props.aiChip && props._vo?.some(Boolean) && <AiVoiceChip />}
     </AbsoluteFill>
   );
