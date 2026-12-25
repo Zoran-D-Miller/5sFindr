@@ -137,6 +137,7 @@ export default async function ProfileEditPage() {
       <div className="mb-6">
         <CommunityBanner />
       </div>
+      <Link href="/auth/password?next=/profile/edit" className="btn-outline mb-6 block text-center">Set or change password</Link>
       <ProfileEditor profile={profile} followers={followers ?? 0} following={following ?? 0} />
     </>
   );

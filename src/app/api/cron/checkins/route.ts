@@ -5,6 +5,7 @@ import { emailEnabled, sendEmails } from "@/server/email";
 import { checkinEmail, type CheckinRow } from "@/server/checkinEmail";
 import { regularAlertEmail, type RegularAlertEmailRow } from "@/server/regularAlertEmail";
 import { dropAlertEmail, type DropAlertRow } from "@/server/dropAlertEmail";
+import { SITE_URL } from "@/lib/siteUrl";
 
 // Called by pg_cron (migration 0029, private.checkins_tick) through pg_net
 // when "Still coming?" emails or (S6, 0031) "your regulars are playing" emails are due. Bearer CHECKINS_CRON_SECRET (the same
@@ -12,7 +13,6 @@ import { dropAlertEmail, type DropAlertRow } from "@/server/dropAlertEmail";
 // the asking/releasing; this only claims due emails and sends them via Resend.
 export const dynamic = "force-dynamic";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://5sfindr.com";
 
 function authorised(req: NextRequest) {
   const secret = process.env.CHECKINS_CRON_SECRET;

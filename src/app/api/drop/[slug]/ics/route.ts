@@ -1,10 +1,10 @@
 import { loadInvite } from "@/lib/invite";
+import { SITE_URL } from "@/lib/siteUrl";
 
 // S6 The Drop: "Add the Drop to my calendar" (.ics, 15-minute event at drop
 // time with the game link). No account needed.
 export const dynamic = "force-dynamic";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://5sfindr.com";
 
 function stamp(d: Date) {
   return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");

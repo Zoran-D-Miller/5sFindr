@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  addTeam, cancelTournament, clearFixtures, makeFixtures, removeTeam, renameTeam, setTeamPaid,
+  addTeam, cancelTournament, clearFixtures, makeFixtures, removeTeam, renameTeam, setListed, setTeamPaid,
 } from "@/server/actions/tournament";
 import { formatProblem } from "@/lib/tournament";
 import { tournamentShare, type TeamView, type TournamentView } from "@/lib/tournamentView";
@@ -12,6 +12,24 @@ import { useRun } from "./useRun";
 
 const box = "rounded-2xl border border-ink-700 bg-ink-800/60 p-4";
 const h3 = "text-sm font-bold uppercase tracking-wide text-white/50";
+
+/** Is it in everyone's feed? One tap to change it. */
+export function FeedPanel({ t }: { t: TournamentView }) {
+  const { pending, error, run } = useRun();
+  return (
+    <section className={`rounded-2xl border p-4 ${t.listed ? "border-ink-700 bg-ink-800/60" : "border-electric/50 bg-electric/10"}`}>
+      <h3 className="font-bold">{t.listed ? "✓ In the feed" : "Not in the feed"}</h3>
+      <p className="mt-1 text-sm text-white/70">
+        {t.listed ? "Any player on 5sFindr can find it." : "Only people with your link can find this tournament."}
+      </p>
+      <button type="button" disabled={pending} onClick={() => run(() => setListed(t.slug, !t.listed))}
+        className={t.listed ? "mt-2 py-1 text-sm text-white/60 underline" : "btn-primary mt-3 w-full"}>
+        {pending ? "Saving…" : t.listed ? "Hide it from the feed" : "Show it in the feed"}
+      </button>
+      {error && <p role="alert" className="mt-2 text-sm text-red-400">{error}</p>}
+    </section>
+  );
+}
 
 export function SharePanel({ t, siteUrl }: { t: TournamentView; siteUrl: string }) {
   const [copied, setCopied] = useState(false);

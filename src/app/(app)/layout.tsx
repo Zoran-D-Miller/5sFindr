@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/server/actions/auth";
+import { AccountSync } from "@/components/auth/AccountSync";
 import { FEATURES, WALLET_ENABLED } from "@/lib/flags";
 
 // App shell. Browsing (feed, match details, ranks) is PUBLIC — anonymous
@@ -20,10 +21,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           5s<span className="text-pitch">Findr</span>
         </Link>
         {user?.is_anonymous ? null : user ? (
-          <form action={signOut}>
+          <form action={signOut} className="flex min-w-0 items-center gap-3 pl-4">
+            <span className="min-w-0 truncate text-xs text-white/40">{user.email}</span>
             <button
               type="submit"
-              className="text-body font-medium text-white/40 transition hover:text-white/80"
+              className="shrink-0 text-body font-medium text-white/60 transition hover:text-white/80"
             >
               Sign out
             </button>
@@ -39,6 +41,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </header>
 
       {children}
+      <AccountSync userId={user?.id ?? null} />
 
       {/* Bottom nav — thumb zone */}
       <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-ink-700 bg-ink-900/90 backdrop-blur">

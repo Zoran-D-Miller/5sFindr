@@ -22,17 +22,22 @@ export default function FinishSignIn() {
       const refresh_token = hash.get("refresh_token");
       const supabase = createClient();
       let ok = false;
+      let dest = next;
       if (access_token && refresh_token) {
-        const { error } = await supabase.auth.setSession({ access_token, refresh_token });
+        const { data, error } = await supabase.auth.setSession({ access_token, refresh_token });
         if (error) console.error("[auth/finish]", error.message);
         ok = !error;
-      } else if (!hash.has("error")) {
-        ok = !!(await supabase.auth.getUser()).data.user; // link opened twice, already logged in
+        // "Forgot password" link, or an account made by email link that has no
+        // password yet: choose one now, so logging in with it works next time.
+        if (ok && (hash.get("type") === "recovery" || !data.user?.user_metadata?.has_password))
+          dest = `/auth/password?next=${encodeURIComponent(next)}`;
+      } else {
+        ok = !!(await supabase.auth.getUser()).data.user; // used link opened again, still logged in
       }
       window.location.replace(
         ok
-          ? next
-          : `/login?${new URLSearchParams({ next, error: "That link has expired or was already used. Send yourself a new one." })}`,
+          ? dest
+          : `/login?${new URLSearchParams({ next, error: "That link was already used, or a newer one replaced it. Each link works once. Log in below or send yourself a new one." })}`,
       );
     })();
   }, []);
