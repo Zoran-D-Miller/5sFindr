@@ -53,3 +53,5 @@ Aerial footage *.mp4
 # because no script can rebuild it.
 ads/*/source/
 !ads/*/vo/*.wav
+# Low-poly episodes: narration.wav is rebuilt from vo/raw-luvvoice.mp3 by studio/scripts/lowpoly_vo.py
+ads/lowpoly-*/vo/narration.wav

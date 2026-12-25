@@ -2,10 +2,12 @@
 // moves the camera for video shots (t in seconds). Add new sets here.
 import * as THREE from "three";
 import { buildHero, HERO_SEAT, type Expression, type Pose } from "./hero";
+import { board, calendar, chart, crowd, float, island, shelf, teamExtras, track, yard } from "./sets";
 import { LOW_H, LOW_W, ball, box, canvasTex, cyl, flatLights, glow, grain, gradient, group, mat, plane, rng, shade, silhouette } from "./kit";
 
 export type Built = { scene: THREE.Scene; camera: THREE.PerspectiveCamera; animate: (t: number) => void };
-export type SceneOpts = { expression?: Expression; pose?: Pose };
+// variant / object / tint: per-set options (see sets.ts). pitch: variant "game" adds four players in bibs.
+export type SceneOpts = { expression?: Expression; pose?: Pose; variant?: string; object?: string; tint?: string };
 
 const cam = (fov: number, pos: [number, number, number], look: [number, number, number]) => {
   const c = new THREE.PerspectiveCamera(fov, LOW_W / LOW_H, 0.05, 200);
@@ -87,6 +89,7 @@ function pitch(o: SceneOpts): Built {
   const hero = buildHero(o.expression ?? "grin", o.pose ?? "cheer");
   hero.rotation.y = 0.35;
   scene.add(hero);
+  if (o.variant === "game") teamExtras(scene);
   const b = ball(0.11);
   b.position.set(0.45, 0.11, 0.35);
   scene.add(b);
@@ -206,5 +209,5 @@ function voidHeart(o: SceneOpts): Built {
   };
 }
 
-export const SCENES = { pitch, couch, void: voidHeart } as const;
+export const SCENES = { pitch, couch, void: voidHeart, island, yard, calendar, board, shelf, float, track, crowd, chart } as const;
 export type SceneName = keyof typeof SCENES;

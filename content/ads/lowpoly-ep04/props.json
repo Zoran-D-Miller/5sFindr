@@ -1,0 +1,60 @@
+{
+  "src": "body.mp4",
+  "format": "9x16",
+  "segments": [
+    {
+      "from": 0,
+      "to": 26.3
+    }
+  ],
+  "hook": {
+    "kicker": "New Haven · 41.31° N, 72.93° W · 2018",
+    "lines": [
+      "The fix",
+      "has a *ball*",
+      "in it."
+    ],
+    "sec": 1.2
+  },
+  "end": {
+    "kicker": "Cape Town · 33.92° S, 18.42° E",
+    "headline": [
+      "Start the",
+      "game",
+      "*yourself.*"
+    ],
+    "cta": "Post your game free",
+    "site": "5sfindr.com/organise",
+    "plain": "Free 5-a-side in Cape Town",
+    "vo": "vo/endline.wav",
+    "voAt": 0.25,
+    "sec": 4.5
+  },
+  "sfx": [
+    {
+      "src": "swiss-lock",
+      "at": 0,
+      "vol": 0.5
+    },
+    {
+      "src": "swiss-tick",
+      "at": 1.2,
+      "vol": 0.45
+    },
+    {
+      "src": "swiss-lock",
+      "at": 26.3,
+      "vol": 0.7
+    },
+    {
+      "src": "swiss-glass",
+      "at": 26.68,
+      "vol": 0.3
+    },
+    {
+      "src": "swiss-out",
+      "at": -0.85,
+      "vol": 0.45
+    }
+  ]
+}
