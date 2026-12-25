@@ -149,6 +149,22 @@ begin
   delete from public.profiles where id = v_org;
   if exists (select 1 from public.tournament_teams where tournament_id = v_id) then raise exception 'T FAIL: leftovers'; end if;
 
+  -- The feed: only listed ones, never my own, no private details
+  perform pg_temp.act(v_out); set local role authenticated;
+  v_slug := public.save_tournament(null, 'Open Cup', 'X', now() + interval '1 day', 4, 'round_robin', 0, 15, 1, null, 'BANK 123', true);
+  perform public.save_tournament(null, 'Link Cup', 'X', now() + interval '1 day', 4, 'round_robin', 0, 15, 1, null, null);
+  if exists (select 1 from public.open_tournaments()) then raise exception 'T FAIL: own tournament in the open list'; end if;
+  reset role; perform set_config('request.jwt.claims', '', true); set local role anon;
+  if (select array_agg(o.name) from public.open_tournaments() o) is distinct from array['Open Cup'] then raise exception 'T FAIL: open list'; end if;
+  if (select string_agg(o::text, '') from public.open_tournaments() o) like '%BANK%' then raise exception 'T FAIL: payment details listed'; end if;
+  reset role; perform pg_temp.act(v_out); set local role authenticated;
+  -- An edit that doesn't mention listed keeps it; false takes it off.
+  perform public.save_tournament((public.get_tournament(v_slug)->>'id')::uuid, 'Open Cup', 'X', now() + interval '1 day', 4, 'round_robin', 0, 15, 1, null, null);
+  if not (public.get_tournament(v_slug)->>'listed')::boolean then raise exception 'T FAIL: listed lost on edit'; end if;
+  perform public.save_tournament((public.get_tournament(v_slug)->>'id')::uuid, 'Open Cup', 'X', now() + interval '1 day', 4, 'round_robin', 0, 15, 1, null, null, false);
+  if (public.get_tournament(v_slug)->>'listed')::boolean then raise exception 'T FAIL: still listed'; end if;
+  reset role;
+
   -- Cancelled: no more entries
   perform pg_temp.act(v_out); set local role authenticated;
   v_slug := public.save_tournament(null, 'Cup 2', 'X', now() + interval '1 day', 4, 'round_robin', 0, 15, 1, null, null);

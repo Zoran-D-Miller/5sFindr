@@ -1,3 +1,4 @@
+import { EmailLinkCatcher } from "@/components/auth/EmailLinkCatcher";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Barlow_Condensed } from "next/font/google";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`dark ${display.variable}`}>
       <body>
         {children}
+        <EmailLinkCatcher />
         {/* Umami (free/open-source analytics) — only injected when configured.
             Page views are tracked automatically; funnel events can be added
             later via data-umami-event attributes on buttons/links. */}
@@ -69,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Script
             src="https://cloud.umami.is/script.js"
             data-website-id={umamiId}
+            data-exclude-hash="true"
             strategy="afterInteractive"
           />
         )}

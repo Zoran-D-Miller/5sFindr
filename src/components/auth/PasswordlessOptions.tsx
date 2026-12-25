@@ -49,7 +49,7 @@ export function PasswordlessOptions({
         <p className="rounded-2xl border border-pitch/30 bg-pitch/10 p-3 text-center text-sm text-pitch">
           {intent === "join"
             ? "Check your inbox (and spam). Tap the link, then tap “I’m in”."
-            : intent ? "Check your inbox and tap the link to carry on." :"If that email has a profile, a sign-in link is on its way. Check your inbox."}
+            : intent ? "Check your inbox (and spam) and tap the link to carry on." :"If that email has a profile, a sign-in link is on its way. Check your inbox (and spam)."}
         </p>
       ) : (
         <form action={action} className="flex gap-2">

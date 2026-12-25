@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { track } from "@/lib/analytics";
 import { useFormState, useFormStatus } from "react-dom";
 import { joinWaitlist } from "@/server/actions/waitlist";
@@ -33,7 +34,11 @@ function Check({ name, children, required }: { name: string; children: React.Rea
 
 // Pre-launch waitlist: email + WhatsApp number, separate opt-ins per channel
 // (POPIA — nothing pre-ticked), plus what we need to hit the launch gate.
-export function WaitlistForm({ refCode, source, siteUrl }: { refCode?: string; source?: string; siteUrl: string }) {
+export function WaitlistForm({ refCode, source, siteUrl, feedOpen }: {
+  refCode?: string; source?: string; siteUrl: string;
+  /** The app is open to everyone (PRELAUNCH off, only known on the server). */
+  feedOpen: boolean;
+}) {
   const [state, formAction] = useFormState<WaitlistState, FormData>(joinWaitlist, {});
   // Areas in the order they were tapped; the first one is home until they pick.
   const [areas, setAreas] = useState<string[]>([]);
@@ -41,7 +46,7 @@ export function WaitlistForm({ refCode, source, siteUrl }: { refCode?: string; s
   const [localError, setLocalError] = useState("");
   const homeArea = areas.includes(home) ? home : (areas[0] ?? "");
 
-  if (state.joined) return <Joined {...state.joined} siteUrl={siteUrl} />;
+  if (state.joined) return <Joined {...state.joined} siteUrl={siteUrl} feedOpen={feedOpen} />;
 
   function toggleArea(n: string) {
     setAreas((prev) => (prev.includes(n) ? prev.filter((a) => a !== n) : [...prev, n]));
@@ -236,12 +241,13 @@ function Joined({
   foundingNumber,
   home,
   siteUrl,
-}: NonNullable<WaitlistState["joined"]> & { siteUrl: string }) {
+  feedOpen,
+}: NonNullable<WaitlistState["joined"]> & { siteUrl: string; feedOpen: boolean }) {
   const [copied, setCopied] = useState(false);
   const tier = foundingTier(foundingNumber);
   const link = `${siteUrl}/?ref=${code}`;
   useEffect(() => track("waitlist_submit"), []);
-  const shareText = home
+  const shareText = home && !feedOpen
     ? `I just claimed a founding spot on 5sFindr: free 5-a-side games in Cape Town. ${home.label} opens at ${UNLOCK.players} players, and you count if you join with my link: ${link}`
     : `I just claimed a founding spot on 5sFindr: free 5-a-side games in Cape Town. Join with my link: ${link}`;
 
@@ -265,7 +271,10 @@ function Joined({
               {foundingNo(foundingNumber)}
             </p>
             <p className="mt-2 text-body text-white/60">
-              The number is yours. Sign up with this email when your area opens and it comes with you.
+              The number is yours.{" "}
+              {feedOpen
+                ? "It isn’t a login yet: create one with this same email and your number comes with you."
+                : "Sign up with this email when your area opens and it comes with you."}
             </p>
           </>
         ) : (
@@ -273,7 +282,13 @@ function Joined({
         )}
       </div>
 
-      {home && (
+      {feedOpen && (
+        <Link href="/signup?next=/feed" className="btn-primary block" data-umami-event="waitlist-create-login">
+          Create my login
+        </Link>
+      )}
+
+      {home && !feedOpen && (
         <div className="surface-sunken p-4 text-left">
           <div className="flex items-baseline justify-between gap-3">
             <p className="font-display text-heading font-extrabold uppercase tracking-wide">{home.label}</p>
@@ -296,7 +311,7 @@ function Joined({
       )}
 
       <div className="surface-sunken space-y-3 p-4">
-        <p className="text-body font-semibold">Invite mates, open it sooner</p>
+        <p className="text-body font-semibold">{feedOpen ? "Bring your mates" : "Invite mates, open it sooner"}</p>
         <p className="truncate text-meta text-white/50">{link}</p>
         <div className="flex gap-2">
           <a
@@ -304,7 +319,7 @@ function Joined({
             onClick={() => track("share", { via: "waitlist_whatsapp" })}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary flex-1"
+            className={`${feedOpen ? "btn-outline" : "btn-primary"} flex-1`}
             data-umami-event="waitlist-share"
           >
             Share on WhatsApp

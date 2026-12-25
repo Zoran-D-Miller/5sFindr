@@ -108,7 +108,7 @@ export default async function LandingPage({
         <p className="mb-4 mt-1 text-body text-white/55">
           Tell us where you play. You get your number, Premium free for your first year and a link to bring your mates.
         </p>
-        <WaitlistForm refCode={refCode} source={source} siteUrl={siteUrl} />
+        <WaitlistForm refCode={refCode} source={source} siteUrl={siteUrl} feedOpen={!PRELAUNCH} />
         <p className="mt-4 text-center text-sm text-white/60">
           Run a regular game?{" "}
           <Link href="/organise?for=game" className="font-semibold text-pitch underline">
