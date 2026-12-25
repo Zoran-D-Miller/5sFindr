@@ -8,6 +8,7 @@ import type { CarouselProps, CinematicProps } from "./types";
 import { LowPolyTrial, calculateLowPolyMetadata, LP_FPS, type LowPolyProps } from "./lowpoly/LowPolyTrial";
 import { sampleLowPoly } from "./lowpoly/sample";
 import { PolyStill, type PolyProps } from "./polykit/PolyStill";
+import { PolyEpisode, calculateEpisodeMetadata, EP_FPS, type EpisodeProps } from "./polykit/PolyEpisode";
 
 const polyDefault: PolyProps = { scene: "pitch", caption: "go outside and lose in person" };
 
@@ -51,5 +52,16 @@ export const Root: React.FC = () => (
     {/* Low-poly (PS1/PS2) scenes, free and unlimited: see content/lowpoly/README.md */}
     <Still id="PolyStill" component={PolyStill as React.FC<PolyProps>} width={1080} height={1920} defaultProps={polyDefault} />
     <Composition id="PolyShot" component={PolyStill as React.FC<PolyProps>} width={1080} height={1920} fps={30} durationInFrames={60} defaultProps={polyDefault} />
+    {/* A whole low-poly episode body (shots + captions + narration), props in content/ads/<slug>/body.json */}
+    <Composition
+      id="PolyEpisode"
+      component={PolyEpisode as React.FC<EpisodeProps>}
+      width={1080}
+      height={1920}
+      fps={EP_FPS}
+      durationInFrames={60}
+      defaultProps={{ vo: "vo/narration.wav", sec: 2, shots: [{ at: 0, scene: "pitch" }], captions: [] } as EpisodeProps}
+      calculateMetadata={calculateEpisodeMetadata}
+    />
   </>
 );
