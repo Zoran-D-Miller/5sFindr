@@ -2,10 +2,10 @@
   "week": "2027-W01",
   "timezone": "Africa/Johannesburg",
   "generated_at": "2026-12-17T13:15:55.999Z",
-  "approved": false,
-  "approved_at": null,
-  "approved_by": null,
-  "approval_hash": null,
+  "approved": true,
+  "approved_at": "2026-12-27T21:23:57.720Z",
+  "approved_by": "Zoran (in chat)",
+  "approval_hash": "43c6bc52e701d0d0f2a406b7aa40671b07ad521d4d981278424a6098fb120a99",
   "items": [
     {
       "id": "2027-W01/01/tiktok",
@@ -39,7 +39,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/01/facebook",
@@ -75,7 +75,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/01/instagram",
@@ -111,7 +111,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/06/instagram",
@@ -136,14 +136,16 @@
       "media": [
         {
           "path": "posts/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4",
+          "sha256": "c5b33fe93f8850b30269ad8c54d17ef47802831b2550602bfa6ad8a4498a30b8",
+          "file": "posts/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4"
         }
       ],
       "cover": {
         "path": "posts/06-lowpoly-more-football/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/06-lowpoly-more-football/publish/cover.jpg",
+        "sha256": "95e80917e8c8b2c9f2ce39d94ebc7b5a4edbe0ec206661268fa27d311ca854a5",
+        "file": "posts/06-lowpoly-more-football/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
@@ -180,7 +182,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/02/facebook",
@@ -215,7 +217,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/02/instagram",
@@ -250,7 +252,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/07/instagram",
@@ -276,14 +278,16 @@
       "media": [
         {
           "path": "posts/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4",
+          "sha256": "120ff19c508b87f0b0f0bd71f7ac4f74d294a147679c3fd6f916d1ef0ed1712c",
+          "file": "posts/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4"
         }
       ],
       "cover": {
         "path": "posts/07-lowpoly-basketball-court/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/07-lowpoly-basketball-court/publish/cover.jpg",
+        "sha256": "8a992a2bc74f1c428acdfddff4876a483fb7f9b589da06b31dd2095634c9084f",
+        "file": "posts/07-lowpoly-basketball-court/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
@@ -313,14 +317,16 @@
       "media": [
         {
           "path": "posts/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4",
+          "sha256": "40923ae89484b68cc03e75e4474f444829725e7fce77fffe976c1b483e23c6a8",
+          "file": "posts/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4"
         }
       ],
       "cover": {
         "path": "posts/08-lowpoly-health-habit/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/08-lowpoly-health-habit/publish/cover.jpg",
+        "sha256": "0f0076aabaa2bf0bdfc2268d5f83a4be6f29316ad4677fab7d6be41af2f05499",
+        "file": "posts/08-lowpoly-health-habit/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
@@ -358,7 +364,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/03/facebook",
@@ -394,7 +400,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/03/instagram",
@@ -430,7 +436,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/04/tiktok",
@@ -463,7 +469,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/04/facebook",
@@ -498,7 +504,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/04/instagram",
@@ -533,7 +539,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/05/tiktok",
@@ -567,7 +573,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/05/facebook",
@@ -603,7 +609,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/05/instagram",
@@ -639,7 +645,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     }
   ]
 }
