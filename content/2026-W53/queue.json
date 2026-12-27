@@ -2,11 +2,48 @@
   "week": "2026-W53",
   "timezone": "Africa/Johannesburg",
   "generated_at": "2026-12-17T13:15:55.374Z",
-  "approved": false,
-  "approved_at": null,
-  "approved_by": null,
-  "approval_hash": null,
+  "approved": true,
+  "approved_by": "Zoran (chat 27 Dec: approve all three low-poly, IG trial reels)",
   "items": [
+    {
+      "id": "2026-W53/06/instagram",
+      "post": "06-lowpoly-jogging-slow-way",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "trial": true,
+      "at": "2026-12-29T18:30:00+02:00",
+      "run_at": "2026-12-29T18:30:00+02:00",
+      "caption": "Jogging is the slow way.\n\nIn a Copenhagen study, untrained women played football or ran for 14 weeks, about 2 hours a week. The footballers' shin bones got about 2% denser; the runners gained less. Sprints, stops, turns and kicks load bone in ways a steady jog doesn't.\n\nTag the friend who only ever jogs 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #fivesfootball #fitnessfacts #bonehealth #footballfacts #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#fitnessfacts",
+        "#bonehealth",
+        "#footballfacts",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Jogging is the slow way.\" A jogger plods round a park loop while a voice explains a Copenhagen study: untrained women played football or ran for fourteen weeks. A clipboard, a calendar of weeks and a stopwatch float by. A bone glows with green rings for the footballers while the runners keep circling the track. Players sprint, stop, turn and kick on a pitch. Ends on a sleepy bored bone and \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/06-lowpoly-jogging-slow-way/26w53-06-lowpoly-jogging-slow-way.mp4",
+          "file": "posts/06-lowpoly-jogging-slow-way/26w53-06-lowpoly-jogging-slow-way.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W53/06-lowpoly-jogging-slow-way/26w53-06-lowpoly-jogging-slow-way.mp4",
+          "sha256": "6500b24d33caf775dca29353e6763cc0ef3c76a35cd22048efb01079f5009a65"
+        }
+      ],
+      "cover": {
+        "path": "posts/06-lowpoly-jogging-slow-way/cover.png",
+        "file": "posts/06-lowpoly-jogging-slow-way/publish/cover.jpg",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W53/06-lowpoly-jogging-slow-way/publish/cover.jpg",
+        "sha256": "01c480f3edee953a45bdf4ea9627232bfb01492207228cce641736f18549d780"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
+    },
     {
       "id": "2026-W53/01/tiktok",
       "post": "01-last-game-of-the-year",
@@ -39,7 +76,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/01/facebook",
@@ -75,7 +112,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/01/instagram",
@@ -111,6 +148,45 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": true
+    },
+    {
+      "id": "2026-W53/07/instagram",
+      "post": "07-lowpoly-fix-has-a-ball",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "trial": true,
+      "at": "2027-01-01T18:30:00+02:00",
+      "run_at": "2027-01-01T18:30:00+02:00",
+      "caption": "The fix has a ball in it.\n\nA study of 1.2 million US adults found people who exercised had about 40% fewer bad mental health days than people who didn't, and team sports had the biggest link of all. Sweet spot: about 45 minutes, 3–5 times a week.\n\nWhat does your group chat talk about? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #fivesfootball #mentalhealth #teamsports #footballfacts #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#mentalhealth",
+        "#teamsports",
+        "#footballfacts",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"The fix has a ball in it.\" A man slumps on the couch. A huge crowd of tiny figures stands for 1.2 million people, and a calendar fills with bad days. A bar chart shows about forty percent fewer bad days for people who exercise. A lone runner, then a five-a-side team in bibs. A stopwatch and a week calendar mark forty-five minutes, three to five times a week. Back on the couch, his phone fills with \"I'M IN\" messages. Ends: \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/07-lowpoly-fix-has-a-ball/26w53-07-lowpoly-fix-has-a-ball.mp4",
+          "file": "posts/07-lowpoly-fix-has-a-ball/26w53-07-lowpoly-fix-has-a-ball.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W53/07-lowpoly-fix-has-a-ball/26w53-07-lowpoly-fix-has-a-ball.mp4",
+          "sha256": "2489263ffcdb0bb770bbf1a9e4fd7cf96dcf5791d363294cba45dbb2049d757a"
+        }
+      ],
+      "cover": {
+        "path": "posts/07-lowpoly-fix-has-a-ball/cover.png",
+        "file": "posts/07-lowpoly-fix-has-a-ball/publish/cover.jpg",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W53/07-lowpoly-fix-has-a-ball/publish/cover.jpg",
+        "sha256": "96f8dbef23905f8214e792b8772522e61c6f63298e148095c0de00334375c75f"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
       "excluded": false
     },
     {
@@ -144,7 +220,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/02/facebook",
@@ -179,7 +255,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/02/instagram",
@@ -214,6 +290,45 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": true
+    },
+    {
+      "id": "2026-W53/08/instagram",
+      "post": "08-lowpoly-asked-every-saturday",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "trial": true,
+      "at": "2027-01-03T18:30:00+02:00",
+      "run_at": "2027-01-03T18:30:00+02:00",
+      "caption": "They asked every Saturday.\n\nFrom December 1964, prisoners on Robben Island asked to play football every Saturday. For years the answer was no. When they got a yes, they built a whole league: the Makana Football Association, 9 clubs, 3 leagues, run by the rulebook.\n\nSo what's stopping your Tuesday game? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #robbenisland #capetownfootball #5aside #fivesfootball #footballhistory #southafrica #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#robbenisland",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#footballhistory",
+        "#southafrica",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"They asked every Saturday.\" Robben Island seen from the sea with Table Mountain behind. Low-poly prisoners in khaki line up in a walled yard and ask to play; a calendar fills with red crosses on every Saturday. Then a yes: they play, a chalkboard fills with fixtures and a league table, nine team shirts appear, a red rulebook glows on a library shelf, a crowd of players gathers and a gold trophy spins for the 2007 honorary membership. Ends on a calendar with Tuesday circled and \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/08-lowpoly-asked-every-saturday/26w53-08-lowpoly-asked-every-saturday.mp4",
+          "file": "posts/08-lowpoly-asked-every-saturday/26w53-08-lowpoly-asked-every-saturday.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W53/08-lowpoly-asked-every-saturday/26w53-08-lowpoly-asked-every-saturday.mp4",
+          "sha256": "d913241d9c5ff7ea0e185d83e8b65ec0976c10495a98408680e432ded44b1d32"
+        }
+      ],
+      "cover": {
+        "path": "posts/08-lowpoly-asked-every-saturday/cover.png",
+        "file": "posts/08-lowpoly-asked-every-saturday/publish/cover.jpg",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2026-W53/08-lowpoly-asked-every-saturday/publish/cover.jpg",
+        "sha256": "6feb51098f6e3b2933bf8212418c97fbdd7f3cf3ca4afb37553527da454acce2"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
       "excluded": false
     },
     {
@@ -248,7 +363,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/03/facebook",
@@ -284,7 +399,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/03/instagram",
@@ -320,7 +435,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/04/tiktok",
@@ -353,7 +468,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/04/facebook",
@@ -388,7 +503,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/04/instagram",
@@ -423,7 +538,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/05/tiktok",
@@ -457,7 +572,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/05/facebook",
@@ -493,7 +608,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2026-W53/05/instagram",
@@ -529,7 +644,9 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     }
-  ]
+  ],
+  "approved_at": "2026-12-27T14:11:54.216Z",
+  "approval_hash": "5788cf3a821009fae9efba5fbd39d414ce4e9ddfe712113c3cfda40ff24effbb"
 }
