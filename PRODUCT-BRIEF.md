@@ -32,15 +32,11 @@ friends through football, and anyone who wants a quick game when their schedule 
 - All of them charge per game and either run the game or sell the court. No one serves the existing
   organiser, free open fields, or the social side.
 
-## Where things stand (2026-11-14)
-- Live on 5sfindr.com: waitlist, pre-launch gate, `/privacy`, link preview image, Umami.
-  Seed bots were removed from prod on 2026-11-09.
-- **0 real users.** Waitlist = 3 rows, all of them Zoran's tests.
-- Socials: TikTok `@5sfindr.com`, IG `@5sfindr.official`. About 0 followers, nothing to report yet.
+## Where things stand
+What's live and what's next: [LAUNCH-HANDOFF.md](LAUNCH-HANDOFF.md). Past states: `docs/log/`. Constraints that shape the plan:
+- Socials: TikTok `@5sfindr.com`, IG `@5sfindr.official`.
 - Zoran: works **online only** (can't travel for now), **R0 marketing budget**, about 5–7 hours a day,
   and is a member of 2–3 social 5-a-side WhatsApp groups.
-- Code (2026-11-25): S1–S5 built (0030 in prod 2026-11-25). S6 boxes 1–3 built (0031 applied to prod 2026-11-26). S6 box 4 (The Drop + Sessions) built (0032 applied to prod 2026-11-29). Earlier: S1 essentials + S2 built (see `LAUNCH-HANDOFF.md`). Joining and posting are free,
-  guests join with name + WhatsApp, extras sit behind flags. Migration 0027 is in prod (2026-11-23).
 
 ## Locked decisions
 | Topic | Decision |
@@ -55,7 +51,7 @@ friends through football, and anyone who wants a quick game when their schedule 
 | Commitment / money | **No R20 token at launch.** On paid courts, players pay the organiser directly and the organiser ticks off who's paid (see below). In-app share payment comes later. |
 | Sign-in | **Join without an account:** tap "I'm in", enter first name + WhatsApp number, done. Keep the profile later with one tap: Continue with Google. (2026-11-14) |
 | Brand | **"Open door, inner circle":** underground look and rituals, but anyone can join a game. Extras are earned by showing up and bringing new players. (`GROWTH-STRATEGY.md` §6a) |
-| Marketing | Free channels only. Remotion product videos + carousels, voiced by Zoran (own voice). |
+| Marketing | Free channels only. Remotion product videos + carousels, voiced by the AI robot narrator (`content/VOICE.md`). |
 
 ## Money on paid courts and no-shows
 In real life, the organiser books and pays for the court, and players pay their share
@@ -151,9 +147,8 @@ matching ("Thursdays after 6, near Claremont"), venue partners, more cities, pai
   Pitch: "Your group, your slot, free. Never cancel a game for being 2 short."
 - **Travellers and newcomers:** hostels and co-working spaces by email + a printable QR poster, and
   expat/nomad groups. (Running a Meetup group costs money, so use organisers who are already on Meetup.)
-- **Content:** formats are listed in `GROWTH-STRATEGY.md` §7a. Voiceovers in **Zoran's own voice**: the Cape
-  Town accent is an asset with a local audience. Cloning is optional, using a free local model (e.g.
-  Chatterbox or OpenVoice; check the licence allows commercial use first). Captions on every video.
+- **Content:** formats are listed in `GROWTH-STRATEGY.md` §7a. Voiceovers use the **AI robot narrator**,
+  made free on this Mac (`content/VOICE.md`). Captions on every video.
 - **Handles:** TikTok is `@5sfindr.com` and IG is `@5sfindr.official`. Pick one and use it on both if it's available.
 - **Remixing viral clips, carefully:** reposting other people's footage gets copyright strikes, and new
   accounts get suppressed or banned fast. Use free stock (Pexels/Pixabay), the platforms' own
