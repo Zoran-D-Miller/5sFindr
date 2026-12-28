@@ -1,0 +1,243 @@
+{
+ "vo": "vo/narration.wav",
+ "sec": 28.9,
+ "shots": [
+  {
+   "at": 0.0,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "cheer",
+   "expression": "grin"
+  },
+  {
+   "at": 1.56,
+   "scene": "float",
+   "object": "clipboard",
+   "tint": "blue"
+  },
+  {
+   "at": 3.92,
+   "scene": "crowd"
+  },
+  {
+   "at": 5.64,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "stand",
+   "expression": "grin"
+  },
+  {
+   "at": 6.92,
+   "scene": "chart"
+  },
+  {
+   "at": 10.06,
+   "scene": "crowd"
+  },
+  {
+   "at": 12.76,
+   "scene": "void"
+  },
+  {
+   "at": 13.36,
+   "scene": "float",
+   "object": "phone",
+   "tint": "green"
+  },
+  {
+   "at": 14.96,
+   "scene": "couch",
+   "pose": "sitHandsOnHead",
+   "expression": "shock"
+  },
+  {
+   "at": 16.34,
+   "scene": "pitch",
+   "pose": "point"
+  },
+  {
+   "at": 17.9,
+   "scene": "board",
+   "variant": "table"
+  },
+  {
+   "at": 19.08,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "run"
+  },
+  {
+   "at": 20.22,
+   "scene": "calendar",
+   "variant": "weeks"
+  },
+  {
+   "at": 21.78,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "kick",
+   "expression": "grin"
+  },
+  {
+   "at": 23.38,
+   "scene": "float",
+   "object": "shirts",
+   "tint": "purple"
+  },
+  {
+   "at": 25.22,
+   "scene": "float",
+   "object": "ball",
+   "tint": "green"
+  },
+  {
+   "at": 27.4,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "handsOnHead",
+   "expression": "shock"
+  }
+ ],
+ "captions": [
+  {
+   "at": 0.0,
+   "t": "your friends are a health habit.",
+   "em": [
+    {
+     "word": "health",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 1.56,
+   "t": "researchers pooled 148 studies,",
+   "em": [
+    {
+     "word": "148",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 3.92,
+   "t": "more than 300,000 people."
+  },
+  {
+   "at": 5.64,
+   "t": "people with stronger social ties"
+  },
+  {
+   "at": 6.92,
+   "t": "had 50% better odds",
+   "em": [
+    {
+     "word": "50%",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 8.24,
+   "t": "of survival over the study periods."
+  },
+  {
+   "at": 10.06,
+   "t": "and it held across age, sex"
+  },
+  {
+   "at": 11.84,
+   "t": "and starting health."
+  },
+  {
+   "at": 12.76,
+   "t": "you see,"
+  },
+  {
+   "at": 13.36,
+   "t": "people with a crew get checked on,"
+  },
+  {
+   "at": 14.96,
+   "t": "get dragged out of the house,"
+  },
+  {
+   "at": 16.34,
+   "t": "get noticed when they go quiet."
+  },
+  {
+   "at": 17.9,
+   "t": "the strongest link was for being"
+  },
+  {
+   "at": 19.08,
+   "t": "properly part of a group.",
+   "em": [
+    {
+     "word": "group",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 20.22,
+   "t": "a weekly game is exactly that."
+  },
+  {
+   "at": 21.78,
+   "t": "same faces, same time,"
+  },
+  {
+   "at": 23.38,
+   "t": "and someone notices if you don't show up.",
+   "em": [
+    {
+     "word": "notices",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 25.22,
+   "t": "so technically, five-a-side is healthcare.",
+   "em": [
+    {
+     "word": "healthcare",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 27.4,
+   "t": "just with more shouting.",
+   "em": [
+    {
+     "word": "shouting",
+     "color": "#ff4d3d"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "src": "swiss-tick",
+   "at": 1.56,
+   "vol": 0.3
+  },
+  {
+   "src": "swiss-tick",
+   "at": 6.92,
+   "vol": 0.35
+  },
+  {
+   "src": "swiss-pulse",
+   "at": 19.08,
+   "vol": 0.25
+  },
+  {
+   "src": "swiss-tick",
+   "at": 27.4,
+   "vol": 0.35
+  }
+ ]
+}

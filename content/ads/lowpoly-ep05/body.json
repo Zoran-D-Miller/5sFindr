@@ -1,0 +1,275 @@
+{
+ "vo": "vo/narration.wav",
+ "sec": 25.68,
+ "shots": [
+  {
+   "at": 0.0,
+   "scene": "pitch",
+   "pose": "stand"
+  },
+  {
+   "at": 1.74,
+   "scene": "float",
+   "object": "ball",
+   "tint": "green"
+  },
+  {
+   "at": 2.78,
+   "scene": "float",
+   "object": "clipboard",
+   "tint": "blue"
+  },
+  {
+   "at": 4.36,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "run"
+  },
+  {
+   "at": 5.98,
+   "scene": "crowd"
+  },
+  {
+   "at": 6.94,
+   "scene": "board",
+   "variant": "table"
+  },
+  {
+   "at": 8.0,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "kick",
+   "expression": "grin"
+  },
+  {
+   "at": 9.7,
+   "scene": "float",
+   "object": "ball",
+   "tint": "gold"
+  },
+  {
+   "at": 11.44,
+   "scene": "float",
+   "object": "trophy",
+   "tint": "gold"
+  },
+  {
+   "at": 12.72,
+   "scene": "void"
+  },
+  {
+   "at": 13.28,
+   "scene": "pitch",
+   "pose": "point",
+   "expression": "grin"
+  },
+  {
+   "at": 15.34,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "run"
+  },
+  {
+   "at": 16.54,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "kick"
+  },
+  {
+   "at": 17.58,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "jump",
+   "expression": "grin"
+  },
+  {
+   "at": 18.78,
+   "scene": "chart"
+  },
+  {
+   "at": 20.5,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "cheer",
+   "expression": "grin"
+  },
+  {
+   "at": 21.66,
+   "scene": "pitch",
+   "pose": "handsOnHead",
+   "expression": "shock"
+  },
+  {
+   "at": 23.7,
+   "scene": "crowd"
+  }
+ ],
+ "captions": [
+  {
+   "at": 0.0,
+   "t": "five-a-side isn't small football.",
+   "em": [
+    {
+     "word": "small",
+     "color": "#ff4d3d"
+    }
+   ]
+  },
+  {
+   "at": 1.74,
+   "t": "it's more football.",
+   "em": [
+    {
+     "word": "more",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 2.78,
+   "t": "in an english academy pilot,"
+  },
+  {
+   "at": 4.36,
+   "t": "under-9 players"
+  },
+  {
+   "at": 4.98,
+   "t": "played 4-a-side,",
+   "em": [
+    {
+     "word": "4aside",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 5.98,
+   "t": "then 8-a-side."
+  },
+  {
+   "at": 6.94,
+   "t": "in the small games they made"
+  },
+  {
+   "at": 8.0,
+   "t": "more than 2\u00d7 the passes,",
+   "em": [
+    {
+     "word": "2",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 9.7,
+   "t": "more than 3\u00d7 the shots on goal,",
+   "em": [
+    {
+     "word": "3",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 11.44,
+   "t": "and 6\u00d7 the goals.",
+   "em": [
+    {
+     "word": "6",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 12.72,
+   "t": "you see,"
+  },
+  {
+   "at": 13.28,
+   "t": "fewer players means more ball",
+   "em": [
+    {
+     "word": "more",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 14.56,
+   "t": "for everyone."
+  },
+  {
+   "at": 15.34,
+   "t": "nobody hides on the wing."
+  },
+  {
+   "at": 16.54,
+   "t": "everybody touches it,"
+  },
+  {
+   "at": 17.58,
+   "t": "everybody tries something."
+  },
+  {
+   "at": 18.78,
+   "t": "the big game has a lot of standing around.",
+   "em": [
+    {
+     "word": "standing",
+     "color": "#ff4d3d"
+    }
+   ]
+  },
+  {
+   "at": 20.5,
+   "t": "the small game has none.",
+   "em": [
+    {
+     "word": "none",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 21.66,
+   "t": "so if you never get the ball,"
+  },
+  {
+   "at": 23.02,
+   "t": "it's not you."
+  },
+  {
+   "at": 23.7,
+   "t": "it's the other 21 players.",
+   "em": [
+    {
+     "word": "21",
+     "color": "#ff4d3d"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "src": "swiss-tick",
+   "at": 8.0,
+   "vol": 0.3
+  },
+  {
+   "src": "swiss-tick",
+   "at": 9.7,
+   "vol": 0.3
+  },
+  {
+   "src": "swiss-pulse",
+   "at": 11.44,
+   "vol": 0.25
+  },
+  {
+   "src": "swiss-tick",
+   "at": 23.7,
+   "vol": 0.35
+  }
+ ]
+}

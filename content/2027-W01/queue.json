@@ -2,10 +2,10 @@
   "week": "2027-W01",
   "timezone": "Africa/Johannesburg",
   "generated_at": "2026-12-17T13:15:55.999Z",
-  "approved": false,
-  "approved_at": null,
-  "approved_by": null,
-  "approval_hash": null,
+  "approved": true,
+  "approved_at": "2026-12-27T21:23:57.720Z",
+  "approved_by": "Zoran (in chat)",
+  "approval_hash": "43c6bc52e701d0d0f2a406b7aa40671b07ad521d4d981278424a6098fb120a99",
   "items": [
     {
       "id": "2027-W01/01/tiktok",
@@ -39,7 +39,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/01/facebook",
@@ -75,7 +75,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/01/instagram",
@@ -111,6 +111,44 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": true
+    },
+    {
+      "id": "2027-W01/06/instagram",
+      "post": "06-lowpoly-more-football",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "trial": true,
+      "at": "2027-01-08T18:30:00+02:00",
+      "run_at": "2027-01-08T18:30:00+02:00",
+      "caption": "Small pitch. More football.\n\nIn an English academy pilot, under-9s played 4-a-side and 8-a-side. In the small games they made over twice the passes, over three times the shots and six times the goals. Fewer players, more ball for everyone.\n\nTag the mate who never gets passed to 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #fivesfootball #footballfacts #smallsidedgames #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#footballfacts",
+        "#smallsidedgames",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Small pitch. More football.\" A player stands on a 5-a-side pitch at dusk while a voice explains a youth academy pilot: four-a-side against eight-a-side. A clipboard, a league table and a gold trophy float by as the numbers land: twice the passes, three times the shots, six times the goals. Players run, kick and jump; a bar chart shows the standing around in the big game. Ends on a crowd of tiny figures and \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4",
+          "sha256": "c5b33fe93f8850b30269ad8c54d17ef47802831b2550602bfa6ad8a4498a30b8",
+          "file": "posts/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/06-lowpoly-more-football/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/06-lowpoly-more-football/publish/cover.jpg",
+        "sha256": "95e80917e8c8b2c9f2ce39d94ebc7b5a4edbe0ec206661268fa27d311ca854a5",
+        "file": "posts/06-lowpoly-more-football/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
       "excluded": false
     },
     {
@@ -144,7 +182,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/02/facebook",
@@ -179,7 +217,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/02/instagram",
@@ -214,6 +252,84 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": true
+    },
+    {
+      "id": "2027-W01/07/instagram",
+      "post": "07-lowpoly-basketball-court",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "trial": true,
+      "at": "2027-01-09T18:30:00+02:00",
+      "run_at": "2027-01-09T18:30:00+02:00",
+      "caption": "Five-a-side was born on a basketball court.\n\nMontevideo, 1930: a YMCA teacher had players, a basketball court and no full-size pitch, so he wrote his own game. Five a side and 40 minutes from basketball, keeper rules from water polo, goals from handball. It spread across South America and became futsal.\n\nWho in your group chat is still \"waiting to book the pitch\"? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #futsal #fivesfootball #footballhistory #footballfacts #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#futsal",
+        "#fivesfootball",
+        "#footballhistory",
+        "#footballfacts",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Born on a basketball court.\" A ball and a whistle float in a dark void while a voice tells how a YMCA teacher in Montevideo in 1930 had a basketball court and no full-size pitch, so he wrote his own game. A rule board, shirts and a stopwatch float by as the rules are listed. Players kick and cheer on a small pitch. Ends with a phone and a player slumped on a couch, \"your group chat is still waiting for someone to book the pitch\", then \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4",
+          "sha256": "120ff19c508b87f0b0f0bd71f7ac4f74d294a147679c3fd6f916d1ef0ed1712c",
+          "file": "posts/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/07-lowpoly-basketball-court/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/07-lowpoly-basketball-court/publish/cover.jpg",
+        "sha256": "8a992a2bc74f1c428acdfddff4876a483fb7f9b589da06b31dd2095634c9084f",
+        "file": "posts/07-lowpoly-basketball-court/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/08/instagram",
+      "post": "08-lowpoly-health-habit",
+      "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "trial": true,
+      "at": "2027-01-10T18:30:00+02:00",
+      "run_at": "2027-01-10T18:30:00+02:00",
+      "caption": "Your friends are a health habit.\n\nA review of 148 studies (over 300,000 people) found people with stronger social ties had 50% better odds of survival over the study periods. The strongest link: being properly part of a group. Same faces, same time, someone notices if you don't show up.\n\nTag the crew that would notice if you went quiet 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #fivesfootball #healthfacts #friendship #footballfacts #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#healthfacts",
+        "#friendship",
+        "#footballfacts",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Your friends are a health habit.\" Players cheer on a pitch while a voice explains a review of 148 studies and over 300,000 people. A clipboard floats by, a crowd of tiny figures stretches to the horizon and two bars grow on a chart. A phone glows, a player sits on a couch, hands on head, a league table and a calendar of weeks appear. Ends with players shouting on the pitch and \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4",
+          "sha256": "40923ae89484b68cc03e75e4474f444829725e7fce77fffe976c1b483e23c6a8",
+          "file": "posts/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/08-lowpoly-health-habit/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/08-lowpoly-health-habit/publish/cover.jpg",
+        "sha256": "0f0076aabaa2bf0bdfc2268d5f83a4be6f29316ad4677fab7d6be41af2f05499",
+        "file": "posts/08-lowpoly-health-habit/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
       "excluded": false
     },
     {
@@ -248,7 +364,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/03/facebook",
@@ -284,7 +400,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/03/instagram",
@@ -320,7 +436,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/04/tiktok",
@@ -353,7 +469,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/04/facebook",
@@ -388,7 +504,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/04/instagram",
@@ -423,7 +539,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/05/tiktok",
@@ -457,7 +573,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/05/facebook",
@@ -493,7 +609,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     },
     {
       "id": "2027-W01/05/instagram",
@@ -529,7 +645,7 @@
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": false
+      "excluded": true
     }
   ]
 }

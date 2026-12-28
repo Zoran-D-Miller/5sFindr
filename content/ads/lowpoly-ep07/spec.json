@@ -1,0 +1,23 @@
+{"hook":{"kicker":"148 studies · 308,849 people · 2010","lines":["Your friends","are a *health*","habit."]},
+"chunks":[
+{"s":"Your friends","t":"your friends are a health habit.","em":{"health":"g"},"shot":{"scene":"pitch","variant":"game","pose":"cheer","expression":"grin"}},
+{"s":"Researchers pooled","t":"researchers pooled 148 studies,","em":{"148":"g"},"shot":{"scene":"float","object":"clipboard","tint":"blue"}},
+{"s":"more than three","t":"more than 300,000 people.","shot":{"scene":"crowd"}},
+{"s":"People with stronger","t":"people with stronger social ties","shot":{"scene":"pitch","variant":"game","pose":"stand","expression":"grin"}},
+{"s":"had fifty","t":"had 50% better odds","em":{"50%":"g"},"shot":{"scene":"chart"}},
+{"s":"of survival","t":"of survival over the study periods."},
+{"s":"And it held","t":"and it held across age, sex","shot":{"scene":"crowd"}},
+{"s":"and starting health","t":"and starting health."},
+{"s":"You see,","t":"you see,","shot":{"scene":"void"}},
+{"s":"people with a crew","t":"people with a crew get checked on,","shot":{"scene":"float","object":"phone","tint":"green"}},
+{"s":"get dragged","t":"get dragged out of the house,","shot":{"scene":"couch","pose":"sitHandsOnHead","expression":"shock"}},
+{"s":"get noticed","t":"get noticed when they go quiet.","shot":{"scene":"pitch","pose":"point"}},
+{"s":"The strongest link","t":"the strongest link was for being","shot":{"scene":"board","variant":"table"}},
+{"s":"properly part","t":"properly part of a group.","em":{"group":"g"},"shot":{"scene":"pitch","variant":"game","pose":"run"}},
+{"s":"A weekly game","t":"a weekly game is exactly that.","shot":{"scene":"calendar","variant":"weeks"}},
+{"s":"Same faces","t":"same faces, same time,","shot":{"scene":"pitch","variant":"game","pose":"kick","expression":"grin"}},
+{"s":"and someone notices","t":"and someone notices if you don't show up.","em":{"notices":"g"},"shot":{"scene":"float","object":"shirts","tint":"purple"}},
+{"s":"So technically","t":"so technically, five-a-side is healthcare.","em":{"healthcare":"g"},"shot":{"scene":"float","object":"ball","tint":"green"}},
+{"s":"Just with more","t":"just with more shouting.","em":{"shouting":"r"},"shot":{"scene":"pitch","variant":"game","pose":"handsOnHead","expression":"shock"}}
+],
+"sfx":[{"src":"swiss-tick","chunk":1,"vol":0.3},{"src":"swiss-tick","chunk":4,"vol":0.35},{"src":"swiss-pulse","chunk":13,"vol":0.25},{"src":"swiss-tick","chunk":18,"vol":0.35}]}

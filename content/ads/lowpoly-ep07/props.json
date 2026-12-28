@@ -1,0 +1,60 @@
+{
+  "src": "body.mp4",
+  "format": "9x16",
+  "segments": [
+    {
+      "from": 0,
+      "to": 28.9
+    }
+  ],
+  "hook": {
+    "kicker": "148 studies \u00b7 308,849 people \u00b7 2010",
+    "lines": [
+      "Your friends",
+      "are a *health*",
+      "habit."
+    ],
+    "sec": 1.2
+  },
+  "end": {
+    "kicker": "Cape Town \u00b7 33.92\u00b0 S, 18.42\u00b0 E",
+    "headline": [
+      "Start the",
+      "game",
+      "*yourself.*"
+    ],
+    "cta": "Post your game free",
+    "site": "5sfindr.com/organise",
+    "plain": "Free 5-a-side in Cape Town",
+    "vo": "vo/endline.wav",
+    "voAt": 0.25,
+    "sec": 4.5
+  },
+  "sfx": [
+    {
+      "src": "swiss-lock",
+      "at": 0,
+      "vol": 0.5
+    },
+    {
+      "src": "swiss-tick",
+      "at": 1.2,
+      "vol": 0.45
+    },
+    {
+      "src": "swiss-lock",
+      "at": 28.9,
+      "vol": 0.7
+    },
+    {
+      "src": "swiss-glass",
+      "at": 29.28,
+      "vol": 0.3
+    },
+    {
+      "src": "swiss-out",
+      "at": -0.85,
+      "vol": 0.45
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+ "vo": "vo/narration.wav",
+ "sec": 28.65,
+ "shots": [
+  {
+   "at": 0.0,
+   "scene": "float",
+   "object": "ball",
+   "tint": "blue"
+  },
+  {
+   "at": 0.88,
+   "scene": "pitch",
+   "pose": "stand"
+  },
+  {
+   "at": 2.36,
+   "scene": "float",
+   "object": "trophy",
+   "tint": "blue"
+  },
+  {
+   "at": 4.2,
+   "scene": "float",
+   "object": "whistle",
+   "tint": "purple"
+  },
+  {
+   "at": 5.72,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "stand"
+  },
+  {
+   "at": 6.78,
+   "scene": "pitch",
+   "pose": "handsOnHead",
+   "expression": "shock"
+  },
+  {
+   "at": 8.04,
+   "scene": "board",
+   "variant": "fixtures"
+  },
+  {
+   "at": 9.46,
+   "scene": "float",
+   "object": "shirts",
+   "tint": "green"
+  },
+  {
+   "at": 11.7,
+   "scene": "float",
+   "object": "stopwatch",
+   "tint": "blue"
+  },
+  {
+   "at": 13.34,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "jump"
+  },
+  {
+   "at": 14.86,
+   "scene": "float",
+   "object": "ball",
+   "tint": "purple"
+  },
+  {
+   "at": 16.06,
+   "scene": "void"
+  },
+  {
+   "at": 16.66,
+   "scene": "pitch",
+   "pose": "point",
+   "expression": "grin"
+  },
+  {
+   "at": 18.3,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "kick",
+   "expression": "grin"
+  },
+  {
+   "at": 19.62,
+   "scene": "crowd"
+  },
+  {
+   "at": 22.02,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "cheer",
+   "expression": "grin"
+  },
+  {
+   "at": 23.22,
+   "scene": "float",
+   "object": "whistle",
+   "tint": "gold"
+  },
+  {
+   "at": 25.38,
+   "scene": "float",
+   "object": "phone",
+   "tint": "red"
+  },
+  {
+   "at": 26.84,
+   "scene": "couch",
+   "pose": "sit"
+  }
+ ],
+ "captions": [
+  {
+   "at": 0.0,
+   "t": "five-a-side was born"
+  },
+  {
+   "at": 0.88,
+   "t": "on a basketball court.",
+   "em": [
+    {
+     "word": "basketball",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 2.36,
+   "t": "montevideo, 1930."
+  },
+  {
+   "at": 4.2,
+   "t": "a ymca teacher had players,"
+  },
+  {
+   "at": 5.72,
+   "t": "a basketball court,"
+  },
+  {
+   "at": 6.78,
+   "t": "and no full-size pitch.",
+   "em": [
+    {
+     "word": "no",
+     "color": "#ff4d3d"
+    }
+   ]
+  },
+  {
+   "at": 8.04,
+   "t": "so he wrote his own game.",
+   "em": [
+    {
+     "word": "own",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 9.46,
+   "t": "5 players a side,",
+   "em": [
+    {
+     "word": "5",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 10.46,
+   "t": "from basketball."
+  },
+  {
+   "at": 11.7,
+   "t": "40 minutes,",
+   "em": [
+    {
+     "word": "40",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 12.26,
+   "t": "from basketball."
+  },
+  {
+   "at": 13.34,
+   "t": "goalkeeper rules from water polo."
+  },
+  {
+   "at": 14.86,
+   "t": "the goals from handball."
+  },
+  {
+   "at": 16.06,
+   "t": "you see,"
+  },
+  {
+   "at": 16.66,
+   "t": "he didn't wait for a proper field.",
+   "em": [
+    {
+     "word": "didnt",
+     "color": "#ff4d3d"
+    }
+   ]
+  },
+  {
+   "at": 18.3,
+   "t": "he used the space he had.",
+   "em": [
+    {
+     "word": "had",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 19.62,
+   "t": "the ymca spread his game across south america,"
+  },
+  {
+   "at": 22.02,
+   "t": "and it became futsal.",
+   "em": [
+    {
+     "word": "futsal",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 23.22,
+   "t": "all because one teacher stopped waiting."
+  },
+  {
+   "at": 25.38,
+   "t": "meanwhile, your group chat"
+  },
+  {
+   "at": 26.24,
+   "t": "is still waiting",
+   "em": [
+    {
+     "word": "waiting",
+     "color": "#ff4d3d"
+    }
+   ]
+  },
+  {
+   "at": 26.84,
+   "t": "for someone to book the pitch."
+  }
+ ],
+ "sfx": [
+  {
+   "src": "swiss-tick",
+   "at": 2.36,
+   "vol": 0.3
+  },
+  {
+   "src": "swiss-tick",
+   "at": 9.46,
+   "vol": 0.3
+  },
+  {
+   "src": "swiss-tick",
+   "at": 11.7,
+   "vol": 0.3
+  },
+  {
+   "src": "swiss-pulse",
+   "at": 22.02,
+   "vol": 0.25
+  },
+  {
+   "src": "swiss-tick",
+   "at": 26.84,
+   "vol": 0.35
+  }
+ ]
+}
