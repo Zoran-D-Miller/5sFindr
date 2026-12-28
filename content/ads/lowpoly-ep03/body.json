@@ -1,0 +1,291 @@
+{
+ "vo": "vo/narration.wav",
+ "sec": 26.55,
+ "shots": [
+  {
+   "at": 0,
+   "scene": "float",
+   "object": "bone",
+   "tint": "blue"
+  },
+  {
+   "at": 1.46,
+   "scene": "track",
+   "variant": "hero"
+  },
+  {
+   "at": 2.82,
+   "scene": "float",
+   "object": "clipboard",
+   "tint": "purple"
+  },
+  {
+   "at": 4.48,
+   "scene": "calendar",
+   "variant": "weeks"
+  },
+  {
+   "at": 5.34,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "kick",
+   "expression": "grin"
+  },
+  {
+   "at": 6.2,
+   "scene": "track",
+   "variant": "runners"
+  },
+  {
+   "at": 6.9,
+   "scene": "float",
+   "object": "stopwatch",
+   "tint": "blue"
+  },
+  {
+   "at": 8.26,
+   "scene": "float",
+   "object": "bone",
+   "variant": "dense",
+   "tint": "green"
+  },
+  {
+   "at": 10.86,
+   "scene": "track",
+   "variant": "runners"
+  },
+  {
+   "at": 12.1,
+   "scene": "track",
+   "variant": "loop"
+  },
+  {
+   "at": 15.04,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "run"
+  },
+  {
+   "at": 16.66,
+   "scene": "pitch",
+   "pose": "kick",
+   "expression": "grin"
+  },
+  {
+   "at": 17.62,
+   "scene": "float",
+   "object": "bone",
+   "variant": "dense",
+   "tint": "purple"
+  },
+  {
+   "at": 19.94,
+   "scene": "pitch",
+   "variant": "game",
+   "pose": "jump",
+   "expression": "grin"
+  },
+  {
+   "at": 22.88,
+   "scene": "track",
+   "variant": "runners"
+  },
+  {
+   "at": 23.76,
+   "scene": "track",
+   "variant": "hero",
+   "expression": "grin"
+  },
+  {
+   "at": 25.1,
+   "scene": "float",
+   "object": "bone",
+   "variant": "bored",
+   "tint": "purple"
+  }
+ ],
+ "captions": [
+  {
+   "at": 0,
+   "t": "if you want stronger bones,"
+  },
+  {
+   "at": 1.46,
+   "t": "jogging might be"
+  },
+  {
+   "at": 2.02,
+   "t": "the slow way.",
+   "em": [
+    {
+     "word": "slow",
+     "color": "#ff4d3d"
+    }
+   ]
+  },
+  {
+   "at": 2.82,
+   "t": "in copenhagen,"
+  },
+  {
+   "at": 3.92,
+   "t": "untrained women"
+  },
+  {
+   "at": 4.48,
+   "t": "spent 14 weeks",
+   "em": [
+    {
+     "word": "14",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 5.34,
+   "t": "either playing football"
+  },
+  {
+   "at": 6.2,
+   "t": "or running,"
+  },
+  {
+   "at": 6.9,
+   "t": "about 2 hours a week."
+  },
+  {
+   "at": 8.26,
+   "t": "the footballers' shin bones"
+  },
+  {
+   "at": 9.22,
+   "t": "got around 2% denser.",
+   "em": [
+    {
+     "word": "2%",
+     "color": "#62e36b"
+    },
+    {
+     "word": "denser",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 10.86,
+   "t": "the runners gained less.",
+   "em": [
+    {
+     "word": "less",
+     "color": "#ff4d3d"
+    }
+   ]
+  },
+  {
+   "at": 12.1,
+   "t": "you see,"
+  },
+  {
+   "at": 12.82,
+   "t": "running is the same smooth step,"
+  },
+  {
+   "at": 14.2,
+   "t": "over and over."
+  },
+  {
+   "at": 15.04,
+   "t": "football is sprints,"
+  },
+  {
+   "at": 16.04,
+   "t": "stops,"
+  },
+  {
+   "at": 16.66,
+   "t": "turns and kicks,"
+  },
+  {
+   "at": 17.62,
+   "t": "and bone builds up"
+  },
+  {
+   "at": 18.4,
+   "t": "where the load is"
+  },
+  {
+   "at": 19.02,
+   "t": "sudden and different.",
+   "em": [
+    {
+     "word": "sudden",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 19.94,
+   "t": "the footballers also"
+  },
+  {
+   "at": 20.74,
+   "t": "jumped harder",
+   "em": [
+    {
+     "word": "harder",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 21.3,
+   "t": "and got stronger hamstrings."
+  },
+  {
+   "at": 22.88,
+   "t": "the runners didn't.",
+   "em": [
+    {
+     "word": "didn't",
+     "color": "#ff4d3d"
+    }
+   ]
+  },
+  {
+   "at": 23.76,
+   "t": "so keep jogging if you want."
+  },
+  {
+   "at": 25.1,
+   "t": "but your shins are bored.",
+   "em": [
+    {
+     "word": "bored",
+     "color": "#ff4d3d"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "src": "swiss-tick",
+   "at": 4.48,
+   "vol": 0.3
+  },
+  {
+   "src": "swiss-tick",
+   "at": 9.22,
+   "vol": 0.35
+  },
+  {
+   "src": "swiss-pulse",
+   "at": 10.8,
+   "vol": 0.25
+  },
+  {
+   "src": "swiss-tick",
+   "at": 25.1,
+   "vol": 0.35
+  }
+ ]
+}

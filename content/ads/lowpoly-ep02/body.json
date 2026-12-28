@@ -1,0 +1,297 @@
+{
+ "vo": "vo/narration.wav",
+ "sec": 33.0,
+ "shots": [
+  {
+   "at": 0,
+   "scene": "island"
+  },
+  {
+   "at": 1.98,
+   "scene": "yard",
+   "variant": "line"
+  },
+  {
+   "at": 4.34,
+   "scene": "yard",
+   "variant": "ask"
+  },
+  {
+   "at": 5.42,
+   "scene": "calendar",
+   "variant": "saturdays"
+  },
+  {
+   "at": 7.32,
+   "scene": "float",
+   "object": "cross",
+   "tint": "red"
+  },
+  {
+   "at": 8.28,
+   "scene": "float",
+   "object": "ball",
+   "tint": "green"
+  },
+  {
+   "at": 9.8,
+   "scene": "yard",
+   "variant": "match"
+  },
+  {
+   "at": 11.32,
+   "scene": "board",
+   "variant": "fixtures"
+  },
+  {
+   "at": 13.28,
+   "scene": "float",
+   "object": "whistle",
+   "tint": "blue"
+  },
+  {
+   "at": 14.0,
+   "scene": "board",
+   "variant": "table"
+  },
+  {
+   "at": 15.32,
+   "scene": "yard",
+   "variant": "line"
+  },
+  {
+   "at": 18.22,
+   "scene": "float",
+   "object": "shirts",
+   "tint": "purple"
+  },
+  {
+   "at": 19.88,
+   "scene": "shelf"
+  },
+  {
+   "at": 22.92,
+   "scene": "yard",
+   "variant": "crowd"
+  },
+  {
+   "at": 25.56,
+   "scene": "float",
+   "object": "trophy",
+   "tint": "gold"
+  },
+  {
+   "at": 28.92,
+   "scene": "island"
+  },
+  {
+   "at": 30.66,
+   "scene": "calendar",
+   "variant": "tuesday"
+  }
+ ],
+ "captions": [
+  {
+   "at": 0,
+   "t": "from december 1964",
+   "em": [
+    {
+     "word": "1964",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 1.98,
+   "t": "prisoners on robben island"
+  },
+  {
+   "at": 3.22,
+   "t": "just off cape town"
+  },
+  {
+   "at": 4.34,
+   "t": "asked to play football"
+  },
+  {
+   "at": 5.42,
+   "t": "every single saturday",
+   "em": [
+    {
+     "word": "saturday",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 6.5,
+   "t": "for years,"
+  },
+  {
+   "at": 7.32,
+   "t": "the answer was no.",
+   "em": [
+    {
+     "word": "no",
+     "color": "#ff4d3d"
+    }
+   ]
+  },
+  {
+   "at": 8.28,
+   "t": "when they finally got a yes,",
+   "em": [
+    {
+     "word": "yes",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 9.8,
+   "t": "they didn't just"
+  },
+  {
+   "at": 10.36,
+   "t": "kick a ball around."
+  },
+  {
+   "at": 11.32,
+   "t": "you see,"
+  },
+  {
+   "at": 12.0,
+   "t": "a league needs fixtures,"
+  },
+  {
+   "at": 13.28,
+   "t": "referees,"
+  },
+  {
+   "at": 14.0,
+   "t": "and someone keeping score."
+  },
+  {
+   "at": 15.32,
+   "t": "so they built all of it:"
+  },
+  {
+   "at": 16.56,
+   "t": "the makana football association.",
+   "em": [
+    {
+     "word": "makana",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 18.22,
+   "t": "9 clubs,",
+   "em": [
+    {
+     "word": "9",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 19.08,
+   "t": "3 leagues,",
+   "em": [
+    {
+     "word": "3",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 19.88,
+   "t": "and the fifa rulebook,"
+  },
+  {
+   "at": 21.06,
+   "t": "one of the few books"
+  },
+  {
+   "at": 21.96,
+   "t": "in the prison library."
+  },
+  {
+   "at": 22.92,
+   "t": "more than half the prisoners"
+  },
+  {
+   "at": 23.86,
+   "t": "took part,"
+  },
+  {
+   "at": 24.38,
+   "t": "across political lines."
+  },
+  {
+   "at": 25.56,
+   "t": "in 2007,",
+   "em": [
+    {
+     "word": "2007",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 27.28,
+   "t": "fifa made them honorary members.",
+   "em": [
+    {
+     "word": "honorary",
+     "color": "#62e36b"
+    }
+   ]
+  },
+  {
+   "at": 28.92,
+   "t": "so they ran a full league"
+  },
+  {
+   "at": 29.84,
+   "t": "from prison."
+  },
+  {
+   "at": 30.66,
+   "t": "and you can't organise"
+  },
+  {
+   "at": 31.62,
+   "t": "one game on a tuesday?",
+   "em": [
+    {
+     "word": "tuesday",
+     "color": "#ff4d3d"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "src": "swiss-pulse",
+   "at": 7.2,
+   "vol": 0.3
+  },
+  {
+   "src": "swiss-glass",
+   "at": 8.28,
+   "vol": 0.28
+  },
+  {
+   "src": "swiss-tick",
+   "at": 18.22,
+   "vol": 0.35
+  },
+  {
+   "src": "swiss-tick",
+   "at": 25.56,
+   "vol": 0.35
+  }
+ ]
+}

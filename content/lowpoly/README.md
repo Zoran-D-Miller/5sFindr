@@ -44,6 +44,14 @@ Lines are from the football play-vs-watch script.
 Add a function to `scenes.ts` that returns `{ scene, camera, animate }` and list it in `SCENES`.
 Helpers in `kit.ts`: `box`, `cyl`, `blob`, `plane`, `ball`, `silhouette`, grainy `canvasTex` textures, `flatLights`.
 
+## Whole episodes (PolyEpisode)
+
+`PolyEpisode` renders a full fact short from one JSON (`ads/<slug>/body.json`): `shots` (scene + variant/object/tint, start time),
+`captions` (timed, with green/red emphasis words), the narration and sfx. Wrap the result with `LowPolyTrial` for the hook
+and end card. More sets live in `sets.ts` (island, yard, calendar, board, shelf, float, track, crowd, chart).
+Voice prep: `scripts/lowpoly_vo.py` turns a luvvoice MP3 into a levelled `vo/narration.wav` + word timings.
+Examples and rebuild commands: `ads/lowpoly-eps-REVIEW.md`.
+
 ## Options checked (24 Dec 2026)
 
 | Option | Free and unlimited? | Commercial use | Verdict |

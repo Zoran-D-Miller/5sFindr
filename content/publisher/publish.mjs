@@ -135,7 +135,10 @@ async function instagram(item, entry, save, log) {
   if (!entry.container_id) {
     let params;
     if (item.kind === "reel") {
-      params = { media_type: "REELS", video_url: item.media[0].url, caption: item.caption, share_to_feed: "true", ...aiParams(item) };
+      params = { media_type: "REELS", video_url: item.media[0].url, caption: item.caption, ...aiParams(item) };
+      // trial: shown to non-followers first; Instagram shares it to followers if it performs
+      if (item.trial) params.trial_params = JSON.stringify({ graduation_strategy: "SS_PERFORMANCE" });
+      else params.share_to_feed = "true";
       if (item.cover?.url) params.cover_url = item.cover.url;
     } else {
       const children = [];
@@ -343,7 +346,7 @@ for (const week of weeks) {
     }
     const noUrl = it.media.some((m) => !/^https:\/\//.test(m.url ?? ""));
     if (dryRun) {
-      const what = it.platform === "tiktok" ? "UPLOAD TO TIKTOK INBOX (draft)" : `PUBLISH ${it.kind.toUpperCase()}`;
+      const what = it.platform === "tiktok" ? "UPLOAD TO TIKTOK INBOX (draft)" : `PUBLISH ${it.trial ? "TRIAL " : ""}${it.kind.toUpperCase()}`;
       console.log(`  ▶ WOULD     ${tag}  → ${what}${it.ai_label ? ` · AI label (${it.ai_reason})` : ""}${noUrl ? "  ⚠ media has no public URL" : ""}`);
       console.log(`              media: ${it.media.map((m) => m.url ?? m.path).join(", ")}`);
       console.log(`              caption: ${JSON.stringify(it.caption.slice(0, 110))}${it.caption.length > 110 ? "…" : ""}`);

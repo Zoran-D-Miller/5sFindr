@@ -18,9 +18,12 @@ export type PolyProps = {
   emphasis?: { word: string; color: string }[];
   expression?: Expression;
   pose?: Pose;
+  variant?: string;
+  object?: string;
+  tint?: string;
 };
 
-export const PolyStill: React.FC<PolyProps> = ({ scene, caption, emphasis = [], expression, pose }) => {
+export const PolyStill: React.FC<PolyProps> = ({ scene, caption, emphasis = [], expression, pose, variant, object, tint }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -32,12 +35,12 @@ export const PolyStill: React.FC<PolyProps> = ({ scene, caption, emphasis = [], 
     renderer.setPixelRatio(1);
     renderer.setSize(LOW_W, LOW_H, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    world.current = { built: SCENES[scene]({ expression, pose }), renderer };
+    world.current = { built: SCENES[scene]({ expression, pose, variant, object, tint }), renderer };
     return () => {
       renderer.dispose();
       world.current = null;
     };
-  }, [scene, expression, pose]);
+  }, [scene, expression, pose, variant, object, tint]);
 
   useLayoutEffect(() => {
     const w = world.current;
@@ -45,9 +48,8 @@ export const PolyStill: React.FC<PolyProps> = ({ scene, caption, emphasis = [], 
     w.built.animate(frame / fps);
     w.renderer.render(w.built.scene, w.built.camera);
     continueRender(handle);
-  }, [frame, fps, handle, scene, expression, pose]);
+  }, [frame, fps, handle, scene, expression, pose, variant, object, tint]);
 
-  const words = (caption ?? "").toLowerCase().split(/\s+/).filter(Boolean);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <canvas
@@ -56,34 +58,40 @@ export const PolyStill: React.FC<PolyProps> = ({ scene, caption, emphasis = [], 
         height={LOW_H}
         style={{ width: LOW_W * SCALE, height: LOW_H * SCALE, imageRendering: "pixelated" }}
       />
-      {words.length > 0 && (
-        <div
-          style={{
-            position: "absolute",
-            top: "64%",
-            left: 60,
-            right: 60,
-            textAlign: "center",
-            fontFamily,
-            fontWeight: 800,
-            fontSize: 104,
-            lineHeight: 1.05,
-            color: "#ffe53b",
-            WebkitTextStroke: "14px #000",
-            paintOrder: "stroke fill",
-          }}
-        >
-          {words.map((wd, i) => {
-            const em = emphasis.find((e) => e.word.toLowerCase() === wd.replace(/[^a-z0-9]/g, ""));
-            return (
-              <span key={i} style={em ? { color: em.color, fontSize: 124 } : undefined}>
-                {wd}
-                {i < words.length - 1 ? " " : ""}
-              </span>
-            );
-          })}
-        </div>
-      )}
+      {caption ? <PolyCaption text={caption} emphasis={emphasis} /> : null}
     </AbsoluteFill>
+  );
+};
+
+// Caption at full resolution: yellow, black outline, lowercase, key words bigger in green or red.
+export const PolyCaption: React.FC<{ text: string; emphasis?: { word: string; color: string }[] }> = ({ text, emphasis = [] }) => {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: "64%",
+        left: 60,
+        right: 60,
+        textAlign: "center",
+        fontFamily,
+        fontWeight: 800,
+        fontSize: 104,
+        lineHeight: 1.05,
+        color: "#ffe53b",
+        WebkitTextStroke: "14px #000",
+        paintOrder: "stroke fill",
+      }}
+    >
+      {words.map((wd, i) => {
+        const em = emphasis.find((e) => e.word.toLowerCase() === wd.replace(/[^a-z0-9%.]/g, "").replace(/\.$/, ""));
+        return (
+          <span key={i} style={em ? { color: em.color, fontSize: 124 } : undefined}>
+            {wd}
+            {i < words.length - 1 ? " " : ""}
+          </span>
+        );
+      })}
+    </div>
   );
 };
