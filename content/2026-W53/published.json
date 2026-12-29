@@ -2,8 +2,10 @@
   "week": "2026-W53",
   "items": {
     "2026-W53/06/instagram": {
-      "status": "claimed",
-      "claimed_at": "2026-12-29T17:03:16.977Z"
+      "status": "failed",
+      "claimed_at": "2026-12-29T17:03:16.977Z",
+      "at": "2026-12-29T17:05:08.196Z",
+      "error": "Graph POST 17841423545765533/media: Application does not have permission for this action"
     }
   },
   "notices": {}
