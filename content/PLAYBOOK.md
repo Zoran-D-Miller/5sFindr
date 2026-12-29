@@ -95,9 +95,9 @@ Keep the attention up the whole way:
   A marked line glitches only its marked words, so an approved take stays exactly the same.
   Never on the brand, the site or the offer: those must be crystal clear.
 - **Sound design, never music** (Zoran's rule): no songs, beats, melodies or scores, and no trending audio. Each short
-  gets 1–2 effect cues per segment from the library in `VOICE.md` (CRT on at frame 0, IM alerts on chat messages,
-  static and glitch bursts on cuts, dial-up under "connecting" moments, CRT off at the very end so it loops back to
-  the start) over the "machine" room tone. Effects mark cuts and reveals. They never cover a word that matters.
+  gets 0–1 effect cues per segment from the `swiss-*` set in `VOICE.md` (`swiss-air` at frame 0, `swiss-glass` when a
+  message arrives, `swiss-tick` on cuts, `swiss-scan` under "connecting" moments, `swiss-out` at the very end) over the
+  "air" room tone. Effects mark cuts and reveals. They never cover a word that matters.
 - Write `voText` the way you'd say it to a mate:
   - Short lines, one breath each (≤ 12 words). Fragments are good: "Two short. Again."
   - Contractions ("you're", "can't"). Questions lift the voice; use one or two per post.
@@ -130,8 +130,8 @@ true on the feed that day:
 
 1. **No fake scarcity.** Only real mechanics: area unlocks (50 players + 3 weekly games), founding numbers (first 500), founding organiser spots. No "only 3 spots left!" unless it's a real game.
 2. **No fake traction.** Never show made-up user numbers, area progress or testimonials. All areas are at 0 until real signups exist.
-3. **Unbuilt features are labelled** "building now" / "coming soon". Today: guest join + "I'm in" (S2), who's paid + weekly repeat + organiser signup (S3), no-show tools (S4), progress board + founding numbers in the UI (S5).
-4. **Players can't join games yet.** CTAs are "Join the list" / "Get early access" / "Run a game?", not "Download" or "Book now".
+3. **Unbuilt features are labelled** "building now" / "coming soon". S1–S6 are built, so guest join, organiser tools, no-show tools and the progress board need no label. Check [LAUNCH-HANDOFF.md](../LAUNCH-HANDOFF.md) for what's live before showing anything newer.
+4. **The app is open: players can join games.** Pick the CTA from "The funnel" above. Never "Join the list", "Get early access", "Download" or "Book now".
 5. **Mocked screens are mocks.** Built from real components, fictional names, public venues. Real recordings come after S1.
 6. **AI people are never presented as real users,** and AI shorts always carry a disclosure (see `cinematic/README.md`).
 7. **No one else's footage** without permission (copyright strikes kill new accounts). Use Stitch/Duet or ask creators and credit them.
