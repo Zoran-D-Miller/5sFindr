@@ -17,7 +17,7 @@ A phone lights up face-down in a dark room. Someone, somewhere, is short a playe
 
 - Titles (on screen): "SOMEONE'S SHORT A PLAYER." → "33.902° S, 18.409° E · WED 19:00"
 - Plain line (on screen throughout): "Free 5-a-side games in Cape Town · 5sfindr.com"
-- Disclosure chip: "AI-generated scenes · real app screens"
+- AI disclosure: in the description only, nothing on screen
 
 **Voice-over (Zoran, one file: `vo/c1-vo.wav`, about 13 s, unhurried, almost a whisper at first):**
 > "Somewhere in Cape Town, someone's short a player tonight.

@@ -112,6 +112,7 @@ for (const slug of fs.readdirSync(postsDir).sort()) {
   const cover = kind === "reel" ? { path: rel("cover.png"), url: null, sha256: null } : null;
   const ai = props.aiVoice === true || props.type === "cinematic";
   const aiReason = props.type === "cinematic" ? "AI-generated video" : ai ? `AI voiceover (${props.voice ?? "Kokoro"})` : null;
+  const aiLine = props.type === "cinematic" ? "AI-generated scenes, real app screens." : "AI voiceover.";
   const alt = altText(secs);
   const capTT = caption(secs["Caption: TikTok"]);
   const capIG = caption(secs["Caption: Instagram + Facebook"]);
@@ -127,7 +128,8 @@ for (const slug of fs.readdirSync(postsDir).sort()) {
       warnings.push(`${slug}: no ${platform} caption, skipped`);
       continue;
     }
-    const body = cap.text; // no "AI voiceover." caption line since 24 Dec 2026; ai_label still sets the platform flag
+    // Descriptions carry the AI disclosure, the video never does (Zoran, 29 Dec 2026). Skipped if the caption already says it.
+    const body = ai && !/\bAI\b/.test(cap.text) ? `${cap.text}\n\n${aiLine}` : cap.text;
     const at = sastIso(day, time);
     items.push({
       id: `${week}/${num}/${platform}`,

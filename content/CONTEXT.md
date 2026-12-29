@@ -30,7 +30,7 @@ instead of a `check.md` per stage.
 | Sat/Sun (~20 min) | Zoran | Watch the videos and slides (`REVIEW.md` lists the decisions only you can make). Then say **"approve W48"** in Claude Code, or "approve W48 except 05" / "except 07 on TikTok". |
 | Right after | Claude | `npm run approve 2026-W48` (with `-- --exclude 05,07/tiktok` if needed): uploads the media, marks the queue approved, pushes it to the `content-queue` branch. |
 | All week | GitHub Action | Every ~15 min: posts due Instagram + Facebook items, and drops each TikTok video in your TikTok inbox 30 min before its time, with the caption on the "Content publisher" GitHub issue. |
-| Daily (~1 min) | Zoran | TikTok: open the draft, paste the caption, turn on "AI-generated content", optionally add a sound, then Post. |
+| Daily (~1 min) | Zoran | TikTok: open the draft, paste the caption, turn on "AI-generated content", keep the original sound, then Post. |
 | Daily (~15 min) | Zoran | Replies, DMs and one or two stories. **Never automated.** |
 
 ## Where files go (Zoran's rule: nothing outside `5sFindr PWA/`)
@@ -47,10 +47,10 @@ Every file and folder this batch makes stays inside the `5sFindr PWA` folder. Ne
 ## Guardrails (every stage)
 
 - No fake scarcity, fake numbers, fake testimonials or fake users. Real mechanics only: area unlock at 50 players + 3 weekly games, founding numbers, founding organiser spots.
-- AI voice posts keep the platform AI flags only: no on-screen chip, no caption line (Zoran, 24 Dec 2026; `VOICE.md`). Never write a voice line that claims to be Zoran or a player.
+- AI is disclosed in the description plus the platform AI flags, never on screen (Zoran, 29 Dec 2026; `VOICE.md`). Never write a voice line that claims to be Zoran or a player.
 - Never use `z-seed profiles images/` (may be real people) unless Zoran has confirmed consent.
 - No competitor names in posts. No one else's footage without permission.
-- AI cinematic shorts follow `content/cinematic/README.md`: disclosed, never presented as real users, real UI composited (never AI UI).
+- AI cinematic shorts follow `content/cinematic/README.md`: disclosed in the description, never presented as real users, real UI composited (never AI UI).
 - Never approve without Zoran's explicit "approve <week>", never set `CONTENT_PUBLISH_ENABLED`, never touch their tokens or secrets, and never reply to comments or DMs.
 
 ## Reference shelf

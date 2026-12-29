@@ -10,7 +10,7 @@ New in Cape Town, nobody to play with. A phone buzzes. One link, one spot. He la
 - **Feeling:** premium, night, almost secret, but the plain line says it's open to everyone.
 - **Honest claim:** one shared link lets a stranger nearby claim a spot. True today.
 - **Islamic principles:** no faces (hands, boots, backs, silhouettes), men only, full-length trousers, no music (Veo's own audio is muted by the template), nothing haram in frame. See `../README.md` §3.
-- **Labels:** on-screen chip "AI-generated scenes · real app screens" + TikTok "AI-generated content" + IG/FB "AI info". The Veo watermark stays.
+- **Labels:** AI line in the description (nothing on screen) + TikTok "AI-generated content" + IG/FB "AI info". The Veo watermark stays.
 
 ## Copy
 
