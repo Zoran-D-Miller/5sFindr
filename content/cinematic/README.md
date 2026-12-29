@@ -77,7 +77,7 @@ concept → storyboard + shot list → character sheet → reference stills → 
 - **Two-line rule:** every teaser carries the plain line "Free 5-a-side games in Cape Town · 5sfindr.com". The template keeps it on screen the whole time.
 - **No real people's likeness**, no celebrities, no club crests or kit brands, no recognisable private venues by name. Public places (Green Point, Sea Point) are fine as settings.
 - **Don't use `z-seed profiles images/`** as references (they may be real people) unless Zoran confirms consent.
-- **Voice:** Zoran's own voice by default. A cloned voice is AI audio and must be labelled (see `../VOICE.md`).
+- **Voice:** the AI robot narrator by default, with the platform AI flags (see `../VOICE.md`).
 
 ## 4. Meta's rule on photorealistic AI (checked 15 Nov 2026)
 

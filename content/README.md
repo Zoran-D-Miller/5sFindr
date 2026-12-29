@@ -7,38 +7,10 @@ from a free GitHub Action. TikTok gets drafts in the inbox, because unaudited ap
 **Nothing posts until Zoran has finished `AUTOPOST-SETUP.md` and says "approve <week>" in chat.**
 Replies, comments and DMs are never automated.
 
-```
-content/
-  README.md          ← this file: the weekly workflow
-  AUTOPOST-SETUP.md  ← one-time setup: Supabase bucket, Meta app + Page token, TikTok app, GitHub secrets
-  PLAYBOOK.md        ← pillars, cadence, brand rules, hooks, honesty rules
-  VOICE.md           ← the AI voice (Chatterbox / Kokoro), the AI label rules, and recording your own lines (optional)
-  voice.json         ← voice engine, voice, speed, pacing, robot narrator, sound bed, effects
-  studio/            ← Remotion project: carousel + short + cinematic templates, voice/queue/approve scripts
-  publisher/         ← publish.mjs (run by .github/workflows/content-publish.yml), connect.mjs (account set-up)
-  2026-W47/          ← one folder per ISO week
-    PLAN.md          ← the week at a glance: calendar, stories, reply routine
-    REVIEW.md        ← Zoran's review checklist
-    queue.json       ← what posts where and when (SAST); unapproved until Zoran approves
-    vo/              ← voice lines (npm run voice makes these from props.json voText)
-    posts/NN-slug/
-      post.md        ← script, voice lines, captions, hashtags, alt text, notes
-      props.json     ← the template input (edit text + voText here, then re-voice and re-render)
-      slides/*.png   ← carousels (1080×1350)
-      <id>.mp4 + cover.png ← shorts (1080×1920)
-  cinematic/         ← AI cinematic shorts: generator choice, pipeline, 3 concepts + prompt packs
-```
+The pipeline, folder layout and weekly timetable are in `CONTEXT.md`. This file is the reference for commands,
+posting, footage and licences.
 
-## The week (about 20 min of Zoran's time, plus ~1 min a day for TikTok and 15 min a day for replies)
-
-| When | Who | What |
-|---|---|---|
-| Fri or Sat | Claude | **`/content-week`**: plans 10 posts, writes `content/<YYYY-Www>/`, voices the shorts (`npm run voice`), renders, writes `queue.json` (unapproved) and `REVIEW.md`. |
-| Sat/Sun (~20 min) | Zoran | Watch the videos and slides (`REVIEW.md` lists the decisions only you can make). Then say **"approve W48"** in Claude Code, or "approve W48 except 05" / "except 07 on TikTok". |
-| Right after | Claude | `npm run approve 2026-W48` (with `-- --exclude 05,07/tiktok` if needed): uploads the media, marks the queue approved, pushes it to the `content-queue` branch. |
-| All week | GitHub Action | Every ~15 min: posts due Instagram + Facebook items, and drops each TikTok video in your TikTok inbox 30 min before its time, with the caption on the "Content publisher" GitHub issue. |
-| Daily (~1 min) | Zoran | TikTok: open the draft, paste the caption, turn on "AI-generated content", optionally add a sound, then Post. |
-| Daily (~15 min) | Zoran | Replies, DMs and one or two stories. **Never automated.** |
+## Commands and posting
 
 ### Commands (run in `content/studio/`)
 
