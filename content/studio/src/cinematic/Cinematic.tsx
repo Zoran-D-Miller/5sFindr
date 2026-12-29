@@ -12,7 +12,7 @@ import {
 } from "remotion";
 import { C, F, PLAIN_LINE, SAFE_9x16 } from "../brand";
 import { Atmosphere, Grain } from "../components/Atmosphere";
-import { CoordTag, Disclosure, PlainLine } from "../components/Brandmarks";
+import { CoordTag, PlainLine } from "../components/Brandmarks";
 import { Captions } from "../components/Captions";
 import { EndCard } from "../components/EndCard";
 import { BareScreen, PhoneFrame, ScreenView } from "../components/Phone";
@@ -22,8 +22,8 @@ import { cornerPinMatrix, cornersAt } from "./homography";
 // The Remotion edit for AI cinematic shorts.
 // Clips are generated at 9:16 (1080x1920). A 1080x1920 "stage" holds the clip and
 // any real-UI corner pin; the stage is then cover-fitted to 9:16, 4:5 or 1:1, so a
-// pin keyed once works in every export. Titles, captions, the plain line and the
-// AI disclosure are laid out per aspect, outside the stage.
+// pin keyed once works in every export. Titles, captions and the plain line
+// are laid out per aspect, outside the stage. The AI disclosure goes in the post description, never on screen.
 export const CINE_FPS = 30;
 const END_SEC = 2.8;
 const SIZES = { "9:16": [1080, 1920], "4:5": [1080, 1350], "1:1": [1080, 1080] } as const;
@@ -79,13 +79,10 @@ export const Cinematic: React.FC<CinematicProps> = (p) => {
       <Sequence from={at} durationInFrames={Math.round(END_SEC * CINE_FPS)} name="end card">
         <EndCard coord={p.coord} />
       </Sequence>
-      {/* persistent: two-line rule + AI disclosure */}
+      {/* persistent: two-line rule */}
       {/* 9:16 sits above the TikTok/Reels caption UI; 4:5 and 1:1 feeds have no overlay at the bottom */}
       <div style={{ position: "absolute", left: 70 * u, right: 150, bottom: p.aspect === "9:16" ? SAFE_9x16.bottom : height * 0.075, display: "flex", flexDirection: "column", gap: 14 }}>
         <PlainLine text={p.plainLine ?? PLAIN_LINE} size={(p.aspect === "9:16" ? 34 : 30) * u} />
-        <div style={{ display: "flex" }}>
-          <Disclosure text={p.disclosure ?? "AI-generated scenes · real app screens"} size={20 * u} />
-        </div>
       </div>
       {p.coord && (
         <div style={{ position: "absolute", top: height * 0.1, left: 70 * u }}>

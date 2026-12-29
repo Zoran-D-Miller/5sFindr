@@ -79,24 +79,6 @@ export const PlainLine: React.FC<{ text: string; size?: number }> = ({ text, siz
   </div>
 );
 
-// "AI-generated scenes · real app" chip for cinematic shorts.
-export const Disclosure: React.FC<{ text: string; size?: number }> = ({ text, size = 22 }) => (
-  <div
-    style={{
-      fontFamily: F.mono,
-      fontSize: size,
-      color: C.dim,
-      border: `1px solid ${C.ink600}`,
-      background: "rgba(7,10,9,0.55)",
-      padding: `${size * 0.3}px ${size * 0.6}px`,
-      borderRadius: 999,
-      letterSpacing: "0.04em",
-    }}
-  >
-    {text}
-  </div>
-);
-
 // Headlines are uppercase, but "5s" must never become "5S". Wrap it so it keeps its case.
 export const keep5s = (text: string): React.ReactNode =>
   text.split(/(\b5s\b)/g).map((part, i) =>

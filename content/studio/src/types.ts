@@ -105,5 +105,4 @@ export type CinematicProps = {
   vo?: string;
   bed?: string;
   plainLine?: string; // two-line rule, defaults to PLAIN_LINE
-  disclosure?: string; // e.g. "AI-generated scenes · real app". Always on for AI shorts.
 };

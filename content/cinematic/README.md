@@ -49,7 +49,7 @@ concept → storyboard + shot list → character sheet → reference stills → 
    - **Default: insert shot.** Cut to a macro of the real screen, rendered by Remotion from the app's real components (`"insert": {screen…}` in props.json) and graded to match the night look. It's the most honest and the most reliable.
    - **Corner pin** (when the phone screen is clearly visible and fairly steady in a clip): add `"pin": {"keys": [{"t": 0, "corners": [[x,y]×4]}, …], "screen": {…}}`. Get corners by exporting a frame (`npx remotion ffmpeg -ss 1 -i clips/s03.mp4 -frames:v 1 s03.png`) and asking Claude to read the four screen corners. Add a key every 0.5–1 s if the phone moves.
    - After S1, swap the mocked screens for **screen recordings from the demo Supabase project** (`clip` shots), and say so in the concept file.
-7. **Remotion edit** (`props.json` → `Cinematic` composition): letterbox, film grain, teaser titles, burned-in captions, Zoran's VO, optional sound bed, the **plain line + AI disclosure chip on every frame**, and the brand end card.
+7. **Remotion edit** (`props.json` → `Cinematic` composition): letterbox, film grain, teaser titles, burned-in captions, Zoran's VO, optional sound bed, the **plain line on every frame** (no AI chip), and the brand end card.
 8. **Exports:** in `content/studio/`, run:
 
    ```bash
@@ -71,7 +71,7 @@ concept → storyboard + shot list → character sheet → reference stills → 
 
 
 - **AI characters are never presented as real users, members or testimonials.** No "Nia found her crew on 5sFindr". Characters are unnamed on screen, have no quotes, and captions talk about *you*, not *them*.
-- **Disclosure on every AI short:** the on-screen chip "AI-generated scenes · real app screens" (built into the template), **plus** the platform label: Instagram/Facebook "AI info" (Advanced settings → AI label) and TikTok "AI-generated content".
+- **Disclosure on every AI short:** the description says "AI-generated scenes, real app screens." (added by `npm run queue`), **plus** the platform label. Never on screen (Zoran, 29 Dec 2026). Labels: Instagram/Facebook "AI info" (Advanced settings → AI label) and TikTok "AI-generated content".
 - **Real UI only.** Product screens come from the app (mocked from real components, later screen recordings). If a generated clip shows any UI or text on a screen, don't use that take.
 - **Real scarcity only:** area unlocks (50 players + 3 weekly games), founding numbers (once S5 makes them real), founding organiser spots. Never "only 3 spots left".
 - **Two-line rule:** every teaser carries the plain line "Free 5-a-side games in Cape Town · 5sfindr.com". The template keeps it on screen the whole time.
@@ -85,7 +85,7 @@ concept → storyboard + shot list → character sheet → reference stills → 
   Sources: facebook.com/business/help/1010479435004531 ("About AI info on ads created or edited with generative AI tools"); Meta transparency update, Feb 2025; third-party AI detection rolled out June/July 2026.
 - **Organic posts (Instagram/Facebook):** Meta asks people to label photorealistic video or realistic-sounding audio that was digitally created or altered, including with AI ("Label AI content on Instagram", help.instagram.com/761121959519495). Undisclosed realistic AI can get a more prominent label and reduced distribution.
 - **TikTok:** creators must label AI-generated or significantly edited content showing realistic-looking scenes or people (Community Guidelines, integrity and authenticity). TikTok also auto-labels from C2PA. TikTok says the label doesn't reduce distribution for content that follows the guidelines.
-- **What we do:** always label, on every platform, plus the on-screen chip. Expect the "AI info" label on the future ad. That's fine: the ad's honesty comes from the real UI and the plain line.
+- **What we do:** always label, on every platform, and disclose in the description. No on-screen chip. Expect the "AI info" label on the future ad. That's fine: the ad's honesty comes from the real UI and the plain line.
 - **Before the first Meta ad** (separately): the Meta Pixel needs a POPIA cookie notice and a privacy-page update (GROWTH-STRATEGY.md §11).
 
 ## 5. Which concept first?

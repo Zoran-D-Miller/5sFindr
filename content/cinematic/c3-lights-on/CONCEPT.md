@@ -18,7 +18,7 @@ An empty pitch in the dark. One bank of floodlights clunks on. A couple of peopl
 - Titles: "IT STARTS DARK." → "EVERY PLAYER TURNS ONE ON." → "[AREA] UNLOCKS AT 50."
   - Use the area the player campaign is actually pushing (one at a time). Default: SOUTHERN SUBURBS.
 - Plain line throughout: "Free 5-a-side games in Cape Town · 5sfindr.com"
-- Disclosure chip: "AI-generated scenes · real app screens"
+- AI disclosure: in the description only, nothing on screen
 
 **Voice-over (`vo/c3-vo.wav`, about 14 s, builds with the lights):**
 > "Every area starts dark.

@@ -133,12 +133,11 @@ true on the feed that day:
 3. **Unbuilt features are labelled** "building now" / "coming soon". S1–S6 are built, so guest join, organiser tools, no-show tools and the progress board need no label. Check [LAUNCH-HANDOFF.md](../LAUNCH-HANDOFF.md) for what's live before showing anything newer.
 4. **The app is open: players can join games.** Pick the CTA from "The funnel" above. Never "Join the list", "Get early access", "Download" or "Book now".
 5. **Mocked screens are mocks.** Built from real components, fictional names, public venues. Real recordings come after S1.
-6. **AI people are never presented as real users,** and AI shorts always carry a disclosure (see `cinematic/README.md`).
+6. **AI people are never presented as real users,** and AI posts are always disclosed in the description (rule 9).
 7. **No one else's footage** without permission (copyright strikes kill new accounts). Use Stitch/Duet or ask creators and credit them.
 8. **Name the competition never**, in posts. Battlecards stay internal.
-9. **No visible AI labels (Zoran, 24 Dec 2026):** no on-screen AI chip, no "AI voiceover." caption line. Keep only the
-   platform flags the rules require for realistic AI audio: Meta's AI info flag on Instagram (set by the publisher) and
-   TikTok's "AI-generated content" toggle when Zoran posts the draft. The AI voice never pretends to be Zoran or a user ("I'm Zoran…", testimonials): it narrates.
+9. **AI is disclosed in the description, never on screen (Zoran, 29 Dec 2026):** no AI chip or label in any video. The
+   caption carries one short line, added by `npm run queue` (`VOICE.md`, "The AI label"), and the platform flags stay on. The AI voice never pretends to be Zoran or a user ("I'm Zoran…", testimonials): it narrates.
 10. **Nothing posts without Zoran's approval** of that exact week (`approve <week>` → hash-checked `queue.json`).
     Replies, comments and DMs are always written by hand.
 

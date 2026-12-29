@@ -92,8 +92,11 @@ def main():
         del args[i:i + 2]
     root = Path(args[0]).resolve() if args else Path(__file__).resolve().parent.parent
 
-    files = sorted(f for f in root.rglob("*.md")
-                   if not any(p.startswith(".") or p in skip for p in f.relative_to(root).parts[:-1]))
+    files = []
+    for d, dirs, names in os.walk(root):  # prune skipped folders before entering them (node_modules, worktrees)
+        dirs[:] = [x for x in dirs if not x.startswith(".") and x not in skip]
+        files += [Path(d) / n for n in names if n.endswith(".md")]
+    files.sort()
     broken, nodes, edges, checked = [], [], [], 0
 
     def link(f, rel, target):

@@ -16,7 +16,7 @@ A kit-room ritual. A stencil, a can of pitch-green spray paint, a black bib. Num
 
 - Titles: "NUMBERED." → "NOT FOR SALE." → (stencil, our font) "#047" → "500 FOUNDING NUMBERS · CAPE TOWN"
 - Plain line throughout: "Free 5-a-side games in Cape Town · 5sfindr.com"
-- Disclosure chip: "AI-generated scenes · real app screens"
+- AI disclosure: in the description only, nothing on screen
 - The number shown (#047) is an **example**. The caption says "numbers go to people who join before their area opens". Never imply a particular person holds it.
 
 **Voice-over (`vo/c2-vo.wav`, about 13 s, low and slow):**

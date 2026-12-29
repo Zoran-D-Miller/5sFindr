@@ -146,16 +146,17 @@ To hear Kokoro's other voices: `npm run voice -- --samples` (9 voices → `conte
 
 The WAVs aren't committed: they're rebuilt from `voText`, so they never drift from the text.
 
-## The AI label (platform flags only)
+## The AI label (description + platform flags, never on screen)
 
-Since 24 Dec 2026 Zoran dropped the visible labels (on-screen chip and "AI voiceover." caption line). A realistic
-synthetic voice still counts as AI-generated audio under Meta's and TikTok's rules, so posts with `"aiVoice": true`
-keep the platform flags:
+Zoran's rule since 29 Dec 2026: no AI label in the video itself; the description says it. `npm run queue` ends the
+caption with "AI voiceover." (or "AI-generated scenes, real app screens." for cinematic films) unless the caption already
+mentions AI. If you post by hand from `post.md`, add that line yourself. A realistic synthetic voice also counts as
+AI-generated audio under Meta's and TikTok's rules, so the platform flags stay on:
 
 | Where | How |
 |---|---|
 | Instagram | `is_ai_generated=true` on the media container ("AI info" label), set by the publisher |
-| Facebook Page | no API field, so no label (accepted risk) |
+| Facebook Page | no API field, so the caption line is the only disclosure |
 | TikTok | inbox drafts can't carry the flag: **turn on "AI-generated content" when you post** (the GitHub comment reminds you) |
 
 `queue.json` carries `ai_label: true` and `ai_reason` per item, and the publisher records what it applied in
@@ -169,8 +170,8 @@ Your accent is still the strongest local signal. For a post where you'd rather u
    app. iPhone: Settings → Apps → Voice Memos → Audio Quality → **Compressed** ("Lossless" won't convert).
 2. Put them in `content/<week>/vo-raw/`, then run `npm run vo <week>`. It converts them into `vo/` with the same
    clean-up.
-3. Set `"aiVoice": false` in that post's `props.json` so `npm run voice` leaves it alone, the chip disappears and no
-   AI label is applied. Then run `npm run queue <week>` and re-render.
+3. Set `"aiVoice": false` in that post's `props.json` so `npm run voice` leaves it alone and no AI line
+   or label is applied. Then run `npm run queue <week>` and re-render.
 
 Chatterbox runs here through ONNX, so it doesn't need PyTorch. It could also copy **your own** voice from a
 10-second clip (a phone memo of you reading something, saved as 24 kHz WAV, used as the reference instead of the Kokoro

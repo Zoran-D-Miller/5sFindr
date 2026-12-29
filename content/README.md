@@ -65,7 +65,7 @@ npm run studio
 
 ### Posting (automatic after `AUTOPOST-SETUP.md`)
 
-- **Instagram + Facebook Page:** posted by the GitHub Action at the times in `queue.json`. Reels go to IG and FB, and carousels go out as an IG carousel plus a FB multi-photo post, both with alt text. AI-voice posts get Meta's "AI info" label on IG (API flag). No visible chip or caption line (since 24 Dec 2026).
+- **Instagram + Facebook Page:** posted by the GitHub Action at the times in `queue.json`. Reels go to IG and FB, and carousels go out as an IG carousel plus a FB multi-photo post, both with alt text. AI-voice posts get Meta's "AI info" label on IG (API flag). The caption carries a short AI line; nothing on screen (since 29 Dec 2026).
 - **TikTok:** the Action uploads the video to your **TikTok inbox** 30 min before the post time. You get a TikTok notification, plus a comment on the "Content publisher" GitHub issue with the caption. In the app: paste the caption, turn on "AI-generated content", keep the original sound (never add music or a trending sound), then Post. Carousels stay off TikTok (photo mode is optional and manual).
 - Cover: `cover.png` (frame 0 = the hook) becomes the IG Reel cover.
 - Times come from each `post.md` (SAST). Default: TikTok 18:00, IG Reels 18:30, carousels 12:30 on weekdays and 10:00 at weekends.
@@ -84,7 +84,7 @@ npm run studio
 - **Product screens:** for now these are **mocked screens** in `studio/src/components/Phone.tsx`. They copy the real `MatchCard`, `/m/<slug>` invite page and `Avatar` markup, with fictional names and public venues from `supabase/seed.sql`. They show planned S2/S3 copy where noted. Once S1 sets up the demo Supabase project, swap in real screen recordings (`clip` visuals).
 - **Stock:** Pexels/Pixabay only (free licences). Download into `<week>/clips/` and use `{"kind":"clip","src":"clips/x.mp4"}`.
 - **People:** never use `z-seed profiles images/` (they may be real people) unless Zoran confirms consent.
-- **AI video:** only in the cinematic pipeline (`cinematic/README.md`), always disclosed, never shown as real users.
+- **AI video:** only in the cinematic pipeline (`cinematic/README.md`), always disclosed in the description, never shown as real users.
 
 ## Licences
 

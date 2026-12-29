@@ -82,7 +82,7 @@ expires) posts to both, through the "Instagram API with Facebook Login".
    secrets. It never shows the token. If it says the Page token "expires", run it again with a freshly generated token.
 
 AI label: Instagram gets Meta's "AI info" label through the API (`is_ai_generated`). Facebook Reels have no API field for
-it, so the caption says "AI voiceover." and the video carries an "AI VOICE" chip.
+it, so the caption line ("AI voiceover.") discloses it. Nothing is shown in the video.
 
 ## 3. TikTok: drafts to your inbox (30 min + TikTok's review wait)
 
@@ -145,7 +145,7 @@ before approving a full week.
 | Sat/Sun (~20 min) | 👤 | Watch the videos and slides. Then say **"approve W48"** (or "approve W48 except 05 and 07 on TikTok") |
 | Same time | 🤖 | `npm run approve 2026-W48 -- --exclude 05,07/tiktok` → upload + approve + push |
 | Daily, 30 min before TikTok time | 🤖 | Draft lands in your TikTok inbox + GitHub comment with the caption |
-| Daily (~1 min) | 👤 | TikTok: open draft → paste caption → AI-generated content on → (sound) → Post |
+| Daily (~1 min) | 👤 | TikTok: open draft → paste caption → AI-generated content on → keep original sound → Post |
 | Daily (15 min) | 👤 | Replies, DMs, stories |
 
 To pull a post after approving: tell Claude "pull 05 from W48". It re-approves the week with 05 excluded. If something
@@ -158,7 +158,7 @@ is already live, delete it in the app.
 - GitHub pauses scheduled workflows in public repos after 60 days with no activity. Weekly approvals push to
   `content-queue`, which counts as activity.
 - Graph API version: `v25.0` by default. Set the repo variable `META_GRAPH_VERSION` to change it. If Meta ever rejects
-  `is_ai_generated`, set the variable `META_AI_FLAG=off` (the caption line and chip still disclose it).
+  `is_ai_generated`, set the variable `META_AI_FLAG=off` (the caption line still discloses it).
 - `content-queue` holds only queue files and logs. It has a `vercel.json` that turns off Vercel builds for that
   branch. Never merge it into `main`.
 - Logs: `content/<week>/published.json` on `content-queue` (status, link, error per item).

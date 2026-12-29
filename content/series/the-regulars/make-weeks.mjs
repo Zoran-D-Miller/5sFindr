@@ -358,7 +358,7 @@ ${alt}
 
 ## Notes and honesty check
 
-- ${skit ? "Characters are original and AI-made (no real people, no existing IP). Disclosed in the caption + AI voice chip." : "Real footage of Zoran's own game. Players are tiny from above; confirm the group is OK with it being posted."}
+- ${skit ? "Characters are original and AI-made (no real people, no existing IP). Disclosed in the caption." : "Real footage of Zoran's own game. Players are tiny from above; confirm the group is OK with it being posted."}
 - Product claims used: ${claims.join(", ")}. **True only once guest join works in prod** (Supabase anonymous sign-ins on).
 - No music. Sound design only.
 `;
