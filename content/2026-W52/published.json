@@ -134,6 +134,10 @@
     "2026-W52/05/tiktok": {
       "status": "missed",
       "at": "2026-12-30T19:51:39.678Z"
+    },
+    "2026-W52/05/facebook": {
+      "status": "missed",
+      "at": "2026-12-30T19:51:39.678Z"
     }
   },
   "notices": {}
