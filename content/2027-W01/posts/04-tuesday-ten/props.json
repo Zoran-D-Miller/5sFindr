@@ -88,6 +88,7 @@
   "aiVoice": true,
   "voice": "Chatterbox (bm_george timbre)",
   "gapSec": 0.12,
-  "bed": "bed-machine.wav",
-  "coord": "33.96° S, 18.47° E · TUE 18:30"
+  "bed": "bed-air.wav",
+  "coord": "33.96° S, 18.47° E · TUE 18:30",
+  "sfxSet": "swiss"
 }
