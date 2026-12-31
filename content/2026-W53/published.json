@@ -25,8 +25,13 @@
       "at": "2026-12-31T10:03:31.216Z"
     },
     "2026-W53/01/instagram": {
-      "status": "claimed",
-      "claimed_at": "2026-12-31T10:03:19.045Z"
+      "status": "published",
+      "claimed_at": "2026-12-31T10:03:19.045Z",
+      "container_id": "18145604374784859",
+      "platform_id": "18141992968668544",
+      "permalink": "https://www.instagram.com/reel/Dhm-ASthRO8/",
+      "ai_label": "is_ai_generated",
+      "at": "2026-12-31T10:04:15.635Z"
     }
   },
   "notices": {}
