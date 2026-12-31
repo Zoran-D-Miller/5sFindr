@@ -14,7 +14,7 @@
 //   3. Excluded items never post. Items already in published.json never post again.
 //   4. An item is "claimed" (and committed) BEFORE the API call. A claim left over from a crashed run is
 //      never retried automatically: it becomes needs_check and Zoran gets an issue comment.
-//   5. Items more than 3 h late are marked missed, not posted.
+//   5. Items more than 12 h late are marked missed, not posted.
 //   6. TikTok only ever uploads to the inbox (a draft Zoran finishes in the app). Never Direct Post.
 //   Replies, comments and DMs: never touched.
 //
@@ -45,7 +45,7 @@ const commitDir = opt("--commit-dir");
 const now = opt("--now") ? new Date(opt("--now")) : new Date();
 if (Number.isNaN(now.getTime())) throw new Error(`Bad --now: ${opt("--now")}`);
 
-const MAX_LATE_MIN = 180;
+const MAX_LATE_MIN = 720; // 12 h: GitHub often starts runs 3-7 h late, and a late post beats a skipped one
 const GV = env.META_GRAPH_VERSION || "v25.0";
 const TERMINAL = new Set(["published", "draft_sent", "missed", "failed", "needs_check"]);
 const SECRETS = [env.META_PAGE_TOKEN, env.TIKTOK_CLIENT_SECRET, env.TIKTOK_REFRESH_TOKEN, env.GH_ADMIN_TOKEN, env.SUPABASE_SERVICE_ROLE_KEY];
