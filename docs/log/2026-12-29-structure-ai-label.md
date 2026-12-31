@@ -8,3 +8,6 @@
 - Checked: studio `tsc`, links, queue captions on copies of W48 and W53, live health after deploy.
 - **Not tested:** the new stage files on a real content week. Read `REVIEW.md` closely the first time.
 - **Open:** the exported C5 films still show the old AI chip; re-render before posting them again.
+- **Open, urgent (found 31 Dec):** the 29 Dec trial reel (`2026-W53/06/instagram`) failed: "Application does not have
+  permission for this action". A normal reel posted seconds earlier in the same run, so the likely cause is
+  `trial_params`, not the token. The five reels still queued (1, 3, 8, 9, 10 Jan) are trial reels too.
