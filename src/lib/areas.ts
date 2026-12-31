@@ -8,6 +8,10 @@ export const LAUNCH_AREAS = [
 ] as const;
 export type AreaKey = (typeof LAUNCH_AREAS)[number]["key"] | "other";
 
+// The founder's own test signups (waitlist.seq). Left out of the public counts
+// and never emailed; same list as waitlist.is_test (migration 0035).
+export const TEST_WAITLIST_SEQS = [7, 14, 15];
+
 // Unlock threshold per area (adjustable).
 export const UNLOCK = { players: 50, weeklyGames: 3 } as const;
 

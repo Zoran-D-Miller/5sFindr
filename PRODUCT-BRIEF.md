@@ -133,8 +133,9 @@ metadata, pinch-zoom, 5sfindr.com on Vercel, Umami visits, seed bots removed.
 - [x] The Drop (new games released at a set time each week) and Sessions (secret-location game, run by Area Captains)
 
 **S7 — Launch kit**
-- [ ] "Claim your profile" email (magic link, pre-filled from the waitlist) sent in batches through Resend
-- [ ] WhatsApp community link. Area unlock announcements
+- [x] "Claim your profile" email (magic link, pre-filled from the waitlist) sent in batches through Resend
+- [x] WhatsApp community link. Area unlock announcements
+- [ ] Go live (Zoran): merge, apply migration 0035, turn on the switches in `/admin`
 
 **Running alongside every session (not a session):** product videos and carousels, 3–4 posts a week.
 

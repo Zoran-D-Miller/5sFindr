@@ -12,11 +12,15 @@ export interface Email {
   subject: string;
   html: string;
   text: string;
+  reply_to?: string;
+  /** e.g. List-Unsubscribe */
+  headers?: Record<string, string>;
 }
 
 export type SendResult =
   | { ok: true; sent: number }
-  | { ok: false; skipped?: true; error: string };
+  /** status = Resend's HTTP answer; missing when there was none (network error). */
+  | { ok: false; skipped?: true; status?: number; error: string };
 
 export function emailEnabled() {
   return !!process.env.RESEND_API_KEY;
@@ -35,7 +39,7 @@ export async function sendEmails(emails: Email[]): Promise<SendResult> {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify(emails.map((e) => ({ from: EMAIL_FROM, ...e }))),
     });
-    if (!res.ok) return { ok: false, error: `Resend ${res.status}: ${(await res.text()).slice(0, 300)}` };
+    if (!res.ok) return { ok: false, status: res.status, error: `Resend ${res.status}: ${(await res.text()).slice(0, 300)}` };
     return { ok: true, sent: emails.length };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : String(err) };

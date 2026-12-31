@@ -47,7 +47,8 @@ export type WaitlistState = {
     code: string;
     position: number;
     referrals: number;
-    communityUrl: string;
+    /** Null = link switched off: hide the button. */
+    communityUrl: string | null;
     /** Founding Member number (shared with profiles, kept when they make an account). */
     foundingNumber: number | null;
     /** Progress of their home area, if it's one of the launch areas. */

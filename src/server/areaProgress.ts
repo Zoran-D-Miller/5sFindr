@@ -1,15 +1,15 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { createServiceClient } from "@/lib/supabase/server";
-import { areaFor, LAUNCH_AREAS, UNLOCK, type AreaKey } from "@/lib/areas";
+import { areaFor, LAUNCH_AREAS, TEST_WAITLIST_SEQS, UNLOCK, type AreaKey } from "@/lib/areas";
 
 // Unlock progress per launch area: the public board on the landing page, the
 // feed and the profile, and the bars on /admin. Counts only; nothing personal
 // leaves this file.
 //
-// Players in an area = waitlist players who ticked it, plus everyone on a game
-// there (organisers included) who isn't already one of those waitlist players
-// (matched on WhatsApp number). Invites count through this: a mate who joins
+// Players in an area = waitlist players (minus the founder's test rows) who
+// ticked it, plus everyone on a game there (organisers included) who isn't
+// already one of those waitlist players (matched on WhatsApp number). Invites count through this: a mate who joins
 // with your link is a player in the areas they tick.
 // Weekly games = games in the area with kickoff within 7 days either side,
 // where a weekly series counts once.
@@ -46,6 +46,7 @@ export async function computeAreaBoard(): Promise<AreaBoard> {
 
   const [wl, games, seats] = await Promise.all([
     db.from("waitlist").select("roles, neighbourhoods, whatsapp")
+      .not("seq", "in", `(${TEST_WAITLIST_SEQS.join(",")})`)
       .returns<{ roles: string[] | null; neighbourhoods: string[] | null; whatsapp: string }[]>(),
     db.from("matches").select("id, organizer_id, series_id, kickoff_at, location:locations(neighborhood)")
       .neq("status", "cancelled")
