@@ -3,44 +3,7 @@
   "timezone": "Africa/Johannesburg",
   "generated_at": "2026-12-17T13:15:55.999Z",
   "approved": true,
-  "approved_at": "2026-12-31T00:11:06.691Z",
-  "approved_by": "Zoran (chat 31 Dec: switch the five queued trial reels to normal reels and re-approve)",
-  "approval_hash": "41bd48f2fc47b3623a0fcc08a54894391c267b60f904c9eebb616e4099395d06",
   "items": [
-    {
-      "id": "2027-W01/01/tiktok",
-      "post": "01-one-thumbs-up",
-      "platform": "tiktok",
-      "kind": "reel",
-      "mode": "draft",
-      "at": "2027-01-07T18:30:00+02:00",
-      "run_at": "2027-01-07T18:00:00+02:00",
-      "caption": "The Regulars: Thirty Eight Members...\n\nWhat does a thumbs up mean in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
-      "hashtags": [
-        "#capetown",
-        "#5aside",
-        "#capetownfootball",
-        "#fivesfootball",
-        "#5sfindr",
-        "#theregulars"
-      ],
-      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, Thirty Eight Members... Rashaad: “Thirty eight people in the group. One thumbs up.” Kyle: “The thumbs up was me.” Rashaad: “Mm. So you're in?” Kyle: “No. I was just liking it.” A phone screen (Rashaad): “Link. Tap I'm in. That's it.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
-      "media": [
-        {
-          "path": "posts/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4",
-          "url": null,
-          "sha256": null
-        }
-      ],
-      "cover": {
-        "path": "posts/01-one-thumbs-up/cover.png",
-        "url": null,
-        "sha256": null
-      },
-      "ai_label": true,
-      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
-    },
     {
       "id": "2027-W01/01/facebook",
       "post": "01-one-thumbs-up",
@@ -64,18 +27,20 @@
       "media": [
         {
           "path": "posts/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4",
+          "sha256": "94343e81e3a22bbc3cc90194a491334e6f44a6343c143986cae1cd8f19849baa",
+          "file": "posts/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4"
         }
       ],
       "cover": {
         "path": "posts/01-one-thumbs-up/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/01-one-thumbs-up/publish/cover.jpg",
+        "sha256": "45c63ea1dc90edb1dae035719ea35799aaaa727be24428e96d21aef60c268133",
+        "file": "posts/01-one-thumbs-up/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
       "id": "2027-W01/01/instagram",
@@ -100,28 +65,66 @@
       "media": [
         {
           "path": "posts/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4",
+          "sha256": "94343e81e3a22bbc3cc90194a491334e6f44a6343c143986cae1cd8f19849baa",
+          "file": "posts/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4"
         }
       ],
       "cover": {
         "path": "posts/01-one-thumbs-up/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/01-one-thumbs-up/publish/cover.jpg",
+        "sha256": "45c63ea1dc90edb1dae035719ea35799aaaa727be24428e96d21aef60c268133",
+        "file": "posts/01-one-thumbs-up/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
-      "id": "2027-W01/06/instagram",
+      "id": "2027-W01/01/tiktok",
+      "post": "01-one-thumbs-up",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-07T18:30:00+02:00",
+      "run_at": "2027-01-07T18:00:00+02:00",
+      "caption": "The Regulars: Thirty Eight Members...\n\nWhat does a thumbs up mean in your fives group? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, Thirty Eight Members... Rashaad: “Thirty eight people in the group. One thumbs up.” Kyle: “The thumbs up was me.” Rashaad: “Mm. So you're in?” Kyle: “No. I was just liking it.” A phone screen (Rashaad): “Link. Tap I'm in. That's it.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4",
+          "sha256": "94343e81e3a22bbc3cc90194a491334e6f44a6343c143986cae1cd8f19849baa",
+          "file": "posts/01-one-thumbs-up/27w01-01-one-thumbs-up.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/01-one-thumbs-up/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/01-one-thumbs-up/publish/cover.jpg",
+        "sha256": "45c63ea1dc90edb1dae035719ea35799aaaa727be24428e96d21aef60c268133",
+        "file": "posts/01-one-thumbs-up/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/06/facebook",
       "post": "06-lowpoly-more-football",
-      "platform": "instagram",
+      "platform": "facebook",
       "kind": "reel",
       "mode": "publish",
       "at": "2027-01-08T18:30:00+02:00",
       "run_at": "2027-01-08T18:30:00+02:00",
-      "caption": "Small pitch. More football.\n\nIn an English academy pilot, under-9s played 4-a-side and 8-a-side. In the small games they made over twice the passes, over three times the shots and six times the goals. Fewer players, more ball for everyone.\n\nTag the mate who never gets passed to 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #fivesfootball #footballfacts #smallsidedgames #5sfindr",
+      "caption": "Small pitch. More football.\n\nIn an English academy pilot, under-9s played 4-a-side and 8-a-side. In the small games they made over twice the passes, over three times the shots and six times the goals. Fewer players, more ball for everyone.\n\nTag the mate who never gets passed to 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #footballfacts #smallsidedgames #5sfindr",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -151,37 +154,78 @@
       "excluded": false
     },
     {
-      "id": "2027-W01/02/tiktok",
-      "post": "02-this-is-the-point",
-      "platform": "tiktok",
+      "id": "2027-W01/06/instagram",
+      "post": "06-lowpoly-more-football",
+      "platform": "instagram",
       "kind": "reel",
-      "mode": "draft",
-      "at": "2027-01-09T09:00:00+02:00",
-      "run_at": "2027-01-09T08:30:00+02:00",
-      "caption": "This is the point.\n\nWhat time is your Saturday game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
+      "mode": "publish",
+      "at": "2027-01-08T18:30:00+02:00",
+      "run_at": "2027-01-08T18:30:00+02:00",
+      "caption": "Small pitch. More football.\n\nIn an English academy pilot, under-9s played 4-a-side and 8-a-side. In the small games they made over twice the passes, over three times the shots and six times the goals. Fewer players, more ball for everyone.\n\nTag the mate who never gets passed to 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #footballfacts #smallsidedgames #5sfindr",
       "hashtags": [
         "#capetown",
-        "#5aside",
         "#capetownfootball",
+        "#5aside",
         "#fivesfootball",
+        "#footballfacts",
+        "#smallsidedgames",
         "#5sfindr"
       ],
-      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: This is the point. Not the app. Not the group chat. Ten people, one ball, a Saturday morning. We just make getting there easier. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Small pitch. More football.\" A player stands on a 5-a-side pitch at dusk while a voice explains a youth academy pilot: four-a-side against eight-a-side. A clipboard, a league table and a gold trophy float by as the numbers land: twice the passes, three times the shots, six times the goals. Players run, kick and jump; a bar chart shows the standing around in the big game. Ends on a crowd of tiny figures and \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
       "media": [
         {
-          "path": "posts/02-this-is-the-point/27w01-02-this-is-the-point.mp4",
-          "url": null,
-          "sha256": null
+          "path": "posts/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4",
+          "sha256": "c5b33fe93f8850b30269ad8c54d17ef47802831b2550602bfa6ad8a4498a30b8",
+          "file": "posts/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4"
         }
       ],
       "cover": {
-        "path": "posts/02-this-is-the-point/cover.png",
-        "url": null,
-        "sha256": null
+        "path": "posts/06-lowpoly-more-football/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/06-lowpoly-more-football/publish/cover.jpg",
+        "sha256": "95e80917e8c8b2c9f2ce39d94ebc7b5a4edbe0ec206661268fa27d311ca854a5",
+        "file": "posts/06-lowpoly-more-football/publish/cover.jpg"
       },
       "ai_label": true,
-      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/06/tiktok",
+      "post": "06-lowpoly-more-football",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-08T18:30:00+02:00",
+      "run_at": "2027-01-08T18:00:00+02:00",
+      "caption": "Small pitch. More football.\n\nIn an English academy pilot, under-9s played 4-a-side and 8-a-side. In the small games they made over twice the passes, over three times the shots and six times the goals. Fewer players, more ball for everyone.\n\nTag the mate who never gets passed to 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #footballfacts #smallsidedgames #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#footballfacts",
+        "#smallsidedgames",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Small pitch. More football.\" A player stands on a 5-a-side pitch at dusk while a voice explains a youth academy pilot: four-a-side against eight-a-side. A clipboard, a league table and a gold trophy float by as the numbers land: twice the passes, three times the shots, six times the goals. Players run, kick and jump; a bar chart shows the standing around in the big game. Ends on a crowd of tiny figures and \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4",
+          "sha256": "c5b33fe93f8850b30269ad8c54d17ef47802831b2550602bfa6ad8a4498a30b8",
+          "file": "posts/06-lowpoly-more-football/27w01-06-lowpoly-more-football.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/06-lowpoly-more-football/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/06-lowpoly-more-football/publish/cover.jpg",
+        "sha256": "95e80917e8c8b2c9f2ce39d94ebc7b5a4edbe0ec206661268fa27d311ca854a5",
+        "file": "posts/06-lowpoly-more-football/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
     },
     {
       "id": "2027-W01/02/facebook",
@@ -205,18 +249,20 @@
       "media": [
         {
           "path": "posts/02-this-is-the-point/27w01-02-this-is-the-point.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/02-this-is-the-point/27w01-02-this-is-the-point.mp4",
+          "sha256": "a809eceb86417be36ec38f5e0c20b467cc017faf2190d0ab6c2472c4f65c6bbd",
+          "file": "posts/02-this-is-the-point/27w01-02-this-is-the-point.mp4"
         }
       ],
       "cover": {
         "path": "posts/02-this-is-the-point/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/02-this-is-the-point/publish/cover.jpg",
+        "sha256": "c2051069b37ce40571f3d5f128d5a811e4decc276e477d9621cbf4730560ca6c",
+        "file": "posts/02-this-is-the-point/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
       "id": "2027-W01/02/instagram",
@@ -240,28 +286,65 @@
       "media": [
         {
           "path": "posts/02-this-is-the-point/27w01-02-this-is-the-point.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/02-this-is-the-point/27w01-02-this-is-the-point.mp4",
+          "sha256": "a809eceb86417be36ec38f5e0c20b467cc017faf2190d0ab6c2472c4f65c6bbd",
+          "file": "posts/02-this-is-the-point/27w01-02-this-is-the-point.mp4"
         }
       ],
       "cover": {
         "path": "posts/02-this-is-the-point/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/02-this-is-the-point/publish/cover.jpg",
+        "sha256": "c2051069b37ce40571f3d5f128d5a811e4decc276e477d9621cbf4730560ca6c",
+        "file": "posts/02-this-is-the-point/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
-      "id": "2027-W01/07/instagram",
+      "id": "2027-W01/02/tiktok",
+      "post": "02-this-is-the-point",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-09T09:00:00+02:00",
+      "run_at": "2027-01-09T08:30:00+02:00",
+      "caption": "This is the point.\n\nWhat time is your Saturday game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: This is the point. Not the app. Not the group chat. Ten people, one ball, a Saturday morning. We just make getting there easier. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/02-this-is-the-point/27w01-02-this-is-the-point.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/02-this-is-the-point/27w01-02-this-is-the-point.mp4",
+          "sha256": "a809eceb86417be36ec38f5e0c20b467cc017faf2190d0ab6c2472c4f65c6bbd",
+          "file": "posts/02-this-is-the-point/27w01-02-this-is-the-point.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/02-this-is-the-point/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/02-this-is-the-point/publish/cover.jpg",
+        "sha256": "c2051069b37ce40571f3d5f128d5a811e4decc276e477d9621cbf4730560ca6c",
+        "file": "posts/02-this-is-the-point/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/07/facebook",
       "post": "07-lowpoly-basketball-court",
-      "platform": "instagram",
+      "platform": "facebook",
       "kind": "reel",
       "mode": "publish",
       "at": "2027-01-09T18:30:00+02:00",
       "run_at": "2027-01-09T18:30:00+02:00",
-      "caption": "Five-a-side was born on a basketball court.\n\nMontevideo, 1930: a YMCA teacher had players, a basketball court and no full-size pitch, so he wrote his own game. Five a side and 40 minutes from basketball, keeper rules from water polo, goals from handball. It spread across South America and became futsal.\n\nWho in your group chat is still \"waiting to book the pitch\"? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #futsal #fivesfootball #footballhistory #footballfacts #5sfindr",
+      "caption": "Five-a-side was born on a basketball court.\n\nMontevideo, 1930: a YMCA teacher had players, a basketball court and no full-size pitch, so he wrote his own game. Five a side and 40 minutes from basketball, keeper rules from water polo, goals from handball. It spread across South America and became futsal.\n\nWho in your group chat is still \"waiting to book the pitch\"? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #futsal #fivesfootball #footballhistory #footballfacts #5sfindr",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -292,14 +375,90 @@
       "excluded": false
     },
     {
-      "id": "2027-W01/08/instagram",
-      "post": "08-lowpoly-health-habit",
+      "id": "2027-W01/07/instagram",
+      "post": "07-lowpoly-basketball-court",
       "platform": "instagram",
+      "kind": "reel",
+      "mode": "publish",
+      "at": "2027-01-09T18:30:00+02:00",
+      "run_at": "2027-01-09T18:30:00+02:00",
+      "caption": "Five-a-side was born on a basketball court.\n\nMontevideo, 1930: a YMCA teacher had players, a basketball court and no full-size pitch, so he wrote his own game. Five a side and 40 minutes from basketball, keeper rules from water polo, goals from handball. It spread across South America and became futsal.\n\nWho in your group chat is still \"waiting to book the pitch\"? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #futsal #fivesfootball #footballhistory #footballfacts #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#futsal",
+        "#fivesfootball",
+        "#footballhistory",
+        "#footballfacts",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Born on a basketball court.\" A ball and a whistle float in a dark void while a voice tells how a YMCA teacher in Montevideo in 1930 had a basketball court and no full-size pitch, so he wrote his own game. A rule board, shirts and a stopwatch float by as the rules are listed. Players kick and cheer on a small pitch. Ends with a phone and a player slumped on a couch, \"your group chat is still waiting for someone to book the pitch\", then \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4",
+          "sha256": "120ff19c508b87f0b0f0bd71f7ac4f74d294a147679c3fd6f916d1ef0ed1712c",
+          "file": "posts/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/07-lowpoly-basketball-court/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/07-lowpoly-basketball-court/publish/cover.jpg",
+        "sha256": "8a992a2bc74f1c428acdfddff4876a483fb7f9b589da06b31dd2095634c9084f",
+        "file": "posts/07-lowpoly-basketball-court/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/07/tiktok",
+      "post": "07-lowpoly-basketball-court",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-09T18:30:00+02:00",
+      "run_at": "2027-01-09T18:00:00+02:00",
+      "caption": "Five-a-side was born on a basketball court.\n\nMontevideo, 1930: a YMCA teacher had players, a basketball court and no full-size pitch, so he wrote his own game. Five a side and 40 minutes from basketball, keeper rules from water polo, goals from handball. It spread across South America and became futsal.\n\nWho in your group chat is still \"waiting to book the pitch\"? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #futsal #fivesfootball #footballhistory #footballfacts #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#futsal",
+        "#fivesfootball",
+        "#footballhistory",
+        "#footballfacts",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Born on a basketball court.\" A ball and a whistle float in a dark void while a voice tells how a YMCA teacher in Montevideo in 1930 had a basketball court and no full-size pitch, so he wrote his own game. A rule board, shirts and a stopwatch float by as the rules are listed. Players kick and cheer on a small pitch. Ends with a phone and a player slumped on a couch, \"your group chat is still waiting for someone to book the pitch\", then \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4",
+          "sha256": "120ff19c508b87f0b0f0bd71f7ac4f74d294a147679c3fd6f916d1ef0ed1712c",
+          "file": "posts/07-lowpoly-basketball-court/27w01-07-lowpoly-basketball-court.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/07-lowpoly-basketball-court/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/07-lowpoly-basketball-court/publish/cover.jpg",
+        "sha256": "8a992a2bc74f1c428acdfddff4876a483fb7f9b589da06b31dd2095634c9084f",
+        "file": "posts/07-lowpoly-basketball-court/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/08/facebook",
+      "post": "08-lowpoly-health-habit",
+      "platform": "facebook",
       "kind": "reel",
       "mode": "publish",
       "at": "2027-01-10T18:30:00+02:00",
       "run_at": "2027-01-10T18:30:00+02:00",
-      "caption": "Your friends are a health habit.\n\nA review of 148 studies (over 300,000 people) found people with stronger social ties had 50% better odds of survival over the study periods. The strongest link: being properly part of a group. Same faces, same time, someone notices if you don't show up.\n\nTag the crew that would notice if you went quiet 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #fivesfootball #healthfacts #friendship #footballfacts #5sfindr",
+      "caption": "Your friends are a health habit.\n\nA review of 148 studies (over 300,000 people) found people with stronger social ties had 50% better odds of survival over the study periods. The strongest link: being properly part of a group. Same faces, same time, someone notices if you don't show up.\n\nTag the crew that would notice if you went quiet 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #healthfacts #friendship #footballfacts #5sfindr",
       "hashtags": [
         "#capetown",
         "#capetownfootball",
@@ -330,38 +489,80 @@
       "excluded": false
     },
     {
-      "id": "2027-W01/03/tiktok",
-      "post": "03-the-ringer",
-      "platform": "tiktok",
+      "id": "2027-W01/08/instagram",
+      "post": "08-lowpoly-health-habit",
+      "platform": "instagram",
       "kind": "reel",
-      "mode": "draft",
-      "at": "2027-01-11T18:30:00+02:00",
-      "run_at": "2027-01-11T18:00:00+02:00",
-      "caption": "The Regulars: Kyle Brought A Ringer...\n\nWho's the oldest player in your fives game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "mode": "publish",
+      "at": "2027-01-10T18:30:00+02:00",
+      "run_at": "2027-01-10T18:30:00+02:00",
+      "caption": "Your friends are a health habit.\n\nA review of 148 studies (over 300,000 people) found people with stronger social ties had 50% better odds of survival over the study periods. The strongest link: being properly part of a group. Same faces, same time, someone notices if you don't show up.\n\nTag the crew that would notice if you went quiet 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #healthfacts #friendship #footballfacts #5sfindr",
       "hashtags": [
         "#capetown",
-        "#5aside",
         "#capetownfootball",
+        "#5aside",
         "#fivesfootball",
-        "#5sfindr",
-        "#theregulars"
+        "#healthfacts",
+        "#friendship",
+        "#footballfacts",
+        "#5sfindr"
       ],
-      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, Kyle Brought A Ringer... Kyle: “Relax. I'm bringing a ringer.” Rashaad: “Mm. Who?” Kyle: “My uncle.” Rashaad: “Your uncle is fifty eight.” Kyle: “He played semi-pro.” Rashaad: “In nineteen ninety four.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Your friends are a health habit.\" Players cheer on a pitch while a voice explains a review of 148 studies and over 300,000 people. A clipboard floats by, a crowd of tiny figures stretches to the horizon and two bars grow on a chart. A phone glows, a player sits on a couch, hands on head, a league table and a calendar of weeks appear. Ends with players shouting on the pitch and \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
       "media": [
         {
-          "path": "posts/03-the-ringer/27w01-03-the-ringer.mp4",
-          "url": null,
-          "sha256": null
+          "path": "posts/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4",
+          "sha256": "40923ae89484b68cc03e75e4474f444829725e7fce77fffe976c1b483e23c6a8",
+          "file": "posts/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4"
         }
       ],
       "cover": {
-        "path": "posts/03-the-ringer/cover.png",
-        "url": null,
-        "sha256": null
+        "path": "posts/08-lowpoly-health-habit/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/08-lowpoly-health-habit/publish/cover.jpg",
+        "sha256": "0f0076aabaa2bf0bdfc2268d5f83a4be6f29316ad4677fab7d6be41af2f05499",
+        "file": "posts/08-lowpoly-health-habit/publish/cover.jpg"
       },
       "ai_label": true,
-      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/08/tiktok",
+      "post": "08-lowpoly-health-habit",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-10T18:30:00+02:00",
+      "run_at": "2027-01-10T18:00:00+02:00",
+      "caption": "Your friends are a health habit.\n\nA review of 148 studies (over 300,000 people) found people with stronger social ties had 50% better odds of survival over the study periods. The strongest link: being properly part of a group. Same faces, same time, someone notices if you don't show up.\n\nTag the crew that would notice if you went quiet 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nAI voiceover.\n\n#capetown #capetownfootball #5aside #fivesfootball #healthfacts #friendship #footballfacts #5sfindr",
+      "hashtags": [
+        "#capetown",
+        "#capetownfootball",
+        "#5aside",
+        "#fivesfootball",
+        "#healthfacts",
+        "#friendship",
+        "#footballfacts",
+        "#5sfindr"
+      ],
+      "alt_text": "Vertical video in a low-poly 3D game style. Opening card: \"Your friends are a health habit.\" Players cheer on a pitch while a voice explains a review of 148 studies and over 300,000 people. A clipboard floats by, a crowd of tiny figures stretches to the horizon and two bars grow on a chart. A phone glows, a player sits on a couch, hands on head, a league table and a calendar of weeks appear. Ends with players shouting on the pitch and \"Start the game yourself. Post your game free, 5sfindr.com/organise.\"",
+      "media": [
+        {
+          "path": "posts/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4",
+          "sha256": "40923ae89484b68cc03e75e4474f444829725e7fce77fffe976c1b483e23c6a8",
+          "file": "posts/08-lowpoly-health-habit/27w01-08-lowpoly-health-habit.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/08-lowpoly-health-habit/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/08-lowpoly-health-habit/publish/cover.jpg",
+        "sha256": "0f0076aabaa2bf0bdfc2268d5f83a4be6f29316ad4677fab7d6be41af2f05499",
+        "file": "posts/08-lowpoly-health-habit/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (luvvoice en-ZA Luke)",
+      "excluded": false
     },
     {
       "id": "2027-W01/03/facebook",
@@ -386,18 +587,20 @@
       "media": [
         {
           "path": "posts/03-the-ringer/27w01-03-the-ringer.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/03-the-ringer/27w01-03-the-ringer.mp4",
+          "sha256": "32acd85f9102d77a59d9e7434d0442651fdf26489c595f1c287e428f2984a209",
+          "file": "posts/03-the-ringer/27w01-03-the-ringer.mp4"
         }
       ],
       "cover": {
         "path": "posts/03-the-ringer/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/03-the-ringer/publish/cover.jpg",
+        "sha256": "cbf93ec5ac4aafbb8338755b12bce77abf9672e8875b60b04d31e684df6793bf",
+        "file": "posts/03-the-ringer/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
       "id": "2027-W01/03/instagram",
@@ -422,51 +625,56 @@
       "media": [
         {
           "path": "posts/03-the-ringer/27w01-03-the-ringer.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/03-the-ringer/27w01-03-the-ringer.mp4",
+          "sha256": "32acd85f9102d77a59d9e7434d0442651fdf26489c595f1c287e428f2984a209",
+          "file": "posts/03-the-ringer/27w01-03-the-ringer.mp4"
         }
       ],
       "cover": {
         "path": "posts/03-the-ringer/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/03-the-ringer/publish/cover.jpg",
+        "sha256": "cbf93ec5ac4aafbb8338755b12bce77abf9672e8875b60b04d31e684df6793bf",
+        "file": "posts/03-the-ringer/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
-      "id": "2027-W01/04/tiktok",
-      "post": "04-tuesday-ten",
+      "id": "2027-W01/03/tiktok",
+      "post": "03-the-ringer",
       "platform": "tiktok",
       "kind": "reel",
       "mode": "draft",
-      "at": "2027-01-12T18:30:00+02:00",
-      "run_at": "2027-01-12T18:00:00+02:00",
-      "caption": "Same game. Every week.\n\nHow long has your weekly game been running? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
+      "at": "2027-01-11T18:30:00+02:00",
+      "run_at": "2027-01-11T18:00:00+02:00",
+      "caption": "The Regulars: Kyle Brought A Ringer...\n\nWho's the oldest player in your fives game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
       "hashtags": [
         "#capetown",
         "#5aside",
         "#capetownfootball",
         "#fivesfootball",
-        "#5sfindr"
+        "#5sfindr",
+        "#theregulars"
       ],
-      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: Same game. Every week. Weekly games die from admin, not football. Post it once. It repeats. Players tap I'm in. You tick who paid. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, Kyle Brought A Ringer... Kyle: “Relax. I'm bringing a ringer.” Rashaad: “Mm. Who?” Kyle: “My uncle.” Rashaad: “Your uncle is fifty eight.” Kyle: “He played semi-pro.” Rashaad: “In nineteen ninety four.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
       "media": [
         {
-          "path": "posts/04-tuesday-ten/27w01-04-tuesday-ten.mp4",
-          "url": null,
-          "sha256": null
+          "path": "posts/03-the-ringer/27w01-03-the-ringer.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/03-the-ringer/27w01-03-the-ringer.mp4",
+          "sha256": "32acd85f9102d77a59d9e7434d0442651fdf26489c595f1c287e428f2984a209",
+          "file": "posts/03-the-ringer/27w01-03-the-ringer.mp4"
         }
       ],
       "cover": {
-        "path": "posts/04-tuesday-ten/cover.png",
-        "url": null,
-        "sha256": null
+        "path": "posts/03-the-ringer/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/03-the-ringer/publish/cover.jpg",
+        "sha256": "cbf93ec5ac4aafbb8338755b12bce77abf9672e8875b60b04d31e684df6793bf",
+        "file": "posts/03-the-ringer/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
       "id": "2027-W01/04/facebook",
@@ -490,18 +698,20 @@
       "media": [
         {
           "path": "posts/04-tuesday-ten/27w01-04-tuesday-ten.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/04-tuesday-ten/27w01-04-tuesday-ten.mp4",
+          "sha256": "1060c00f251f3eb4f311951951833db4ceae0d2c64720197f57a30306db8d9ac",
+          "file": "posts/04-tuesday-ten/27w01-04-tuesday-ten.mp4"
         }
       ],
       "cover": {
         "path": "posts/04-tuesday-ten/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/04-tuesday-ten/publish/cover.jpg",
+        "sha256": "1d41c3f740e53afcb0205c7e9c7f11fbd27c6fce71c2eb43822e5c0d6e9b16f6",
+        "file": "posts/04-tuesday-ten/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
       "id": "2027-W01/04/instagram",
@@ -525,52 +735,55 @@
       "media": [
         {
           "path": "posts/04-tuesday-ten/27w01-04-tuesday-ten.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/04-tuesday-ten/27w01-04-tuesday-ten.mp4",
+          "sha256": "1060c00f251f3eb4f311951951833db4ceae0d2c64720197f57a30306db8d9ac",
+          "file": "posts/04-tuesday-ten/27w01-04-tuesday-ten.mp4"
         }
       ],
       "cover": {
         "path": "posts/04-tuesday-ten/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/04-tuesday-ten/publish/cover.jpg",
+        "sha256": "1d41c3f740e53afcb0205c7e9c7f11fbd27c6fce71c2eb43822e5c0d6e9b16f6",
+        "file": "posts/04-tuesday-ten/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
-      "id": "2027-W01/05/tiktok",
-      "post": "05-organiser-burnout",
+      "id": "2027-W01/04/tiktok",
+      "post": "04-tuesday-ten",
       "platform": "tiktok",
       "kind": "reel",
       "mode": "draft",
-      "at": "2027-01-13T18:30:00+02:00",
-      "run_at": "2027-01-13T18:00:00+02:00",
-      "caption": "The Regulars: The Organiser...\n\nOrganisers: what's the worst part of running the game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "at": "2027-01-12T18:30:00+02:00",
+      "run_at": "2027-01-12T18:00:00+02:00",
+      "caption": "Same game. Every week.\n\nHow long has your weekly game been running? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nReal game, filmed from above by the 5sFindr team.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr",
       "hashtags": [
         "#capetown",
         "#5aside",
         "#capetownfootball",
         "#fivesfootball",
-        "#5sfindr",
-        "#theregulars"
+        "#5sfindr"
       ],
-      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The Organiser... Rashaad: “I count heads. I chase money. I find subs.” Sizwe: “When do you actually play?” Rashaad: “Mm. Good question.” A phone screen (Rashaad): “Now the link does the counting.” Rashaad: “And I play.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "alt_text": "Vertical video: drone footage of a real 5-a-side game on a grass field in Cape Town at golden hour, players seen from above. Text: Same game. Every week. Weekly games die from admin, not football. Post it once. It repeats. Players tap I'm in. You tick who paid. Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
       "media": [
         {
-          "path": "posts/05-organiser-burnout/27w01-05-organiser-burnout.mp4",
-          "url": null,
-          "sha256": null
+          "path": "posts/04-tuesday-ten/27w01-04-tuesday-ten.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/04-tuesday-ten/27w01-04-tuesday-ten.mp4",
+          "sha256": "1060c00f251f3eb4f311951951833db4ceae0d2c64720197f57a30306db8d9ac",
+          "file": "posts/04-tuesday-ten/27w01-04-tuesday-ten.mp4"
         }
       ],
       "cover": {
-        "path": "posts/05-organiser-burnout/cover.png",
-        "url": null,
-        "sha256": null
+        "path": "posts/04-tuesday-ten/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/04-tuesday-ten/publish/cover.jpg",
+        "sha256": "1d41c3f740e53afcb0205c7e9c7f11fbd27c6fce71c2eb43822e5c0d6e9b16f6",
+        "file": "posts/04-tuesday-ten/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
       "id": "2027-W01/05/facebook",
@@ -595,18 +808,20 @@
       "media": [
         {
           "path": "posts/05-organiser-burnout/27w01-05-organiser-burnout.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/05-organiser-burnout/27w01-05-organiser-burnout.mp4",
+          "sha256": "53211c6010c9e438ffe25a3269c31849a0dbb644ee96f0263da4db7338fc8d6b",
+          "file": "posts/05-organiser-burnout/27w01-05-organiser-burnout.mp4"
         }
       ],
       "cover": {
         "path": "posts/05-organiser-burnout/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/05-organiser-burnout/publish/cover.jpg",
+        "sha256": "5ca32661284d143e966275b920457955a88d5c6c415ea95c05880d2a90b40225",
+        "file": "posts/05-organiser-burnout/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
     },
     {
       "id": "2027-W01/05/instagram",
@@ -631,18 +846,59 @@
       "media": [
         {
           "path": "posts/05-organiser-burnout/27w01-05-organiser-burnout.mp4",
-          "url": null,
-          "sha256": null
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/05-organiser-burnout/27w01-05-organiser-burnout.mp4",
+          "sha256": "53211c6010c9e438ffe25a3269c31849a0dbb644ee96f0263da4db7338fc8d6b",
+          "file": "posts/05-organiser-burnout/27w01-05-organiser-burnout.mp4"
         }
       ],
       "cover": {
         "path": "posts/05-organiser-burnout/cover.png",
-        "url": null,
-        "sha256": null
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/05-organiser-burnout/publish/cover.jpg",
+        "sha256": "5ca32661284d143e966275b920457955a88d5c6c415ea95c05880d2a90b40225",
+        "file": "posts/05-organiser-burnout/publish/cover.jpg"
       },
       "ai_label": true,
       "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
-      "excluded": true
+      "excluded": false
+    },
+    {
+      "id": "2027-W01/05/tiktok",
+      "post": "05-organiser-burnout",
+      "platform": "tiktok",
+      "kind": "reel",
+      "mode": "draft",
+      "at": "2027-01-13T18:30:00+02:00",
+      "run_at": "2027-01-13T18:00:00+02:00",
+      "caption": "The Regulars: The Organiser...\n\nOrganisers: what's the worst part of running the game? 👇\n\n5sFindr (said Fives Finder) is a free tool for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise\n\nThe Regulars are made-up AI characters, not real people.\n\nAI voiceover.\n\n#capetown #5aside #capetownfootball #fivesfootball #5sfindr #theregulars",
+      "hashtags": [
+        "#capetown",
+        "#5aside",
+        "#capetownfootball",
+        "#fivesfootball",
+        "#5sfindr",
+        "#theregulars"
+      ],
+      "alt_text": "Vertical video in an early-2000s video game style. Title card: The Regulars, The Organiser... Rashaad: “I count heads. I chase money. I find subs.” Sizwe: “When do you actually play?” Rashaad: “Mm. Good question.” A phone screen (Rashaad): “Now the link does the counting.” Rashaad: “And I play.” Ends: 5sFindr logo, run a game at 5sfindr.com/organise.",
+      "media": [
+        {
+          "path": "posts/05-organiser-burnout/27w01-05-organiser-burnout.mp4",
+          "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/05-organiser-burnout/27w01-05-organiser-burnout.mp4",
+          "sha256": "53211c6010c9e438ffe25a3269c31849a0dbb644ee96f0263da4db7338fc8d6b",
+          "file": "posts/05-organiser-burnout/27w01-05-organiser-burnout.mp4"
+        }
+      ],
+      "cover": {
+        "path": "posts/05-organiser-burnout/cover.png",
+        "url": "https://ujhbbwptsaefpzangvwa.supabase.co/storage/v1/object/public/content-media/2027-W01/05-organiser-burnout/publish/cover.jpg",
+        "sha256": "5ca32661284d143e966275b920457955a88d5c6c415ea95c05880d2a90b40225",
+        "file": "posts/05-organiser-burnout/publish/cover.jpg"
+      },
+      "ai_label": true,
+      "ai_reason": "AI voiceover (Chatterbox (bm_george timbre))",
+      "excluded": false
     }
-  ]
+  ],
+  "approved_at": "2026-12-31T00:56:15.147Z",
+  "approved_by": "Zoran (chat 31 Dec: approve everything, normal reels)",
+  "approval_hash": "4a236670dfef7e370babbe38ee631640983573ee32375c20c739d37281961ec8"
 }
