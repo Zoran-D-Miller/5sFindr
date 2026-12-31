@@ -6,6 +6,10 @@
       "claimed_at": "2026-12-29T17:03:16.977Z",
       "at": "2026-12-29T17:05:08.196Z",
       "error": "Graph POST 17841423545765533/media: Application does not have permission for this action"
+    },
+    "2026-W53/01/tiktok": {
+      "status": "claimed",
+      "claimed_at": "2026-12-31T07:33:15.272Z"
     }
   },
   "notices": {}
