@@ -19,7 +19,8 @@ Next.js 14 PWA (Supabase + Paystack ZAR) for finding and filling 5-a-side games 
 ## Next session → S7 (launch kit) in PRODUCT-BRIEF.md
 "Claim your profile" email (magic link, pre-filled from the waitlist) in batches through Resend, with an unsubscribe
 link; WhatsApp community link; area unlock announcements. Outreach to organisers (GROWTH-STRATEGY.md §12) runs
-alongside. Content: C5 cinematic edit with Zoran's 6 clips (see `content/cinematic/c5-alone-to-crew/`).
+alongside. Content: C5 cinematic edit with Zoran's 6 clips (see `content/cinematic/c5-alone-to-crew/`). Its exports still show
+the old AI chip, so re-render before posting.
 
 ## Automation: what runs nightly (since 2026-11-15)
 - **06:00 daily: scheduled task `5sfindr-waitlist-digest`** (Claude app → sidebar → Scheduled). It runs one read-only
@@ -53,3 +54,4 @@ Newest last. Name a new file `YYYY-MM-DD-slug.md`.
 - [Update 2026-11-25: S6 part 1 built (social stickiness boxes 1–3), branch `claude/s6-social-stickiness-8083fc`](docs/log/2026-11-25-s6-part1.md)
 - [Update 2026-11-28: S6 part 2 built (The Drop + Sessions), branch `claude/s6-part2-drop-sessions`](docs/log/2026-11-28-s6-part2.md)
 - [Update 2026-12-15: offline fail-safes (Zoran offline from 2027-01-01), branch `fix/offline-failsafes`](docs/log/2026-12-15-offline-failsafes.md)
+- [Update 2026-12-29: ICM structure + AI label rule (PRs #40, #41)](docs/log/2026-12-29-structure-ai-label.md)
