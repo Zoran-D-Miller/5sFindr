@@ -8,8 +8,13 @@
       "error": "Graph POST 17841423545765533/media: Application does not have permission for this action"
     },
     "2026-W53/01/tiktok": {
-      "status": "claimed",
-      "claimed_at": "2026-12-31T07:33:15.272Z"
+      "status": "draft_sent",
+      "claimed_at": "2026-12-31T07:33:15.272Z",
+      "publish_id": "v_inbox_file~v2.7725367659931404289",
+      "platform_id": "v_inbox_file~v2.7725367659931404289",
+      "tiktok_status": "SEND_TO_USER_INBOX",
+      "ai_label": "Zoran turns it on in the app",
+      "at": "2026-12-31T07:33:41.791Z"
     }
   },
   "notices": {}
