@@ -24,7 +24,7 @@ you (15 min/day)     → replies, DMs, stories. Manual, always.
 ```
 
 Fail-safes: nothing posts while the repo variable `CONTENT_PUBLISH_ENABLED` isn't `true`, while a week isn't approved,
-or if `queue.json` changed after approval. Items more than 3 h late are skipped, not posted. A post that was mid-upload
+or if `queue.json` changed after approval. Items more than 12 h late are skipped, not posted. A post that was mid-upload
 when a run died is never retried blindly: you get a "check this" comment instead.
 
 ---
