@@ -3,7 +3,7 @@
   "timezone": "Africa/Johannesburg",
   "generated_at": "2026-12-17T13:15:55.374Z",
   "approved": true,
-  "approved_by": "Zoran (chat 27 Dec: approve all three low-poly, IG trial reels)",
+  "approved_by": "Zoran (chat 31 Dec: switch the five queued trial reels to normal reels and re-approve)",
   "items": [
     {
       "id": "2026-W53/06/instagram",
@@ -156,7 +156,6 @@
       "platform": "instagram",
       "kind": "reel",
       "mode": "publish",
-      "trial": true,
       "at": "2027-01-01T18:30:00+02:00",
       "run_at": "2027-01-01T18:30:00+02:00",
       "caption": "The fix has a ball in it.\n\nA study of 1.2 million US adults found people who exercised had about 40% fewer bad mental health days than people who didn't, and team sports had the biggest link of all. Sweet spot: about 45 minutes, 3–5 times a week.\n\nWhat does your group chat talk about? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #capetownfootball #5aside #fivesfootball #mentalhealth #teamsports #footballfacts #5sfindr",
@@ -298,7 +297,6 @@
       "platform": "instagram",
       "kind": "reel",
       "mode": "publish",
-      "trial": true,
       "at": "2027-01-03T18:30:00+02:00",
       "run_at": "2027-01-03T18:30:00+02:00",
       "caption": "They asked every Saturday.\n\nFrom December 1964, prisoners on Robben Island asked to play football every Saturday. For years the answer was no. When they got a yes, they built a whole league: the Makana Football Association, 9 clubs, 3 leagues, run by the rulebook.\n\nSo what's stopping your Tuesday game? 👇\n\n5sFindr (said Fives Finder) is free for people who run 5-a-side in Cape Town: one link for the group, players tap “I'm in”, no app needed. Run a game? Post it free: 5sfindr.com/organise (link in bio)\n\n#capetown #robbenisland #capetownfootball #5aside #fivesfootball #footballhistory #southafrica #5sfindr",
@@ -647,6 +645,6 @@
       "excluded": true
     }
   ],
-  "approved_at": "2026-12-27T14:11:54.216Z",
-  "approval_hash": "5788cf3a821009fae9efba5fbd39d414ce4e9ddfe712113c3cfda40ff24effbb"
+  "approved_at": "2026-12-31T00:11:06.526Z",
+  "approval_hash": "152596046e2c25fa1e3fc59f9fac26691f28e45cc8c9e502a8252340d0b4d323"
 }
