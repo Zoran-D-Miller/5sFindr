@@ -260,7 +260,7 @@ async function tiktok(item, entry, save, log) {
       item.caption,
       "```",
       item.ai_label ? `2. **More options → turn on "AI-generated content"** (${item.ai_reason}).` : "2. AI label: not needed for this one.",
-      "3. Optional: add a trending sound at 5–10% under the voice.",
+      "3. Keep the original sound: no music, no trending sound.",
       "4. Tap Post.",
     ].join("\n"),
   );
