@@ -335,15 +335,17 @@ function Joined({
         )}
       </div>
 
-      <a
-        href={communityUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-outline block"
-        data-umami-event="waitlist-community"
-      >
-        Join the 5sFindr WhatsApp group
-      </a>
+      {communityUrl && (
+        <a
+          href={communityUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-outline block"
+          data-umami-event="waitlist-community"
+        >
+          Join the 5sFindr WhatsApp group
+        </a>
+      )}
     </div>
   );
 }

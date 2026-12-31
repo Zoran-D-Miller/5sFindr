@@ -6,6 +6,8 @@ import { TrackEvent } from "@/components/analytics/TrackEvent";
 import { PRELAUNCH } from "@/lib/flags";
 import { areaFor, UNLOCK } from "@/lib/areas";
 import { getAreaProgress } from "@/server/areaProgress";
+import { AreaUnlocked } from "@/components/unlock/AreaUnlocked";
+import { CommunityBanner } from "@/components/CommunityBanner";
 import { AreaBoard } from "@/components/unlock/AreaBoard";
 import { FeedShell } from "@/components/feed/FeedShell";
 import { RegularAlerts, type RegularAlertRow } from "@/components/social/RegularAlerts";
@@ -154,6 +156,8 @@ export default async function FeedPage({ searchParams }: { searchParams: { poste
         </div>
       )}
 
+      <AreaUnlocked />
+
       <RegularAlerts alerts={(alertRows ?? []) as RegularAlertRow[]} />
 
       {PRELAUNCH && (
@@ -183,6 +187,12 @@ export default async function FeedPage({ searchParams }: { searchParams: { poste
         tournaments={(tournaments ?? []) as MyTournament[]}
         openTournaments={(openTournaments ?? []) as OpenTournament[]}
       />
+
+      {member && (
+        <div className="mt-6">
+          <CommunityBanner />
+        </div>
+      )}
     </>
   );
 }

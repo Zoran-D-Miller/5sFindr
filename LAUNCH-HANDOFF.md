@@ -7,20 +7,22 @@ Next.js 14 PWA (Supabase + Paystack ZAR) for finding and filling 5-a-side games 
 (travellers, newcomers, making friends). Live on Vercel (`5s-findr`) with Supabase project `5sFindr`
 (`ujhbbwptsaefpzangvwa`). All product decisions are in **`PRODUCT-BRIEF.md`**.
 
-## Current state (2026-12-29)
+## Current state (2026-12-31)
 - **App open** since 21 Dec 2026. S1–S6 are built and merged. After that: tournaments (PR #32), clearer home and feed
   (#34–36), passwords (#37).
-- **Live check** (`https://5sfindr.com/api/health`, 29 Dec): database OK, guest join on, **Google sign-in off**.
+- **S7 (launch kit) is built, not live:** branch `claude/s7-launch-kit-00df81`, migration 0035 not applied, both email
+  switches off. Steps left for Zoran: `docs/log/2026-12-31-s7-launch-kit.md`.
+- **Live check** (`https://5sfindr.com/api/health`, 31 Dec): database OK, guest join on, **Google sign-in off**.
 - **Content:** W53 and W01 are approved on the `content-queue` branch, but only the low-poly Instagram reels are set to
   post. The Regulars and aerial posts are excluded. `content/CONTEXT.md` says how to read a week's status.
 - **Zoran is offline from 2027-01-01.** The fail-safes are in `docs/log/2026-12-15-offline-failsafes.md`.
 - One-time setup steps are listed per session under "Zoran, for …" in `docs/log/`. Not all are confirmed done; check there.
 
-## Next session → S7 (launch kit) in PRODUCT-BRIEF.md
-"Claim your profile" email (magic link, pre-filled from the waitlist) in batches through Resend, with an unsubscribe
-link; WhatsApp community link; area unlock announcements. Outreach to organisers (GROWTH-STRATEGY.md §12) runs
-alongside. Content: C5 cinematic edit with Zoran's 6 clips (see `content/cinematic/c5-alone-to-crew/`). Its exports still show
-the old AI chip, so re-render before posting.
+## Next session → put S7 live
+Once Zoran OKs it: merge, apply 0035, check the set-up list in the S7 log, turn on a switch in `/admin`, then watch the
+first batch (at most 25). Outreach to organisers (GROWTH-STRATEGY.md §12) runs alongside. Content: C5 cinematic edit with
+Zoran's 6 clips (see `content/cinematic/c5-alone-to-crew/`). Its exports still show the old AI chip, so re-render before
+posting.
 
 ## Automation: what runs nightly (since 2026-11-15)
 - **06:00 daily: scheduled task `5sfindr-waitlist-digest`** (Claude app → sidebar → Scheduled). It runs one read-only
@@ -30,6 +32,8 @@ the old AI chip, so re-render before posting.
   (seq 7, 14, 15). It runs only while the Claude app is open, otherwise at the next launch.
   **To turn it off:** Scheduled → "5sFindr waitlist digest (06:00 draft)" → toggle off, or delete it. The prompt lives in
   `~/.claude/scheduled-tasks/5sfindr-waitlist-digest/SKILL.md`. Weekly games aren't counted yet; add them when S4 has games.
+- **Hourly 09:05–18:05, once 0035 is applied: pg_cron `launch-emails`.** Does nothing while both switches are off (the
+  default). **To turn it off:** `/admin` → Launch emails.
 
 ## Working style
 - The user starts a fresh session every couple of prompts. Keep this file current; don't re-derive context.
@@ -55,3 +59,4 @@ Newest last. Name a new file `YYYY-MM-DD-slug.md`.
 - [Update 2026-11-28: S6 part 2 built (The Drop + Sessions), branch `claude/s6-part2-drop-sessions`](docs/log/2026-11-28-s6-part2.md)
 - [Update 2026-12-15: offline fail-safes (Zoran offline from 2027-01-01), branch `fix/offline-failsafes`](docs/log/2026-12-15-offline-failsafes.md)
 - [Update 2026-12-29: ICM structure + AI label rule (PRs #40, #41)](docs/log/2026-12-29-structure-ai-label.md)
+- [Update 2026-12-31: S7 built (launch kit), not live yet, branch `claude/s7-launch-kit-00df81`](docs/log/2026-12-31-s7-launch-kit.md)

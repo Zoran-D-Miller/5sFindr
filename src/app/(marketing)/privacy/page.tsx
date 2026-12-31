@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 // whenever the substance changes.
 const RESPONSIBLE_PARTY = "Zoran Miller";
 const CONTACT_EMAIL = "5sfindr@gmail.com";
-const EFFECTIVE_DATE = "30 October 2026";
+const EFFECTIVE_DATE = "31 December 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -167,7 +167,7 @@ export default function PrivacyPage() {
             </li>
           </List>
           <p>
-            You can withdraw any of these at any time. That stops future use but doesn’t undo what was done
+            You can withdraw any of these at any time. Every launch email has an unsubscribe link that works in one tap. That stops future use but doesn’t undo what was done
             before you withdrew. Anonymous visit stats and security logs rely on our legitimate interest in
             running a safe, working website.
           </p>
@@ -186,6 +186,9 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong className="text-white">Umami</strong>: anonymous visit stats.
+            </li>
+            <li>
+              <strong className="text-white">Resend</strong>: sends the emails that come from our app.
             </li>
             <li>
               <strong className="text-white">WhatsApp (Meta)</strong> and{" "}

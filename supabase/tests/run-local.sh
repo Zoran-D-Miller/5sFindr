@@ -55,5 +55,8 @@ echo "▸ running economy_test.sql …"
 echo "▸ running tournament_test.sql …"
 "$PGBIN/psql" -v ON_ERROR_STOP=1 -h "$TMP" -p "$PORT" -U postgres -d fivestest -f "$ROOT/supabase/tests/tournament_test.sql"
 
+echo "▸ running launch_kit_test.sql …"
+"$PGBIN/psql" -v ON_ERROR_STOP=1 -h "$TMP" -p "$PORT" -U postgres -d fivestest -f "$ROOT/supabase/tests/launch_kit_test.sql"
+
 echo ""
 echo "✅ ALL ECONOMY TESTS PASSED"

@@ -1,10 +1,10 @@
-import { timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { createServiceClient } from "@/lib/supabase/server";
 import { emailEnabled, sendEmails } from "@/server/email";
 import { checkinEmail, type CheckinRow } from "@/server/checkinEmail";
 import { regularAlertEmail, type RegularAlertEmailRow } from "@/server/regularAlertEmail";
 import { dropAlertEmail, type DropAlertRow } from "@/server/dropAlertEmail";
+import { cronAuthorised } from "@/server/cronAuth";
 import { SITE_URL } from "@/lib/siteUrl";
 
 // Called by pg_cron (migration 0029, private.checkins_tick) through pg_net
@@ -13,17 +13,8 @@ import { SITE_URL } from "@/lib/siteUrl";
 // the asking/releasing; this only claims due emails and sends them via Resend.
 export const dynamic = "force-dynamic";
 
-
-function authorised(req: NextRequest) {
-  const secret = process.env.CHECKINS_CRON_SECRET;
-  if (!secret) return false;
-  const got = Buffer.from(req.headers.get("authorization") ?? "");
-  const want = Buffer.from(`Bearer ${secret}`);
-  return got.length === want.length && timingSafeEqual(got, want);
-}
-
 export async function POST(req: NextRequest) {
-  if (!authorised(req)) return NextResponse.json({ error: "unauthorised" }, { status: 401 });
+  if (!cronAuthorised(req)) return NextResponse.json({ error: "unauthorised" }, { status: 401 });
   // Without a Resend key, leave the queue alone (nothing is claimed or lost).
   if (!emailEnabled()) return NextResponse.json({ skipped: "RESEND_API_KEY not set" });
 

@@ -6,6 +6,7 @@ import { revalidateTag } from "next/cache";
 import { areaFor } from "@/lib/areas";
 import { AREA_PROGRESS_TAG, getAreaProgress } from "@/server/areaProgress";
 import { createServiceClient } from "@/lib/supabase/server";
+import { communityUrl } from "@/lib/community";
 import { toE164 } from "@/lib/phone";
 import {
   AVAILABILITY,
@@ -14,10 +15,6 @@ import {
   ROLES,
   type WaitlistState,
 } from "@/lib/waitlist";
-
-// The WhatsApp group is only revealed after someone joins, so it isn't
-// scraped straight out of the page source.
-const COMMUNITY_URL = "https://chat.whatsapp.com/BGUOFLNzLcGDauQtAiJo1I";
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -113,7 +110,7 @@ export async function joinWaitlist(
         code: data.referral_code,
         position: Number(data.list_position),
         referrals: Number(data.referrals),
-        communityUrl: COMMUNITY_URL,
+        communityUrl: communityUrl(),
         foundingNumber: data.founding_number,
         home: homeArea && { label: homeArea.label, players: homeArea.players, weeklyGames: homeArea.weeklyGames },
       },

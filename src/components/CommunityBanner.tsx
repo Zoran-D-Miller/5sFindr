@@ -1,10 +1,12 @@
-// Premium WhatsApp community CTA. Hardcoded invite link.
-const COMMUNITY_URL = "https://chat.whatsapp.com/BGUOFLNzLcGDauQtAiJo1I?mode=gi_t";
+import { communityUrl } from "@/lib/community";
 
+// WhatsApp community CTA (server component). Renders nothing when the link is off.
 export function CommunityBanner() {
+  const url = communityUrl();
+  if (!url) return null;
   return (
     <a
-      href={COMMUNITY_URL}
+      href={url}
       target="_blank"
       rel="noopener noreferrer"
       className="flex items-center gap-3 rounded-2xl border border-pitch/30 bg-gradient-to-r from-pitch/15 to-transparent p-4 transition hover:border-pitch/60"

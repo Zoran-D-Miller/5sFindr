@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
-import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/server";
+import { isAdmin } from "@/server/admin";
+import { LaunchEmails } from "@/components/admin/LaunchEmails";
 import { areaLabel, LAUNCH_AREAS, UNLOCK, type AreaKey } from "@/lib/areas";
 import { computeAreaBoard } from "@/server/areaProgress";
 
@@ -8,11 +10,7 @@ export const metadata = { title: "Admin · 5sFindr", robots: { index: false } };
 
 // Admin view: signups by area and role, app usage, and each launch area's
 // unlock progress (UNLOCK.players + UNLOCK.weeklyGames). Only for the emails
-// in ADMIN_EMAILS (comma-separated, set in Vercel). Counts only, no personal data.
-const ADMINS = (process.env.ADMIN_EMAILS ?? "")
-  .split(",")
-  .map((e) => e.trim().toLowerCase())
-  .filter(Boolean);
+// in ADMIN_EMAILS (comma-separated, set in Vercel; src/server/admin.ts). Counts only, no personal data.
 
 const KEYS: AreaKey[] = [...LAUNCH_AREAS.map((a) => a.key), "other"];
 
@@ -26,9 +24,7 @@ function Bar({ value, max }: { value: number; max: number }) {
 }
 
 export default async function AdminPage() {
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user?.email || !ADMINS.includes(user.email.toLowerCase())) notFound();
+  if (!(await isAdmin())) notFound();
 
   const db = createServiceClient();
   const now = Date.now();
@@ -89,6 +85,8 @@ export default async function AdminPage() {
         })}
       </section>
 
+      <LaunchEmails />
+
       <section>
         <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-white/50">By area and role</h2>
         <div className="overflow-x-auto rounded-2xl border border-ink-700">
@@ -116,7 +114,7 @@ export default async function AdminPage() {
           </table>
         </div>
         <p className="mt-2 text-[11px] text-white/30">
-          Waitlist people count in every area they ticked, and roles overlap. Includes test signups. Players for the
+          Waitlist people count in every area they ticked, and roles overlap. The founder’s test signups aren’t counted. Players for the
           unlock = waitlist players in the area + people on a game there who aren’t one of them (matched on WhatsApp
           number). Weekly games = games ±7 days, a weekly series counted once.
         </p>

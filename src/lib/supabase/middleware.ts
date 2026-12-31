@@ -16,7 +16,7 @@ const AUTH_PAGES = ["/login", "/signup"];
 // /login stays open so existing accounts can still sign in and use the app.
 // /m/<slug> invites and /organise are the S3 soft launch: anyone with a game's
 // link can join it, and organisers can sign up. The feed stays closed.
-const PRELAUNCH_OPEN = ["/privacy", "/terms", "/login", "/offline", "/api/", "/auth/", "/m/", "/t/", "/organise"];
+const PRELAUNCH_OPEN = ["/privacy", "/terms", "/login", "/offline", "/api/", "/auth/", "/m/", "/t/", "/organise", "/claim", "/unsubscribe"];
 // Guests (Supabase anonymous sign-in) only ever need their game and the
 // sign-in callback; everything else treats them as signed out.
 const GUEST_OPEN = ["/matches/", "/m/", "/t/", "/auth/"];
