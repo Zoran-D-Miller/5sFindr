@@ -95,8 +95,12 @@
       "at": "2027-01-02T07:03:46.391Z"
     },
     "2026-W53/02/facebook": {
-      "status": "claimed",
-      "claimed_at": "2027-01-02T07:03:13.199Z"
+      "status": "published",
+      "claimed_at": "2027-01-02T07:03:13.199Z",
+      "platform_id": "1198244835923145",
+      "permalink": "https://www.facebook.com/reel/1198244835923145",
+      "ai_label": "none (no FB API field)",
+      "at": "2027-01-02T07:03:59.799Z"
     }
   },
   "notices": {}
